@@ -1,0 +1,102 @@
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1900" height="1050" viewBox="0 0 1900 1050">
+  <title>OpenSHD system layout paint-over</title>
+  <desc>Four views show the testRig controls, battery layout, and simplified enclosure slopes.</desc>
+  <defs>
+    <rect id="plan" x="-36.5" y="-105" width="73" height="156" rx="6"/>
+    <rect id="cell" x="-7" y="-25" width="14" height="50" rx="2"/>
+    
+  </defs>
+  <g id="reference-layer" inkscape:groupmode="layer" inkscape:label="Base drawing">
+  <rect width="1900" height="1050" fill="white"/>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="36px" font-weight="bold" x="67" y="64">OpenSHD system layout</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="16px" x="68" y="94">Paint-over sheet · testRig component positions · light shell lines are sketch guides</text>
+  <path d="M68 115H1832 M512 134V925 M963 134V925 M1408 134V925 M68 947H1832" stroke="#e2e8ec" fill="none"/>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="19px" font-weight="bold" x="280" y="154" text-anchor="middle">Control face</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="19px" font-weight="bold" x="737" y="154" text-anchor="middle">Internal layout</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="19px" font-weight="bold" x="1184" y="154" text-anchor="middle">Side stack</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="280" y="178" text-anchor="middle">Battery end up</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="737" y="178" text-anchor="middle">Viewed from the control face</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="1184" y="178" text-anchor="middle">Controls face right</text>
+
+  <g transform="translate(280 689) scale(4.6)">
+    <use fill="none" stroke="#a9b5bf" stroke-width=".42" stroke-dasharray="1.6 1.4" xlink:href="#plan"/>
+    <path stroke-width=".40" stroke-linejoin="round" fill="#fff2de" stroke="#ad7941" fill-rule="evenodd" d="M-23.9 -14a23.9 23.9 0 1 0 47.8 0a23.9 23.9 0 1 0 -47.8 0z M-13 -14a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"/>
+    <circle stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" cx="0" cy="-14" r="12.7"/>
+    <circle stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" cx="0" cy="38" r="7.8"/>
+  </g>
+  <path fill="none" stroke="#a3b0bb" stroke-width="1.25" d="M209 572l-26 -45h-50 M308 591l69 -40h73 M318 864h67"/>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="84" y="515">Diffuser</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="367" y="540">Click knob</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="390" y="869">PTT</text>
+
+  <g transform="translate(737 689) scale(4.6)">
+    <use fill="none" stroke="#a9b5bf" stroke-width=".42" stroke-dasharray="1.6 1.4" xlink:href="#plan"/>
+    <g transform="translate(-17 -70.93) scale(1 .96)">
+      <use stroke-width=".40" stroke-linejoin="round" fill="#e9f3ee" stroke="#668879" xlink:href="#cell"/>
+    </g>
+    <g transform="translate(18 -70.93) scale(1 .96)">
+      <use stroke-width=".40" stroke-linejoin="round" fill="#e9f3ee" stroke="#668879" xlink:href="#cell"/>
+    </g>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#eff4f7" stroke="#8599a9" x="-25.6" y="-40.5" width="51.2" height="53"/>
+    <path stroke-width=".40" stroke-linejoin="round" fill="#fff2de" stroke="#ad7941" fill-rule="evenodd" d="M-24 -14a24 24 0 1 0 48 0a24 24 0 1 0 -48 0z M-15.5 -14a15.5 15.5 0 1 0 31 0a15.5 15.5 0 1 0 -31 0z"/>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" x="-10.3" y="-24.6" width="18.7" height="26.3" rx=".6"/>
+    <circle stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" cx="0" cy="-14" r="3.3"/>
+    <circle stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" cx="0" cy="38" r="7.8"/>
+  </g>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="659" y="371" text-anchor="middle">14500</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="820" y="371" text-anchor="middle">14500</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="737" y="226" text-anchor="middle">Pair of cell positions</text>
+  <path fill="none" stroke="#a3b0bb" stroke-width="1.25" d="M621 502h-38 M852 621h35 M767 666l31 31h43"/>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="531" y="507">Carrier</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="892" y="615">48 mm</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="892" y="634">LED ring</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="812" y="718">KY-040 board</text>
+
+  <g transform="translate(1120 689) scale(4.6)">
+    <path d="M-3 45.5 H16 L19 43.5 L29 25.7 L34 18 V-48 L20 -96 L17 -103.5 L8 -105 L2 -105 L-3 -99 Z" fill="none" stroke="#a9b5bf" stroke-width=".42" stroke-linejoin="round"/>
+    <g transform="translate(10.4 -70.93) rotate(-20)">
+      <use stroke-width=".40" stroke-linejoin="round" fill="#e9f3ee" stroke="#668879" xlink:href="#cell"/>
+    </g>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#eff4f7" stroke="#8599a9" x="24" y="-40.5" width="8.2" height="53"/>
+    <path stroke-width=".40" stroke-linejoin="round" fill="#fff2de" stroke="#ad7941" d="M27 -38h3.1v8.5H27z M27 1.5h3.1V10H27z M32.2 -39.4H34V-27H32.2z M32.2 -1H34V11.4H32.2z"/>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" x="18.3" y="-24.6" width="1" height="26.3"/>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" x="19.3" y="-21.5" width="11.6" height="15"/>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" x="30.9" y="-17.3" width="10" height="6.6"/>
+    <path stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" d="M30 -25.3h16.5v-1.4h4.2v25.4h-4.2v-1.4H30v-3.2h16.5v-16.2H30z"/>
+    <rect stroke-width=".40" stroke-linejoin="round" fill="#edf1f4" stroke="#63798a" x="31" y="30.2" width="5.5" height="15.6" rx=".8"/>
+  </g>
+  <path fill="none" stroke="#a3b0bb" stroke-width="1.25" d="M1181 359h53 M1277 519h48 M1233 719h92"/>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="1240" y="364">Tilted cells</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="1284" y="507">Flush diffuser</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="15px" x="1291" y="741">Carrier</text>
+
+  <path d="M69 977v12m0-6h92m0-6v12" fill="none" stroke="#63798a" stroke-width="1.4"/>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="177" y="988">20 mm reference</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="1832" y="982" text-anchor="end">PTT uses the earlier placement envelope. Main electronics and shell details are open for sketching.</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14px" x="1832" y="1006" text-anchor="end">Component layout only. Allowances for battery holders, wiring, and mounting hardware are still open.</text>
+  <text font-family="Arial,sans-serif" fill="#273745" font-size="19" font-weight="bold" x="1650" y="154" text-anchor="middle">Three-quarter view</text>
+  <text font-family="Arial,sans-serif" fill="#536676" font-size="14" x="1650" y="178" text-anchor="middle">Main shell slopes</text>
+  <g id="three-quarter-view" inkscape:label="Three-quarter view" transform="translate(1658 530) scale(.83) translate(-1630 -530)">
+    <polygon points="1596.53,814.58 1615.24,813.83 1661.20,765.97 1672.38,742.28 1791.41,568.66 1786.93,545.69 1874.78,404.26 1884.75,368.33 1883.63,359.69 1893.86,354.51 1894.98,331.30 1885.02,345.04 1797.17,441.43 1801.64,464.40 1682.62,638.02 1671.44,678.11 1625.48,759.43 1606.77,768.22" fill="#e8eef2" stroke="#9baab5" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="1372.94,738.06 1596.53,814.58 1606.77,768.22 1362.71,684.70" fill="#e6ecf0" stroke="#9baab5" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="1606.77,768.22 1625.48,759.43 1671.44,678.11 1682.62,638.02 1801.64,464.40 1797.17,441.43 1885.02,345.04 1894.98,331.30 1893.86,354.51 1885.67,340.45 1886.79,317.24 1876.83,330.98 1788.98,427.37 1793.45,450.33 1674.43,623.96 1663.25,664.05 1617.29,745.37 1598.58,754.16" fill="#f1f5f7" stroke="#a7b5bf" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="1370.90,676.24 1598.58,754.16 1617.29,745.37 1360.12,657.36" fill="#edf2f5" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1360.12,657.36 1617.29,745.37 1663.25,664.05 1384.79,568.76" fill="#eff3f5" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1384.79,568.76 1663.25,664.05 1674.43,623.96 1404.16,531.47" fill="#f2f5f7" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1404.16,531.47 1674.43,623.96 1793.45,450.33 1523.18,357.84" fill="#fafbfc" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1523.18,357.84 1793.45,450.33 1788.98,427.37 1551.47,346.08" fill="#f6f8fa" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1551.47,346.08 1788.98,427.37 1876.83,330.98 1886.79,317.24 1673.85,244.37 1654.06,254.74" fill="#eef3f6" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1673.85,244.37 1886.79,317.24 1885.67,340.45 1680.92,270.38" fill="#e9eff3" stroke="#b3bec7" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1700.64,518.61 1704.06,513.08 1706.86,507.38 1709.01,501.54 1710.50,495.60 1711.34,489.59 1711.50,483.56 1710.99,477.53 1709.82,471.56 1707.99,465.67 1705.50,459.89 1702.39,454.28 1698.66,448.85 1694.34,443.64 1689.45,438.70 1684.03,434.03 1678.11,429.69 1671.72,425.68 1664.91,422.04 1657.72,418.79 1650.19,415.95 1642.36,413.54 1634.29,411.56 1626.03,410.04 1617.62,408.99 1609.12,408.40 1600.59,408.28 1592.06,408.64 1583.60,409.47 1575.26,410.77 1567.09,412.53 1559.14,414.73 1551.46,417.36 1544.10,420.42 1537.09,423.87 1530.50,427.70 1524.34,431.89 1518.68,436.40 1513.52,441.21 1508.92,446.30 1504.90,451.62 1501.48,457.15 1498.69,462.85 1496.54,468.69 1495.04,474.63 1494.21,480.64 1494.04,486.67 1494.55,492.69 1495.73,498.67 1497.56,504.56 1500.04,510.34 1503.16,515.95 1506.89,521.38 1511.21,526.58 1516.10,531.53 1521.52,536.19 1527.44,540.54 1533.82,544.55 1540.63,548.18 1547.83,551.43 1555.36,554.28 1563.19,556.69 1571.25,558.66 1579.52,560.18 1587.92,561.24 1596.42,561.83 1604.96,561.94 1613.48,561.58 1621.94,560.75 1630.28,559.46 1638.45,557.70 1646.40,555.50 1654.08,552.86 1661.45,549.81 1668.45,546.36 1675.05,542.52 1681.20,538.34 1686.87,533.83 1692.02,529.01 1696.62,523.93" fill="#fff2de" stroke="#ad7941" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="1656.01,503.30 1657.87,500.29 1659.39,497.19 1660.56,494.01 1661.37,490.78 1661.83,487.52 1661.91,484.24 1661.64,480.96 1661.00,477.71 1660.00,474.50 1658.65,471.36 1656.96,468.31 1654.93,465.36 1652.58,462.52 1649.92,459.83 1646.97,457.30 1643.75,454.93 1640.28,452.75 1636.57,450.78 1632.66,449.01 1628.56,447.46 1624.31,446.15 1619.92,445.08 1615.42,444.25 1610.85,443.67 1606.23,443.35 1601.58,443.29 1596.95,443.49 1592.35,443.94 1587.81,444.64 1583.37,445.60 1579.04,446.80 1574.86,448.23 1570.86,449.89 1567.05,451.77 1563.46,453.85 1560.11,456.13 1557.03,458.58 1554.23,461.20 1551.73,463.97 1549.54,466.86 1547.68,469.87 1546.16,472.97 1544.99,476.15 1544.17,479.38 1543.72,482.65 1543.63,485.93 1543.91,489.20 1544.55,492.46 1545.54,495.66 1546.89,498.80 1548.59,501.86 1550.62,504.81 1552.97,507.64 1555.63,510.33 1558.57,512.87 1561.80,515.23 1565.27,517.41 1568.97,519.39 1572.89,521.16 1576.98,522.70 1581.24,524.01 1585.63,525.09 1590.12,525.91 1594.70,526.49 1599.32,526.81 1603.96,526.87 1608.60,526.68 1613.20,526.22 1617.74,525.52 1622.18,524.56 1626.50,523.37 1630.68,521.93 1634.69,520.27 1638.50,518.39 1642.09,516.31 1645.43,514.03 1648.52,511.58 1651.32,508.96 1653.82,506.20" fill="#fafbfc" stroke="#ad7941" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="1545.00,485.94 1545.27,489.14 1545.89,492.32 1546.86,495.45 1548.18,498.52 1549.84,501.50 1551.82,504.39 1554.12,507.15 1556.71,509.78 1559.59,512.26 1562.74,514.57 1566.13,516.69 1569.75,518.63 1573.58,520.36 1577.58,521.87 1581.74,523.15 1586.02,524.20 1590.42,525.00 1594.88,525.57 1599.40,525.88 1603.94,525.94 1608.46,525.75 1612.96,525.31 1617.39,524.62 1621.73,523.69 1625.96,522.52 1630.04,521.11 1633.95,519.49 1637.67,517.66 1641.18,515.62 1644.45,513.40 1647.46,511.00 1650.20,508.44 1652.64,505.74 1654.78,502.91 1656.60,499.97 1658.08,496.94 1659.22,493.84 1660.02,490.68 1660.46,487.49 1660.55,484.29 1660.55,430.57 1660.46,433.77 1660.02,436.96 1659.22,440.12 1658.08,443.22 1656.60,446.25 1654.78,449.19 1652.64,452.02 1650.20,454.72 1647.46,457.28 1644.45,459.68 1641.18,461.90 1637.67,463.94 1633.95,465.77 1630.04,467.39 1625.96,468.79 1621.73,469.96 1617.39,470.90 1612.96,471.59 1608.46,472.03 1603.94,472.22 1599.40,472.16 1594.88,471.84 1590.42,471.28 1586.02,470.48 1581.74,469.43 1577.58,468.14 1573.58,466.63 1569.75,464.91 1566.13,462.97 1562.74,460.85 1559.59,458.54 1556.71,456.06 1554.12,453.43 1551.82,450.66 1549.84,447.78 1548.18,444.79 1546.86,441.73 1545.89,438.60 1545.27,435.42 1545.00,432.22" fill="#dfe7ed" stroke="#63798a" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="1654.78,449.19 1656.60,446.25 1658.08,443.22 1659.22,440.12 1660.02,436.96 1660.46,433.77 1660.55,430.57 1660.28,427.37 1659.66,424.19 1658.68,421.06 1657.36,417.99 1655.71,415.01 1653.72,412.12 1651.43,409.36 1648.83,406.73 1645.95,404.25 1642.81,401.94 1639.41,399.81 1635.79,397.88 1631.97,396.15 1627.97,394.64 1623.81,393.36 1619.52,392.31 1615.13,391.50 1610.66,390.94 1606.15,390.63 1601.61,390.57 1597.08,390.76 1592.59,391.20 1588.16,391.89 1583.81,392.82 1579.59,393.99 1575.51,395.39 1571.59,397.01 1567.87,398.85 1564.37,400.89 1561.10,403.11 1558.09,405.51 1555.35,408.06 1552.90,410.77 1550.77,413.59 1548.95,416.53 1547.47,419.56 1546.32,422.67 1545.53,425.82 1545.08,429.01 1545.00,432.22 1545.27,435.42 1545.89,438.60 1546.86,441.73 1548.18,444.79 1549.84,447.78 1551.82,450.66 1554.12,453.43 1556.71,456.06 1559.59,458.54 1562.74,460.85 1566.13,462.97 1569.75,464.91 1573.58,466.63 1577.58,468.14 1581.74,469.43 1586.02,470.48 1590.42,471.28 1594.88,471.84 1599.40,472.16 1603.94,472.22 1608.46,472.03 1612.96,471.59 1617.39,470.90 1621.73,469.96 1625.96,468.79 1630.04,467.39 1633.95,465.77 1637.67,463.94 1641.18,461.90 1644.45,459.68 1647.46,457.28 1650.20,454.72 1652.64,452.02" fill="#edf1f4" stroke="#63798a" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="1531.56,663.53 1532.67,660.58 1533.58,657.58 1534.29,654.54 1534.77,651.49 1535.05,648.46 1535.10,645.44 1534.93,642.47 1534.55,639.57 1533.95,636.74 1533.14,634.01 1532.13,631.40 1530.91,628.91 1529.50,626.57 1527.90,624.40 1526.13,622.39 1524.20,620.58 1522.12,618.96 1519.90,617.55 1517.55,616.35 1515.09,615.38 1512.54,614.63 1509.90,614.13 1507.21,613.85 1504.46,613.82 1501.69,614.03 1498.90,614.47 1496.12,615.15 1493.36,616.06 1490.64,617.20 1487.97,618.55 1485.38,620.11 1482.87,621.88 1480.47,623.83 1478.18,625.96 1476.03,628.26 1474.02,630.70 1472.17,633.28 1470.49,635.98 1468.99,638.78 1467.67,641.67 1466.56,644.16 1465.65,646.02 1464.94,647.92 1464.46,649.86 1464.18,651.82 1464.13,653.79 1464.30,655.76 1464.68,657.71 1465.28,659.63 1466.09,661.52 1467.11,663.35 1468.32,665.12 1469.73,666.82 1471.33,668.43 1473.10,669.95 1475.03,671.37 1477.11,672.68 1479.34,673.87 1481.68,674.93 1484.14,675.86 1486.70,676.64 1489.33,677.29 1492.03,677.78 1494.77,678.13 1497.54,678.32 1500.33,678.36 1503.11,678.24 1505.87,677.97 1508.59,677.55 1511.26,676.97 1513.85,676.26 1516.36,675.39 1518.76,674.40 1521.05,673.27 1523.20,672.02 1525.21,670.66 1527.06,669.18 1528.74,667.61 1530.24,665.95" fill="#edf1f4" stroke="#63798a" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="1505.57,660.69 1470.00,746.00 1451.00,746.00" fill="none" stroke="#a3b0bb" stroke-width="1.25"/>
+<text font-family="Arial,sans-serif" fill="#536676" font-size="14" x="1451" y="769" text-anchor="start">Front ramp</text>
+<polyline points="1775.29,366.60 1776.00,306.00 1828.00,306.00" fill="none" stroke="#a3b0bb" stroke-width="1.25"/>
+<text font-family="Arial,sans-serif" fill="#536676" font-size="14" x="1828" y="296" text-anchor="end">Battery-end taper</text>
+  </g>
+  </g>
+  <g id="markup-layer" inkscape:groupmode="layer" inkscape:label="Paint over"/>
+</svg>

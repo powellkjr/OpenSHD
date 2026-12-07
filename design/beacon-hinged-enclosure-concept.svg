@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">SHD Beacon hinged enclosure concept</title>
+  <desc id="desc">Top and closed side views, a side view with the electronics tray open ninety degrees, and a cross-section of the replaceable light and encoder mounting plate.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#34516a"/></marker>
+    <marker id="tealArrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5.5L0 11Z" fill="#397f78"/></marker>
+    <pattern id="section" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e2eaf4"/><path d="M0 0V7" stroke="#afc0d4" stroke-width="2"/></pattern>
+    <g id="tray">
+      <path d="M-278 0V20L-252 37H-34L-9 19Q12 16 14 0Q14-14 0-14Q-11-14-16-5L-32 20H-250L-262 12V0Z" fill="#add9cf" stroke="#397f78" stroke-width="2"/>
+      <path d="M-278 0V20L-252 37H-227V20H-250L-262 12V0Z" fill="#cfebe4" stroke="#397f78" stroke-width="2"/>
+      <path d="M-227 20V37" stroke="#397f78" stroke-width="2"/>
+      <rect x="-220" y="-2" width="70" height="21" rx="4" fill="#6d9c8b" stroke="#366758" stroke-width="1.5"/>
+      <rect x="-139" y="7" width="83" height="12" rx="2" fill="#6d9c8b" stroke="#366758" stroke-width="1.5"/>
+    </g>
+    <g id="sideFrame">
+      <path d="M-293-7V-26L-269-50H-204L-193-55H-74L-60-45H-25L-12-34V-22L-2-15Q14-14 14 0Q14 14 0 14Q-13 14-14 1L-32-7Z" fill="#e2eaf4" stroke="#34516a" stroke-width="2"/>
+      <path d="M-267-49H-204L-193-54H-74" fill="none" stroke="#7994b1" stroke-width="2"/>
+      <path d="M-182-55V-63H-91V-55" fill="#ffca7a" stroke="#ae5c16" stroke-width="2"/>
+      <path d="M-151-63V-77Q-151-80-148-80H-125Q-122-80-122-77V-63Z" fill="#31485b" stroke="#22384b" stroke-width="2"/>
+      <path d="M-238-50V-55H-216V-50" fill="#f0a18a" stroke="#a14f40" stroke-width="2"/>
+    </g>
+    <g id="pivot"><circle r="8" fill="#f8fbfa" stroke="#34516a" stroke-width="2"/><circle r="2.75" fill="#34516a"/></g>
+    <g id="insert">
+      <rect x="-7" y="-18" width="14" height="18" rx="1" fill="#f8dba5" stroke="#986923" stroke-width="1.7"/>
+      <path d="M-6-14L-2-17M2-4L6-7M-6-7L-2-10M2-11L6-14" stroke="#986923" stroke-width="1.3"/>
+    </g>
+    <g id="screw">
+      <path d="M-9 5Q-9 2-5 2H-3V-26H3V2H5Q9 2 9 5V8H-9Z" fill="#52677a" stroke="#253c51" stroke-width="1.2"/>
+      <path d="M-3-18L3-21M-3-13L3-16M-3-8L3-11" stroke="#e7edf4" stroke-width="1"/>
+    </g>
+  </defs>
+  <style>
+    text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e3346}
+    .title{font-size:45px;font-weight:700;letter-spacing:-1px}
+    .subtitle{font-size:19px;fill:#52677a}
+    .h{font-size:24px;font-weight:700}
+    .small{font-size:16px;fill:#405b71}
+    .label{font-size:17px;font-weight:600}
+    .muted{font-size:15px;fill:#52677a}
+    .leader{fill:none;stroke:#34516a;stroke-width:1.5;marker-end:url(#arrow)}
+    .dim{fill:none;stroke:#34516a;stroke-width:1.5;marker-start:url(#arrow);marker-end:url(#arrow)}
+    .panel{fill:white;stroke:#d1dbe5;stroke-width:1.5}
+  </style>
+  <rect width="1600" height="1120" fill="#f0f4f8"/>
+  <rect x="40" y="34" width="86" height="5" rx="2.5" fill="#eda249"/>
+  <text class="title" x="40" y="86">SHD Beacon enclosure concept</text>
+  <text class="subtitle" x="41" y="120">Widened frame, replaceable front stack, and a hinged electronics tray</text>
+  <text class="muted" x="1559" y="85" text-anchor="end">Concept drawing · dimensions subject to fit checks</text>
+  <rect class="panel" x="40" y="145" width="746" height="381" rx="14"/>
+  <rect class="panel" x="814" y="145" width="746" height="381" rx="14"/>
+  <rect class="panel" x="40" y="548" width="746" height="516" rx="14"/>
+  <rect class="panel" x="814" y="548" width="746" height="516" rx="14"/>
+
+  <text class="h" x="66" y="187">Top view</text>
+  <path d="M179 245H652M179 420H652" stroke="#7894aa" stroke-width="1" stroke-dasharray="6 5"/>
+  <path d="M183 331L216 279L285 246L331 232H537L561 246H622L651 269V401L628 431H296L274 418H210L181 385Z" fill="#e2eaf4" stroke="#34516a" stroke-width="2.5"/>
+  <path d="M187 329L215 282L259 262L279 281L258 311V390L266 417H210L181 385V331Z" fill="#cfebe4" stroke="#397f78" stroke-width="2"/>
+  <path d="M281 332H567" stroke="#9bb0c2" stroke-width="1" stroke-dasharray="5 4"/>
+  <circle cx="424" cy="332" r="86" fill="#b7c8da" stroke="#34516a" stroke-width="2"/>
+  <circle cx="424" cy="332" r="77" fill="#ffca7a" stroke="#ae5c16" stroke-width="2"/>
+  <circle cx="424" cy="332" r="47" fill="#e2eaf4" stroke="#ae5c16" stroke-width="2"/>
+  <circle cx="424" cy="332" r="28" fill="#31485b" stroke="#22384b" stroke-width="2"/>
+  <path d="M424 310V316" stroke="#cddce9" stroke-width="2" stroke-linecap="round"/>
+  <rect x="278" y="312" width="44" height="42" rx="10" fill="#f0a18a" stroke="#a14f40" stroke-width="2"/>
+  <path d="M620 232H690M628 431H690" stroke="#7894aa" stroke-width="1"/>
+  <path class="dim" d="M684 235V428"/>
+  <text class="label" x="672" y="459" text-anchor="end">~62 mm starting width</text>
+  <path class="leader" d="M112 288H226L284 317"/>
+  <text class="label" x="70" y="279">PTT</text>
+  <path class="leader" d="M402 478L418 395L423 365"/>
+  <text class="label" x="403" y="504" text-anchor="middle">Centered KY-040 · push to select</text>
+  <path class="leader" d="M566 219L490 219L476 280"/>
+  <text class="label" x="571" y="223">48 mm LED ring</text>
+  <text class="muted" x="76" y="459">Front cap seam</text>
+  <path class="leader" d="M201 453L235 432L258 389"/>
+
+  <text class="h" x="840" y="187">Closed side view</text>
+  <g transform="translate(1300 360) scale(1.26)">
+    <use href="#tray"/>
+    <use href="#sideFrame"/>
+    <path d="M-276-7V5H-269V1" fill="none" stroke="#397f78" stroke-width="2.3" stroke-linejoin="round"/>
+    <use href="#pivot"/>
+  </g>
+  <text class="label" x="914" y="233">Fixed upper frame · 10304 reference</text>
+  <path class="leader" d="M1133 239L1176 277L1193 299"/>
+  <text class="label" x="1342" y="325">Pivot nubs</text>
+  <path class="leader" d="M1367 332L1311 357"/>
+  <text class="label" x="864" y="450">15250-inspired tray front</text>
+  <path class="leader" d="M953 428L979 396"/>
+  <text class="label" x="1159" y="451">4076-inspired lower tray</text>
+  <path class="leader" d="M1232 429L1171 409"/>
+  <text class="small" x="864" y="490">Cap and tray swing together. A front catch holds the tray closed.</text>
+
+  <text class="h" x="66" y="590">Service position · 90° target</text>
+  <g transform="translate(519 730) scale(1.15)">
+    <path d="M-278 0V20L-252 37H-34L-9 19" fill="none" stroke="#8ebbb2" stroke-width="2" stroke-dasharray="6 6"/>
+    <use href="#sideFrame"/>
+    <path d="M-267 27A269 269 0 0 0-24 268" fill="none" stroke="#397f78" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#tealArrow)"/>
+    <use href="#tray" transform="rotate(-90)"/>
+    <use href="#pivot"/>
+    <path d="M-23 1V22H-2" fill="none" stroke="#34516a" stroke-width="1.3"/>
+  </g>
+  <path d="M459 724C455 748 475 769 502 758Q514 757 521 781" fill="none" stroke="#93563e" stroke-width="3" stroke-dasharray="5 3"/>
+  <text class="label" x="554" y="663">Rear hinge relief</text>
+  <text class="muted" x="554" y="686">Check the tray’s full sweep</text>
+  <path class="leader" d="M551 691L511 695L493 704"/>
+  <text class="label" x="570" y="749">90° stop</text>
+  <path class="leader" d="M565 753L531 758L519 755"/>
+  <text class="label" x="89" y="811">Harness service loop</text>
+  <path class="leader" d="M267 806L422 800L480 763"/>
+  <text class="label" x="267" y="894">Board and battery</text>
+  <text class="muted" x="267" y="916">Shown as envelopes</text>
+  <path class="leader" d="M424 908L499 908L508 918"/>
+  <text class="label" x="574" y="1017">Tray front</text>
+  <path class="leader" d="M569 1011L551 1007"/>
+  <text class="muted" x="70" y="1033">Dashed outline shows the tray when closed.</text>
+
+  <text class="h" x="840" y="590">Cross-section through the encoder</text>
+  <text class="small" x="840" y="621">Service the LED and encoder plate from inside the open tray.</text>
+  <path d="M1024 749H1066V824H1036V797H1024Z M1308 749H1350V797H1338V824H1308Z" fill="url(#section)" stroke="#34516a" stroke-width="2"/>
+  <path d="M1025 749V737H1149V754H1066V749Z M1225 737H1349V749H1308V754H1225Z" fill="#b7c8da" stroke="#34516a" stroke-width="2"/>
+  <path d="M1084 737V726H1126V737Z M1248 726H1290V737H1248Z" fill="#ffca7a" stroke="#ae5c16" stroke-width="2"/>
+  <path d="M1086 754H1126V774H1086Z M1248 754H1288V774H1248Z" fill="#ffca7a" stroke="#ae5c16" stroke-width="2"/>
+  <path d="M1187 654V913" fill="none" stroke="#9bb0c2" stroke-width="1" stroke-dasharray="5 5"/>
+  <path d="M1165 711V677Q1165 673 1170 673H1204Q1209 673 1209 677V711Z" fill="#31485b" stroke="#22384b" stroke-width="2"/>
+  <path d="M1180 711H1194V813H1180Z" fill="#a6b6c4" stroke="#34516a" stroke-width="1.4"/>
+  <path d="M1040 824H1071V774H1173V790H1083V841H1040Z M1201 774H1303V824H1334V841H1291V790H1201Z" fill="#add9cf" stroke="#397f78" stroke-width="2"/>
+  <path d="M1173 769H1201L1205 773V778H1169V773Z" fill="#a6b6c4" stroke="#34516a" stroke-width="1.4"/>
+  <path d="M1175 778H1199V796H1175Z" fill="#a6b6c4" stroke="#34516a" stroke-width="1.4"/>
+  <path d="M1169 796H1205V833H1169Z" fill="#6d9c8b" stroke="#366758" stroke-width="2"/>
+  <path d="M1152 833H1222V843H1152Z" fill="#397f78" stroke="#366758" stroke-width="2"/>
+  <path d="M1206 844H1220V858H1206Z" fill="#6d9c8b" stroke="#366758" stroke-width="1.5"/>
+  <use href="#insert" transform="translate(1054 824)"/>
+  <use href="#insert" transform="translate(1320 824)"/>
+  <use href="#screw" transform="translate(1054 847)"/>
+  <use href="#screw" transform="translate(1320 847)"/>
+  <path d="M1054 900V861M1320 900V861" stroke="#397f78" stroke-width="1.8" marker-end="url(#tealArrow)"/>
+  <text class="label" x="839" y="671">Swappable faceplate</text>
+  <path class="leader" d="M935 679V742H1058"/>
+  <text class="label" x="1380" y="691">48 mm ring</text>
+  <path class="leader" d="M1405 697L1270 756"/>
+  <text class="label" x="839" y="776">Fixed frame</text>
+  <path class="leader" d="M940 770H1045"/>
+  <text class="label" x="1370" y="787">LED / encoder</text>
+  <text class="label" x="1370" y="810">mounting plate</text>
+  <path class="leader" d="M1363 794L1308 793L1285 784"/>
+  <text class="label" x="839" y="854">M3 heat-set inserts</text>
+  <path class="leader" d="M1000 850L1030 842L1048 818"/>
+  <text class="label" x="1374" y="855">KY-040 PCB</text>
+  <path class="leader" d="M1364 855L1246 855L1221 839"/>
+  <text class="label" x="1187" y="924" text-anchor="middle">M3 screws drive upward from the tray opening</text>
+  <path d="M841 953H1533" stroke="#d1dbe5"/>
+  <text class="small" x="841" y="986">COB and NeoPixel use ring-specific seats and faceplates.</text>
+  <text class="small" x="841" y="1015">The encoder center and M3 frame pattern stay the same.</text>
+  <text class="muted" x="41" y="1098">Assem1 part numbers identify the reference interfaces. The rear hinge, catch and fastening details are proposed.</text>
+</svg>

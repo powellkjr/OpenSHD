@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1152" viewBox="0 0 1040 1152" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSHD bench wiring</title>
+  <desc id="desc">Pin-by-pin connections for the Hosyond ESP32-S3 N16R8, M5Stack A166, SN74AHCT125N, WS2812B ring, DFPlayer Mini, KY-040, and pushbuttons.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#205e9e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #16243a }
+    .title { font-size: 31px; font-weight: 700 }
+    .section { font-size: 21px; font-weight: 700 }
+    .head { font-size: 18px; font-weight: 700 }
+    .pin { font: 700 16px Consolas, monospace }
+    .note { font-size: 15px; fill: #36465b }
+    .signal { font-size: 14px; fill: #205e9e; text-anchor: middle }
+    .center { text-anchor: middle }
+    .right { text-anchor: end }
+    .panel { fill: #f4f7fb; stroke: #c5d0df; stroke-width: 1.3 }
+    .part { fill: #fff; stroke: #8d9fb6; stroke-width: 1.3 }
+    .wire { fill: none; stroke: #205e9e; stroke-width: 1.8 }
+    .plus { fill: #a12b2b }
+    .ground { fill: #263b53 }
+  </style>
+  <rect width="1040" height="1152" fill="#fff"/>
+  <text x="24" y="47" class="title">OpenSHD bench wiring</text>
+  <text x="24" y="76" class="note">Hosyond ESP32-S3 N16R8 + M5Stack Atomic Audio 3.5 Base (A166) + 16-pixel WS2812B ring</text>
+
+  <rect x="24" y="96" width="992" height="143" rx="12" class="panel"/>
+  <text x="44" y="124" class="section">Power and common ground</text>
+  <text x="44" y="152" class="note">Computer USB → Hosyond. Leave the Hosyond 5V header open in this setup.</text>
+  <text x="44" y="176" class="pin plus">External regulated +5 V</text>
+  <text x="302" y="176" class="note">→ A166 pin 6, AHCT pin 14, ring +5V, ring capacitor +, DFPlayer VCC</text>
+  <text x="44" y="200" class="pin ground">Common GND</text>
+  <text x="302" y="200" class="note">→ supply −, Hosyond GND, A166 pin 8, AHCT pin 7, ring GND, ring capacitor −</text>
+  <text x="44" y="224" class="note">Wire with power off. Turn on the external 5 V rail before USB so the peripherals are powered before data is driven.</text>
+
+  <rect x="24" y="255" width="992" height="303" rx="12" class="panel"/>
+  <text x="44" y="283" class="section">Headset audio</text>
+  <rect x="44" y="301" width="270" height="205" rx="8" class="part"/>
+  <rect x="726" y="301" width="270" height="205" rx="8" class="part"/>
+  <text x="60" y="327" class="head">Hosyond header labels</text>
+  <text x="742" y="327" class="head">A166 Atom-Bus pins</text>
+  <g class="pin right">
+    <text x="300" y="355">IO5</text>
+    <text x="300" y="382">IO6</text>
+    <text x="300" y="409">IO7</text>
+    <text x="300" y="436">IO8</text>
+    <text x="300" y="463">IO9</text>
+    <text x="300" y="490">IO10</text>
+  </g>
+  <g class="pin">
+    <text x="742" y="355">4  SDA</text>
+    <text x="742" y="382">2  SCL</text>
+    <text x="742" y="409">9  SCLK</text>
+    <text x="742" y="436">5  LRCK</text>
+    <text x="742" y="463">3  DSDIN</text>
+    <text x="742" y="490">7  ASDOUT</text>
+  </g>
+  <g class="wire">
+    <path d="M318 350H722" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M318 377H722" marker-end="url(#arrow)"/>
+    <path d="M318 404H722" marker-end="url(#arrow)"/>
+    <path d="M318 431H722" marker-end="url(#arrow)"/>
+    <path d="M318 458H722" marker-end="url(#arrow)"/>
+    <path d="M318 485H722" marker-start="url(#arrow)"/>
+  </g>
+  <g class="signal">
+    <text x="520" y="345">I²C data</text>
+    <text x="520" y="372">I²C clock</text>
+    <text x="520" y="399">I²S bit clock</text>
+    <text x="520" y="426">I²S word select</text>
+    <text x="520" y="453">ESP32 TX · headphone playback</text>
+    <text x="520" y="480">ESP32 RX · headset mic capture</text>
+  </g>
+  <text x="44" y="528" class="note">Leave A166 pin 1 (3V3) open. The A166 uses the I²S bit clock without a separate MCLK connection.</text>
+  <text x="44" y="548" class="note">Match the A166 top-view pin map and set its mic switch to OFF for the external CTIA headset mic.</text>
+
+  <rect x="24" y="574" width="992" height="291" rx="12" class="panel"/>
+  <text x="44" y="602" class="section">LED ring and SN74AHCT125N</text>
+  <rect x="44" y="616" width="952" height="44" rx="8" class="part"/>
+  <text x="520" y="644" class="pin center">Hosyond IO11 → AHCT pin 2 (1A) → pin 3 (1Y) → R1 (330 Ω) → ring DIN / DI</text>
+  <text x="44" y="684" class="note">Place R1 near the ring’s DIN pad. Leave the ring DOUT pad open.</text>
+  <text x="44" y="711" class="head">AHCT DIP-14 · top view</text>
+  <path d="M49 725H201a9 9 0 0 0 18 0H371V844H49Z" class="part"/>
+  <circle cx="57" cy="739" r="2.5" fill="#205e9e"/>
+  <g class="pin" style="font-size:13px">
+    <text x="65" y="743">1  /1OE GND</text><text x="226" y="743">14  VCC  +5 V</text>
+    <text x="65" y="758">2  1A   IO11</text><text x="226" y="758">13  /4OE +5 V</text>
+    <text x="65" y="773">3  1Y   R1</text><text x="226" y="773">12  4A   GND</text>
+    <text x="65" y="788">4  /2OE +5 V</text><text x="226" y="788">11  4Y   open</text>
+    <text x="65" y="803">5  2A   GND</text><text x="226" y="803">10  /3OE +5 V</text>
+    <text x="65" y="818">6  2Y   open</text><text x="226" y="818"> 9  3A   GND</text>
+    <text x="65" y="833">7  GND  GND</text><text x="226" y="833"> 8  3Y   open</text>
+  </g>
+  <text x="398" y="744" class="head">Capacitors across the power rails</text>
+  <text x="398" y="773" class="note">C1 · 100 nF (0.1 µF) ceramic across AHCT pins 14 and 7.</text>
+  <text x="398" y="800" class="note">C2 · 680 µF electrolytic, rated 6.3 V or higher, near the ring.</text>
+  <text x="398" y="827" class="note">C2 positive to +5 V and negative to GND.</text>
+
+  <rect x="24" y="882" width="992" height="246" rx="12" class="panel"/>
+  <text x="44" y="914" class="section">Controls and DFPlayer Mini</text>
+  <text x="44" y="946" class="head">KY-040 and pushbuttons</text>
+  <text x="44" y="972" class="pin">KY-040 CLK → IO12   DT → IO13   SW → IO14</text>
+  <text x="44" y="996" class="note">KY-040 VCC → Hosyond 3V3. KY-040 GND → common GND.</text>
+  <text x="44" y="1020" class="note">PTT → IO4 and GND. ISAC → IO15 and GND.</text>
+  <text x="44" y="1044" class="note">Use opposite switch terminals. Enable pull-ups in firmware</text>
+  <text x="44" y="1065" class="note">for both buttons and encoder SW. A press reads LOW.</text>
+  <text x="548" y="946" class="head">DFPlayer Mini · standalone playback</text>
+  <text x="548" y="972" class="pin">IO17 (TX) → R2 (1 kΩ) → DFPlayer RX</text>
+  <text x="548" y="996" class="pin">DFPlayer TX → IO18 (RX)</text>
+  <text x="548" y="1020" class="note">VCC → +5 V. GND next to SPK pins → common GND.</text>
+  <text x="548" y="1044" class="note">Optional 8 Ω speaker goes across SPK1 and SPK2.</text>
+  <text x="548" y="1065" class="note">Keep both speaker leads isolated from GND and the A166.</text>
+  <text x="44" y="1102" class="note">The A166 remains the headset audio path. The DFPlayer uses its own speaker and a microSD card.</text>
+</svg>
