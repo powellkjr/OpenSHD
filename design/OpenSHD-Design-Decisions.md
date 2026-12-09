@@ -30,7 +30,7 @@ This record reconciles the current Fusion mock-up, bench design, [wearable BOM](
 
 Use the [v0.3 bench wiring diagram](openshd-bench-wiring.svg) and the [proposed GPIO map](OpenSHD-GPIO-Map.md). Keep the existing A166 I²C/I²S, KY-040, PTT, ISAC, and ring data connections. Add one native 3.3 V SPI microSD breakout on GPIO39/40/41/42 for SCK/MOSI/MISO/CS. Verify its pull-ups, decoupling, and deselected MISO behavior. The A166 handles headset capture and playback. Validate speaker amplifier control and output selection in firmware.
 
-The [editable Fritzing sketch](OpenSHD-Bench.fzz) is a superseded v0.2 reference. Use the SVG for the current power and SD wiring. The v0.3 Fritzing redraw still needs to be completed and checked.
+The [editable v0.3 Fritzing sketch](OpenSHD-Bench-v0.3.fzz) uses connector representations for the power board, microSD module, and power controls. Use the SVG for the pin-by-pin wiring reference. The [v0.2 sketch](OpenSHD-Bench.fzz) is kept for reference.
 
 Start battery testing with one protected 1S cell. Use the JESSINIE USB-C charge/discharge board as the bench 5 V front end. Its IC, current capability, charge settings, load sharing, and low-load shutdown remain unverified. External regulated bench power is an alternative for initial firmware work. The production PCB targets an integrated PMIC, with BQ24074 plus a converter as a fallback.
 
