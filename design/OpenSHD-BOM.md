@@ -1,4 +1,4 @@
-# OpenSHD Wearable BOM
+# OpenSHD v0.3 bench BOM and production targets
 
 Use the **Hosyond ESP32-S3 N16R8** with the **M5Stack Atomic Audio 3.5 Base (A166)** and its onboard **ES8311 mono audio codec**. Quantities below are per beacon. Double the audio and processor parts for a two-beacon push-to-talk test.
 
@@ -10,7 +10,7 @@ Use the **Hosyond ESP32-S3 N16R8** with the **M5Stack Atomic Audio 3.5 Base (A16
 | 1 | M5Stack Atomic Audio 3.5 Base, A166 | The onboard ES8311 handles mono playback and capture through the CTIA TRRS jack. The base also includes a MEMS microphone and the NS4150B speaker amplifier. Use the PCB outside its case. CAD reserves the published case footprint of 47.95 × 24 mm with a provisional 8.5 mm populated-board height. Measure the PCB, jack, and harness before fixing the mount. [Manufacturer documentation](https://docs.m5stack.com/en/atom/Atomic_Audio-3.5_Base) · [Mechanical drawing](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1219/A166-model-size.pdf) |
 | 1 | Wired 3.5 mm CTIA headset with an inline or boom mic | Reuse the intended headset for the fit and audio tests. A panel extension, if used, must carry all four TRRS contacts. |
 
-The A166 supplies mono playback and captures the headset microphone. Follow the Atom-Bus I²C and I²S assignments in the [current bench design](OpenSHD-Design-Decisions.md). The DFPlayer Mini remains an optional path for prerecorded ISAC cues. [DFPlayer Mini](https://wiki.dfrobot.com/dfr0299/docs/20905)
+The A166 supplies mono playback and captures the headset microphone. Follow the Atom-Bus I²C and I²S assignments in the [current bench design](OpenSHD-Design-Decisions.md). The ESP32 plays default cues from internal flash and optional clips from the shared microSD card.
 
 ## Controls, lighting, haptics, and storage
 
@@ -21,21 +21,32 @@ The A166 supplies mono playback and captures the headset microphone. Follow the 
 | 1 | Tayda 16-pixel WS2812B 5 V ring | 48 mm OD and 31 mm ID, matching the current ring reference. Use a keyed carrier, diffuser, and a detachable three-wire lead for the swappable front. [Exact-size ring](https://www.taydaelectronics.com/ws2812b-16bit-led-5050-rgb-ring-module.html) |
 | 1 each | `74AHCT125`, `TPS22918`, 330 Ω resistor, 680 µF capacitor rated at least 6.3 V, and local bypass capacitors | Translate LED data to 5 V. Use a default-off load switch and power the buffer from the switched rail. Place the series resistor near the ring and bulk capacitance across its supply. Size the load-switch rise time for the inrush from that capacitor. [Level shifting](https://learn.adafruit.com/neopixel-levelshifter) · [Load switch](https://www.ti.com/product/TPS22918) · [NeoPixel wiring](https://learn.adafruit.com/neopixel-uberguide/best-practices) |
 | 1 each | Adafruit `2305` DRV2605L I²C driver and Adafruit `1201` coin motor | Configure the driver for an eccentric rotating mass motor and the motor’s rated voltage. Attach the motor to the shell and keep its wiring separate from the headset mic lead. [Driver](https://www.adafruit.com/product/2305) · [Motor](https://www.adafruit.com/product/1201) |
-| 1 optional | Adafruit `4682` 3.3 V microSD breakout and a microSD card | Mount for service with the tray open. The core audio and PTT functions should work without a card. [Breakout](https://www.adafruit.com/product/4682) |
+| 1 | Native 3.3 V six-pin SPI microSD breakout | Bench module, approximately 17.9 × 17.9 mm. Verify pull-ups, decoupling, and MISO release. Card insertion is optional. |
 
 ## Wearable power and assembly
 
 | Qty | Part | Integration |
 | ---: | --- | --- |
-| 1 | Adafruit `4755` BQ24074 USB-C charger | Power-path charger for one selected protected 1S cell. Choose charge current for the actual cell. Reserve a rear USB-C pigtail to the charger input. The Hosyond's side-facing ports provide programming access. [Charger](https://www.adafruit.com/product/4755) · [Wiring and charge-rate settings](https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout) |
+| 1 | JESSINIE USB-C charge/discharge module | Bench front end, approximately 25 × 17 mm with advertised 5 V / 2 A output. Exact IC, safe current, charge behavior, and load sharing are unverified. Start with one protected cell. |
+| 1 | Removable 5 V programming-isolation jumper | Install between the switched rail and Hosyond 5 V input for battery operation. Remove with system power off before connecting PC USB. |
 | 2 | Protected 18650 cells and insulated contacts | One selected cell supplies the system and the other stays in reserve. CAD allows Ø18.8 × 69.3 mm per cell. Cell model, charge limits, contact hardware, and removal clearance remain open. |
-| 1 | Pololu `4941` U3V16F5 5 V step-up module | Feed from switched charger `OUT`. Power the ring branch and Hosyond 5 V input from the regulated rail. Use one Hosyond supply at a time during programming. Check regulator headroom against minimum battery voltage, charger limits, and simultaneous load. [Regulator curves and board drawing](https://www.pololu.com/product/4941) |
 | 2 | DAOKI SS12F15 panel-mount SPDT slide switches | Stack on the rear face above the charge port. The lower switch selects the battery and the upper switch controls system power. CAD uses 15 mm mounting centers. Verify non-shorting changeover and DC current capacity for the selector. Use a low-current load-switch enable for the power slide if the switch cannot carry system current directly. [Selected switch](https://www.amazon.com/dp/B08SLPWDR9) · [Family drawing](https://www.pic.com.hk/cn/pop/pdf/9slideswitch/ss12f15.pdf) |
-| 1 | Adafruit `5580` MAX17048 fuel gauge | On the shared I²C bus. Sense the cell at the charger battery connection and check off-state current with the final harness. [Fuel gauge](https://www.adafruit.com/product/5580) |
+| 1 if needed | Adafruit `5580` MAX17048 fuel gauge | On the shared I²C bus. Sense the cell at the charger battery connection and check off-state current with the final harness. [Fuel gauge](https://www.adafruit.com/product/5580) |
 | 6 | M5 screws and heat-set inserts | Two front and four battery-door fasteners. Match insert diameter, installation depth, and screw length to the modeled bosses and measured hardware. |
 | As fitted | Hosyond carrier or soldered harness, keyed connectors, stranded wire, short shielded audio leads, printed mounts, and M3 hardware for the LED and rotary carrier | Keep the headset harness clear of the switching regulator, ring return, and moving cover. Verify hardware engagement before fixing the carrier stack. |
 
-The charging connector runs to the charger input. The Hosyond programming connector serves the development board. Verify the system power and USB service arrangement before connecting both.
+The rear charging connector feeds the power module. The upper slide controls the system rail and the lower slide selects the active battery. Start bench tests with one cell. Keep common ground and verify isolation of power and signal paths before powering peripherals during USB debugging.
+
+## Production targets
+
+| Function | Common PCB target |
+| --- | --- |
+| MCU and storage | Retain the Hosyond initially. Integrate the microSD socket and SPI passives on every board. |
+| Audio | Integrate an A166-equivalent ES8311 circuit after validation of capture, playback, and amplifier control. |
+| Power | Integrate a charger and regulated 5 V supply with automatic USB source isolation. PMIC remains open. I²C-enabled IP5306 or equivalent is a candidate. BQ24074 plus converter remains a fallback. |
+| Haptics and monitoring | Integrated haptic driver. Fuel gauge if testing shows it is needed. |
+| LED | Integrated level shifting and default-off power control. |
+| Flipper | Optional socket, regulated switched accessory supplies, protection, and passives on the common PCB. Separate population variants share the bare board. |
 
 ## Proposed GPIO assignment
 

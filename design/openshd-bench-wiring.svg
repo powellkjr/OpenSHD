@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1152" viewBox="0 0 1040 1152" role="img" aria-labelledby="title desc">
-  <title id="title">OpenSHD bench wiring</title>
-  <desc id="desc">Pin-by-pin connections for the Hosyond ESP32-S3 N16R8, M5Stack A166, SN74AHCT125N, WS2812B ring, DFPlayer Mini, KY-040, and pushbuttons.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1240" viewBox="0 0 1040 1240" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSHD v0.3 bench wiring</title>
+  <desc id="desc">Pin-by-pin connections for the Hosyond ESP32-S3 N16R8, M5Stack A166, SN74AHCT125N, WS2812B ring, native 3.3 V microSD, JESSINIE bench power, KY-040, and pushbuttons.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
       <path d="M0 0L8 4L0 8Z" fill="#205e9e"/>
@@ -22,21 +22,23 @@
     .plus { fill: #a12b2b }
     .ground { fill: #263b53 }
   </style>
-  <rect width="1040" height="1152" fill="#fff"/>
-  <text x="24" y="47" class="title">OpenSHD bench wiring</text>
-  <text x="24" y="76" class="note">Hosyond ESP32-S3 N16R8 + M5Stack Atomic Audio 3.5 Base (A166) + 16-pixel WS2812B ring</text>
+  <rect width="1040" height="1240" fill="#fff"/>
+  <text x="24" y="47" class="title">OpenSHD v0.3 bench wiring</text>
+  <text x="24" y="76" class="note">Planning wiring with Hosyond ESP32-S3 N16R8, A166, microSD, and 16-pixel WS2812B</text>
 
-  <rect x="24" y="96" width="992" height="143" rx="12" class="panel"/>
-  <text x="44" y="124" class="section">Power and common ground</text>
-  <text x="44" y="152" class="note">Computer USB → Hosyond. Leave the Hosyond 5V header open in this setup.</text>
-  <text x="44" y="176" class="pin plus">External regulated +5 V</text>
-  <text x="302" y="176" class="note">→ A166 pin 6, AHCT pin 14, ring +5V, ring capacitor +, DFPlayer VCC</text>
-  <text x="44" y="200" class="pin ground">Common GND</text>
-  <text x="302" y="200" class="note">→ supply −, Hosyond GND, A166 pin 8, AHCT pin 7, ring GND, ring capacitor −</text>
-  <text x="44" y="224" class="note">Wire with power off. Turn on the external 5 V rail before USB so the peripherals are powered before data is driven.</text>
+  <rect x="24" y="96" width="992" height="224" rx="12" class="panel"/>
+  <text x="44" y="126" class="section">Bench power and USB programming</text>
+  <text x="44" y="154" class="note">Rear charging USB-C → JESSINIE input. Start with one protected 1S cell on BAT+ and BAT−.</text>
+  <text x="44" y="177" class="note">Module 5 V output → physical system switch → switched 5 V rail.</text>
+  <text x="44" y="200" class="note">Switched rail → A166 pin 6, AHCT pin 14, ring +5 V, and Hosyond 5 V through removable jumper JP1.</text>
+  <text x="44" y="223" class="note">All grounds common, including charger, cell negative, Hosyond, A166 pin 8, AHCT pin 7, ring, and SD.</text>
+  <text x="44" y="250" class="head">PC USB programming</text>
+  <text x="44" y="273" class="note">Switch system power off and remove JP1 before connecting PC USB. The battery can stay installed.</text>
+  <text x="44" y="296" class="note">Isolate peripheral signals with unverified backfeed paths. Verify module behavior before battery operation.</text>
 
+  <g transform="translate(0 83)">
   <rect x="24" y="255" width="992" height="303" rx="12" class="panel"/>
-  <text x="44" y="283" class="section">Headset audio</text>
+  <text x="44" y="283" class="section">A166 headset and speaker audio</text>
   <rect x="44" y="301" width="270" height="205" rx="8" class="part"/>
   <rect x="726" y="301" width="270" height="205" rx="8" class="part"/>
   <text x="60" y="327" class="head">Hosyond header labels</text>
@@ -73,8 +75,8 @@
     <text x="520" y="453">ESP32 TX · headphone playback</text>
     <text x="520" y="480">ESP32 RX · headset mic capture</text>
   </g>
-  <text x="44" y="528" class="note">Leave A166 pin 1 (3V3) open. The A166 uses the I²S bit clock without a separate MCLK connection.</text>
-  <text x="44" y="548" class="note">Match the A166 top-view pin map and set its mic switch to OFF for the external CTIA headset mic.</text>
+  <text x="44" y="528" class="note">Leave A166 pin 1 (3V3) open. No separate MCLK lead in this bench plan.</text>
+  <text x="44" y="548" class="note">Set the mic switch OFF for the external CTIA headset mic. Validate firmware speaker and headset selection.</text>
 
   <rect x="24" y="574" width="992" height="291" rx="12" class="panel"/>
   <text x="44" y="602" class="section">LED ring and SN74AHCT125N</text>
@@ -99,18 +101,19 @@
   <text x="398" y="827" class="note">C2 positive to +5 V and negative to GND.</text>
 
   <rect x="24" y="882" width="992" height="246" rx="12" class="panel"/>
-  <text x="44" y="914" class="section">Controls and DFPlayer Mini</text>
+  <text x="44" y="914" class="section">Controls and optional microSD card</text>
   <text x="44" y="946" class="head">KY-040 and pushbuttons</text>
   <text x="44" y="972" class="pin">KY-040 CLK → IO12   DT → IO13   SW → IO14</text>
   <text x="44" y="996" class="note">KY-040 VCC → Hosyond 3V3. KY-040 GND → common GND.</text>
   <text x="44" y="1020" class="note">PTT → IO4 and GND. ISAC → IO15 and GND.</text>
   <text x="44" y="1044" class="note">Use opposite switch terminals. Enable pull-ups in firmware</text>
   <text x="44" y="1065" class="note">for both buttons and encoder SW. A press reads LOW.</text>
-  <text x="548" y="946" class="head">DFPlayer Mini · standalone playback</text>
-  <text x="548" y="972" class="pin">IO17 (TX) → R2 (1 kΩ) → DFPlayer RX</text>
-  <text x="548" y="996" class="pin">DFPlayer TX → IO18 (RX)</text>
-  <text x="548" y="1020" class="note">VCC → +5 V. GND next to SPK pins → common GND.</text>
-  <text x="548" y="1044" class="note">Optional 8 Ω speaker goes across SPK1 and SPK2.</text>
-  <text x="548" y="1065" class="note">Keep both speaker leads isolated from GND and the A166.</text>
-  <text x="44" y="1102" class="note">The A166 remains the headset audio path. The DFPlayer uses its own speaker and a microSD card.</text>
+  <text x="548" y="946" class="head">3.3 V six-pin SPI microSD breakout</text>
+  <text x="548" y="972" class="pin">CLK → IO39  MOSI → IO40</text>
+  <text x="548" y="996" class="pin">MISO → IO41  CS → IO42</text>
+  <text x="548" y="1020" class="note">3V3 → Hosyond 3V3. GND → common ground.</text>
+  <text x="548" y="1044" class="note">Verify pull-ups, decoupling, and deselected MISO.</text>
+  <text x="548" y="1065" class="note">The ESP32 plays audio from internal flash or microSD.</text>
+  <text x="44" y="1102" class="note">GPIO21 LED power enable is a production planning assignment. This bench uses the common switched 5 V rail.</text>
+  </g>
 </svg>
