@@ -1,6 +1,6 @@
 # OpenSHD design decisions
 
-This record reconciles the current Fusion mock-up, bench design, [wearable BOM](OpenSHD-BOM.md), and the [architecture update v0.3](OpenSHD-Architecture-Update-v0.3.md). KiCad remains on hold pending mechanical and bench checks.
+This record reconciles the current Fusion mock-up, bench design, [wearable BOM](OpenSHD-BOM.md), and the [architecture update v0.4](OpenSHD-Architecture-Update-v0.4.md). KiCad remains on hold pending mechanical and bench checks.
 
 ## Agreed direction
 
@@ -11,6 +11,8 @@ This record reconciles the current Fusion mock-up, bench design, [wearable BOM](
 - **Controls and feedback.** Dedicated PTT and ISAC buttons, a clickable encoder, an addressable LED ring, and haptics are part of the design. The physical power switch works independently of firmware. The KY-040 is the menu control. Rotation selects party or private chat on the default screen and adjusts the active setting on screens such as brightness and volume. The center click acts as select or confirm.
 - **Main PCB.** Use one common PCB for standard and Flipper-enabled builds. Put all expansion circuitry in one optional population area with separate assembly BOM and placement variants. The host performs accessory functions in OpenSHD firmware. Factory-assembled SMT is preferred, with hand-solderable final assembly. Evaluate two or four layers for cost, audio noise, RF, and power routing. Publish KiCad sources, Gerbers, BOM, placement files, firmware, and assembly instructions after validation.
 - **Storage and playback.** Every production board gets a microSD socket. A card is optional and firmware handles its absence or failure. Default cues live in ESP32 internal flash, with extra clips and other data on microSD. The ESP32 handles playback, decoding, and volume. The DFPlayer and its separate card are retired.
+- **Skills and voice packs.** Local buttons, serial controls, and future speech inputs use the same dispatcher with stable skill and event IDs. Default original or licensed cues reside in flash. Optional versioned voice packs on microSD can override individual events, with flash or a generic cue as fallback. Phone and server features are optional extensions. Prototype event priorities, cancellation, and audio behavior during PTT before adding those extensions.
+- **Manufacturing.** Standard and Expanded share a bare PCB and differ in assembly BOM and placement data. Evaluate JLCPCB economic assembly and PCBWay using comparable small-batch quotes after the circuit, dimensions, and BOM stabilize. OpenSHD Lite remains an ESP32-based wiring proposal.
 
 ## Wearable enclosure and power
 
@@ -28,13 +30,13 @@ This record reconciles the current Fusion mock-up, bench design, [wearable BOM](
 
 ## Bench wiring and power
 
-Use the [v0.3 bench wiring diagram](openshd-bench-wiring.svg) and the [proposed GPIO map](OpenSHD-GPIO-Map.md). Keep the existing A166 I²C/I²S, KY-040, PTT, ISAC, and ring data connections. Add one native 3.3 V SPI microSD breakout on GPIO39/40/41/42 for SCK/MOSI/MISO/CS. Verify its pull-ups, decoupling, and deselected MISO behavior. The A166 handles headset capture and playback. Validate speaker amplifier control and output selection in firmware.
+Use the [dual-cell Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz), [55-jumper checklist](OpenSHD-Bench-Wiring-Checklist.md), and [sequence diagram](openshd-breadboard-hookup.svg). The sketch shows A166, KY-040, PTT, ISAC, the ring, and native 3.3 V microSD on GPIO39/40/41/42 (SCK/MOSI/MISO/CS). Verify the card breakout's pull-ups, decoupling, and MISO release. The earlier single-cell sketch and diagram are historical.
 
-The [editable v0.3 Fritzing sketch](OpenSHD-Bench-v0.3.fzz) uses connector representations for the power board, microSD module, and power controls. Use the SVG for the pin-by-pin wiring reference. The [v0.2 sketch](OpenSHD-Bench.fzz) is kept for reference.
+Start testing with one protected 1S cell. Two holders share ground and SW2 selects one positive at a time. Select a break-before-make switch rated for actual charge and discharge current. One JESSINIE USB-C charge/discharge module supplies the bench. Its IC, current capability, charge settings, load sharing, and low-load shutdown remain unverified. External regulated bench power is an option for initial firmware work. Production targets an integrated PMIC, with BQ24074 plus a converter as a fallback.
 
-Start battery testing with one protected 1S cell. Use the JESSINIE USB-C charge/discharge board as the bench 5 V front end. Its IC, current capability, charge settings, load sharing, and low-load shutdown remain unverified. External regulated bench power is an alternative for initial firmware work. The production PCB targets an integrated PMIC, with BQ24074 plus a converter as a fallback.
+SW1 controls the common system 5 V rail. SW3 opens the link from that rail to the Hosyond 5 V input. Open both switches before plugging in PC USB. Keep grounds common and verify isolation from peripheral power and signal paths before debugging with peripherals energized. Production targets automatic USB source isolation.
 
-A physical switch controls the common 5 V system rail. A removable jumper connects that rail to the Hosyond 5 V input for battery operation. For USB programming, switch system power off and remove the jumper before connecting PC USB. Keep grounds common and verify isolation from peripheral power and signal paths before debugging with peripherals energized. Production targets automatic source isolation without battery removal or a manual jumper.
+The proposed DRV2605L breakout and separate 3 V ERM coin motor share the A166 I²C bus. Select and validate the breakout, power budget, settings, and motor in the real enclosure before adding the branch to Fritzing. See the [proposed haptic bench wiring](OpenSHD-Bench-Wiring-Checklist.md#proposed-haptic-branch).
 
 ## Flipper population option
 

@@ -1,4 +1,4 @@
-# OpenSHD v0.3 bench BOM and production targets
+# OpenSHD v0.4 bench BOM and production targets
 
 Use the **Hosyond ESP32-S3 N16R8** with the **M5Stack Atomic Audio 3.5 Base (A166)** and its onboard **ES8311 mono audio codec**. Quantities below are per beacon. Double the audio and processor parts for a two-beacon push-to-talk test.
 
@@ -19,8 +19,8 @@ The A166 supplies mono playback and captures the headset microphone. Follow the 
 | 1 | Clickable KY-040 rotary encoder | Match the existing Fusion part. Check shaft and bushing length, PCB orientation, connector exit, and click travel against the physical module. |
 | 2 | E-Switch `TL1105AF160Q`, normally open tactile switch | Use one for PTT and one for ISAC. The switch body is 6 × 6 mm. Use printed actuators and capture the parts on the fixed frame where supported by the enclosure. [Switch drawing](https://www.digikey.com/en/products/detail/e-switch/TL1105AF160Q/80826) |
 | 1 | Tayda 16-pixel WS2812B 5 V ring | 48 mm OD and 31 mm ID, matching the current ring reference. Use a keyed carrier, diffuser, and a detachable three-wire lead for the swappable front. [Exact-size ring](https://www.taydaelectronics.com/ws2812b-16bit-led-5050-rgb-ring-module.html) |
-| 1 each | `74AHCT125`, `TPS22918`, 330 Ω resistor, 680 µF capacitor rated at least 6.3 V, and local bypass capacitors | Translate LED data to 5 V. Use a default-off load switch and power the buffer from the switched rail. Place the series resistor near the ring and bulk capacitance across its supply. Size the load-switch rise time for the inrush from that capacitor. [Level shifting](https://learn.adafruit.com/neopixel-levelshifter) · [Load switch](https://www.ti.com/product/TPS22918) · [NeoPixel wiring](https://learn.adafruit.com/neopixel-uberguide/best-practices) |
-| 1 each | Adafruit `2305` DRV2605L I²C driver and Adafruit `1201` coin motor | Configure the driver for an eccentric rotating mass motor and the motor’s rated voltage. Attach the motor to the shell and keep its wiring separate from the headset mic lead. [Driver](https://www.adafruit.com/product/2305) · [Motor](https://www.adafruit.com/product/1201) |
+| 1 each | `SN74AHCT125N`, 330 Ω resistor, 100 nF bypass capacitor, and 680 µF capacitor rated at least 6.3 V | The bench uses the common switched 5 V rail for the buffer and ring. A default-off LED load switch such as TPS22918 is a production candidate, subject to inrush and rise-time checks. [Level shifting](https://learn.adafruit.com/neopixel-levelshifter) · [Load switch](https://www.ti.com/product/TPS22918) · [NeoPixel wiring](https://learn.adafruit.com/neopixel-uberguide/best-practices) |
+| 1 each | DRV2605L I²C breakout and separate adhesive two-wire 3 V ERM coin motor | Bench candidates. Target 10–12 mm diameter, 3–4 mm thick, 10,000–15,000 RPM, and about 60–100 mA or less. Verify motor voltage, peak draw, rated/overdrive settings and calibration. Mount the motor on the shell and test vibration through clothing. [Driver pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts) |
 | 1 | Native 3.3 V six-pin SPI microSD breakout | Bench module, approximately 17.9 × 17.9 mm. Verify pull-ups, decoupling, and MISO release. Card insertion is optional. |
 
 ## Wearable power and assembly
@@ -28,9 +28,9 @@ The A166 supplies mono playback and captures the headset microphone. Follow the 
 | Qty | Part | Integration |
 | ---: | --- | --- |
 | 1 | JESSINIE USB-C charge/discharge module | Bench front end, approximately 25 × 17 mm with advertised 5 V / 2 A output. Exact IC, safe current, charge behavior, and load sharing are unverified. Start with one protected cell. |
-| 1 | Removable 5 V programming-isolation jumper | Install between the switched rail and Hosyond 5 V input for battery operation. Remove with system power off before connecting PC USB. |
+| 1 | SW3 ESP32 5 V isolation switch (bench) | Opens the connection between switched 5 V and the Hosyond 5 V input. Open SW3 with system power off before connecting PC USB. |
 | 2 | Protected 18650 cells and insulated contacts | One selected cell supplies the system and the other stays in reserve. CAD allows Ø18.8 × 69.3 mm per cell. Cell model, charge limits, contact hardware, and removal clearance remain open. |
-| 2 | DAOKI SS12F15 panel-mount SPDT slide switches | Stack on the rear face above the charge port. The lower switch selects the battery and the upper switch controls system power. CAD uses 15 mm mounting centers. Verify non-shorting changeover and DC current capacity for the selector. Use a low-current load-switch enable for the power slide if the switch cannot carry system current directly. [Selected switch](https://www.amazon.com/dp/B08SLPWDR9) · [Family drawing](https://www.pic.com.hk/cn/pop/pdf/9slideswitch/ss12f15.pdf) |
+| 2 | Rear-mounted cell selector SW2 and system power switch SW1 | CAD models SS12F15-family envelopes at 15 mm mounting centers. Select a break-before-make SPDT for SW2 and check DC current limits through the selected cell path. Use the power slide as a low-current enable if it cannot carry the system rail. The sketch shows SS12F15-style parts as wiring references. [Selected switch](https://www.amazon.com/dp/B08SLPWDR9) · [Family drawing](https://www.pic.com.hk/cn/pop/pdf/9slideswitch/ss12f15.pdf) |
 | 1 if needed | Adafruit `5580` MAX17048 fuel gauge | On the shared I²C bus. Sense the cell at the charger battery connection and check off-state current with the final harness. [Fuel gauge](https://www.adafruit.com/product/5580) |
 | 6 | M5 screws and heat-set inserts | Two front and four battery-door fasteners. Match insert diameter, installation depth, and screw length to the modeled bosses and measured hardware. |
 | As fitted | Hosyond carrier or soldered harness, keyed connectors, stranded wire, short shielded audio leads, printed mounts, and M3 hardware for the LED and rotary carrier | Keep the headset harness clear of the switching regulator, ring return, and moving cover. Verify hardware engagement before fixing the carrier stack. |
@@ -48,9 +48,11 @@ The rear charging connector feeds the power module. The upper slide controls the
 | LED | Integrated level shifting and default-off power control. |
 | Flipper | Optional socket, regulated switched accessory supplies, protection, and passives on the common PCB. Separate population variants share the bare board. |
 
+Publish separate standard and expanded BOM/CPL files for the same main PCB. Select manufacturer and assembly catalog numbers after validation. Verify stock, alternatives, side placement, and assembly classification before comparing actual fabrication and assembly quotes. See the [v0.4 manufacturing plan](OpenSHD-Architecture-Update-v0.4.md#12-manufacturing-and-builder-configurations).
+
 ## Proposed GPIO assignment
 
-Use the [current Hosyond GPIO map](OpenSHD-GPIO-Map.md) and [bench wiring diagram](openshd-bench-wiring.svg) for the A166 and related controls.
+Use the [current Hosyond GPIO map](OpenSHD-GPIO-Map.md) and [current bench wiring checklist](OpenSHD-Bench-Wiring-Checklist.md) for the A166 and related controls.
 
 ## Fit and audio checks before freezing the enclosure
 

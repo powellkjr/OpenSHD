@@ -1,39 +1,39 @@
 # OpenSHD GPIO and expansion map
 
-This is the planning allocation in [architecture v0.3](OpenSHD-Architecture-Update-v0.3.md). Confirm exposed pins, the onboard RGB LED connection, and supply behavior on the purchased Hosyond N16R8 revision before layout or use.
+This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.md). “In bench sketch” indicates saved connections in the [dual-cell wiring reference](OpenSHD-Bench-Wiring-Checklist.md). Verify exposed pins, the onboard RGB LED, and power behavior on the purchased Hosyond N16R8 revision before wiring or layout.
 
 ## Hosyond GPIO allocation
 
-| Function | GPIO |
-|---|---|
-| Audio/shared I2C SDA | 5 |
-| Audio/shared I2C SCL | 6 |
-| Audio BCLK | 7 |
-| Audio LRCLK | 8 |
-| ESP TX to codec | 9 |
-| ESP RX from codec | 10 |
-| PTT | 4 |
-| ISAC | 15 |
-| Encoder CLK | 12 |
-| Encoder DT | 13 |
-| Encoder click | 14 |
-| LED ring data | 11 |
-| LED power enable | 21 |
-| Shared SD/Flipper SPI SCK | 39 |
-| Shared SD/Flipper SPI MOSI | 40 |
-| Shared SD/Flipper SPI MISO | 41 |
-| SD chip select | 42 |
-| Flipper chip select | 16 |
-| Flipper UART TX | 1 |
-| Flipper UART RX | 2 |
-| Flipper power enable | 47 |
-| Flipper pin 6 | 38 (provisional) |
-| Flipper pin 7 | 48 (provisional) |
-| Flipper pin 10 | 17 |
-| Flipper pin 12 | 18 |
-| Flipper pin 17 | TBD |
-| DRV2605L haptics | Shared I2C |
-| MAX17048 fuel gauge, if retained | Shared I2C |
+| Function | GPIO | Status |
+|---|---|---|
+| Audio/shared I2C SDA | 5 | In bench sketch |
+| Audio/shared I2C SCL | 6 | In bench sketch |
+| Audio BCLK | 7 | In bench sketch |
+| Audio LRCLK | 8 | In bench sketch |
+| ESP TX to codec | 9 | In bench sketch |
+| ESP RX from codec | 10 | In bench sketch |
+| PTT | 4 | In bench sketch |
+| ISAC | 15 | In bench sketch |
+| Encoder CLK | 12 | In bench sketch |
+| Encoder DT | 13 | In bench sketch |
+| Encoder click | 14 | In bench sketch |
+| LED ring data | 11 | In bench sketch |
+| LED power enable | 21 | Production proposal |
+| Shared SD/Flipper SPI SCK | 39 | SD in bench sketch · Flipper share proposed |
+| Shared SD/Flipper SPI MOSI | 40 | SD in bench sketch · Flipper share proposed |
+| Shared SD/Flipper SPI MISO | 41 | SD in bench sketch · Flipper share proposed |
+| SD chip select | 42 | In bench sketch |
+| Flipper chip select | 16 | Production proposal |
+| Flipper UART TX | 1 | Production proposal |
+| Flipper UART RX | 2 | Production proposal |
+| Flipper power enable | 47 | Production proposal |
+| Flipper pin 6 | 38 (provisional) | Provisional · verify pin and onboard LED |
+| Flipper pin 7 | 48 (provisional) | Provisional · verify pin and onboard LED |
+| Flipper pin 10 | 17 | Production proposal |
+| Flipper pin 12 | 18 | Production proposal |
+| Flipper pin 17 | TBD | Unassigned |
+| DRV2605L haptics | Shared I2C | Bench proposal · 0x5A |
+| MAX17048 fuel gauge, if retained | Shared I2C | Optional · pending power tests |
 
 The plan assigns 23 conservative GPIOs and two provisional ones. Verify both GPIO38 and GPIO48 before counting on either. Complete coverage still needs one native signal. Evaluate an alternate usable GPIO or an I²C-controlled LED power enable. Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Native USB access and the two side-facing ports are part of the current mechanical fit. [Espressif DevKitC-1 revision and power reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 

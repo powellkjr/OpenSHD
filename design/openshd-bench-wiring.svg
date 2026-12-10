@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1240" viewBox="0 0 1040 1240" role="img" aria-labelledby="title desc">
-  <title id="title">OpenSHD v0.3 bench wiring</title>
+  <title id="title">OpenSHD v0.3 bench wiring · historical single-cell draft</title>
   <desc id="desc">Pin-by-pin connections for the Hosyond ESP32-S3 N16R8, M5Stack A166, SN74AHCT125N, WS2812B ring, native 3.3 V microSD, JESSINIE bench power, KY-040, and pushbuttons.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
@@ -23,7 +23,7 @@
     .ground { fill: #263b53 }
   </style>
   <rect width="1040" height="1240" fill="#fff"/>
-  <text x="24" y="47" class="title">OpenSHD v0.3 bench wiring</text>
+  <text x="24" y="47" class="title">OpenSHD v0.3 bench wiring · historical single-cell draft</text>
   <text x="24" y="76" class="note">Planning wiring with Hosyond ESP32-S3 N16R8, A166, microSD, and 16-pixel WS2812B</text>
 
   <rect x="24" y="96" width="992" height="224" rx="12" class="panel"/>

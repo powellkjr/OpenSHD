@@ -1,0 +1,89 @@
+@startuml
+title OpenSHD v0.3 · All 55 breadboard jumpers
+skinparam defaultFontName SansSerif
+skinparam sequenceMessageAlign center
+hide footbox
+hide unlinked
+participant "Cells" as Cells
+participant "Switches" as Switches
+participant "Charger" as Charger
+participant "Breadboard / rails" as Board
+participant "ESP32-S3" as ESP
+participant "A166" as Audio
+participant "microSD" as SD
+participant "Encoder / buttons" as Controls
+participant "LED buffer / C1" as Buffer
+participant "R1 / C2 / ring" as LED
+
+legend top
+  Each arrow is one physical jumper. Its number matches Fritzing and the Markdown checklist.
+  An example landing is I51 for SD1.CS seated in J51. I51 and J51 share a breadboard strip.
+  Arrows show hookup endpoints. Signal direction may differ.
+endlegend
+
+group Battery, charger, switches and rail feeds
+Switches -> Cells : W529 · SW2.B\n→ BAT1.+
+Switches -> Cells : W531 · SW2.A\n→ BAT2.+
+Charger -> Switches : W533 · PWR1.BAT\n→ SW2.COM
+Cells -> Charger : W123 · BAT1.−\n→ PWR1.battery GND
+Cells -> Charger : W124 · BAT2.−\n→ PWR1.battery GND
+Charger -> Charger : W111 · PWR1.battery GND\n→ PWR1.output GND
+Charger -> Board : W112 · PWR1.output GND\n→ Z52 (GND rail)
+Charger -> Switches : W113 · PWR1.OUT\n→ SW1.COM
+Switches -> Board : W114 · SW1.A\n→ Y51 (switched 5 V rail)
+Board -> Switches : W115 · Y52 (switched 5 V rail)\n→ SW3.COM
+Switches -> ESP : W116 · SW3.A\n→ A21 (ESP32.5V (J1-21) in B21)
+Board -> Board : W15 · Z3 (GND rail)\n→ X3 (GND rail)
+ESP -> Board : W14 · A22 (ESP32.GND (J1-22) in B22)\n→ X22 (GND rail)
+end
+group A166 audio and power
+ESP -> Audio : W1 · A5 (ESP32.GPIO5 (J1-5) in B5)\n→ A166.SDA (pin 4)
+ESP -> Audio : W2 · A6 (ESP32.GPIO6 (J1-6) in B6)\n→ A166.SCL (pin 2)
+ESP -> Audio : W3 · A7 (ESP32.GPIO7 (J1-7) in B7)\n→ A166.SCLK (pin 9)
+ESP -> Audio : W4 · A12 (ESP32.GPIO8 (J1-12) in B12)\n→ A166.LRCK (pin 5)
+ESP -> Audio : W5 · A15 (ESP32.GPIO9 (J1-15) in B15)\n→ A166.DSDIN (pin 3)
+ESP -> Audio : W6 · A16 (ESP32.GPIO10 (J1-16) in B16)\n→ A166.ASDOUT (pin 7)
+Audio -> Board : W12 · A166.5V (pin 6)\n→ Y25 (switched 5 V rail)
+Audio -> Board : W13 · A166.GND (pin 8)\n→ X9 (GND rail)
+end
+group microSD power and SPI
+ESP -> SD : W100 · C1 (ESP32.3V3 (J1-1) in B1)\n→ I52 (SD1.3V3 (pin 1) in J52)
+Board -> SD : W101 · Z54 (GND rail)\n→ I47 (SD1.GND (pin 6) in J47)
+ESP -> SD : W105 · I6 (ESP32.GPIO42 (J3-6) in J6)\n→ I51 (SD1.CS (pin 2) in J51)
+ESP -> SD : W104 · I7 (ESP32.GPIO41 (J3-7) in J7)\n→ I48 (SD1.MISO (pin 5) in J48)
+ESP -> SD : W103 · I8 (ESP32.GPIO40 (J3-8) in J8)\n→ I50 (SD1.MOSI (pin 3) in J50)
+ESP -> SD : W102 · I9 (ESP32.GPIO39 (J3-9) in J9)\n→ I49 (SD1.CLK (pin 4) in J49)
+end
+group Rotary encoder and pushbuttons
+ESP -> Controls : W31 · A18 (ESP32.GPIO12 (J1-18) in B18)\n→ B48 (KY-040.CLK in A48)
+ESP -> Controls : W32 · A19 (ESP32.GPIO13 (J1-19) in B19)\n→ B49 (KY-040.DT in A49)
+ESP -> Controls : W33 · A20 (ESP32.GPIO14 (J1-20) in B20)\n→ B50 (KY-040.SW in A50)
+ESP -> Controls : W34 · A1 (ESP32.3V3 (J1-1) in B1)\n→ B51 (KY-040.Vcc in A51)
+Controls -> LED : W29 · C52 (KY-040.GND in A52)\n→ I61 (C2.− in J61)
+Controls -> Board : W35 · B52 (KY-040.GND in A52)\n→ I31 (button GND strip)
+ESP -> Controls : W36 · A4 (ESP32.GPIO4 (J1-4) in B4)\n→ I60 (PTT.terminal 1 in F60)
+Controls -> Board : W37 · I58 (PTT.terminal 3 in F58)\n→ H31 (button GND strip)
+ESP -> Controls : W38 · A8 (ESP32.GPIO15 (J1-8) in B8)\n→ I56 (ISAC.terminal 1 in F56)
+Controls -> Board : W39 · H54 (ISAC.terminal 3 in F54)\n→ G31 (button GND strip)
+end
+group LED buffer, resistor, capacitors and ring
+ESP -> Buffer : W7 · A17 (ESP32.GPIO11 (J1-17) in B17)\n→ D25 (U1.1A (pin 2) in E25)
+Buffer -> LED : W8 · D26 (U1.1Y (pin 3) in E26)\n→ I63 (R1.buffer lead in G63)
+LED -> LED : W9 · D63 (R1.DIN lead in E63)\n→ Ring.DIN
+Buffer -> Board : W16 · I43 (C1.5 V lead in H43)\n→ Y43 (switched 5 V rail)
+Buffer -> Board : W17 · D27 (U1.2OE_n (pin 4) in E27)\n→ Y46 (switched 5 V rail)
+Buffer -> Board : W18 · I28 (U1.3OE_n (pin 10) in F28)\n→ Y49 (switched 5 V rail)
+Buffer -> Board : W19 · I25 (U1.4OE_n (pin 13) in F25)\n→ Y45 (switched 5 V rail)
+Buffer -> Board : W20 · D30 (U1.GND (pin 7) in E30)\n→ Z51 (GND rail)
+Buffer -> Board : W21 · D24 (U1.1OE_n (pin 1) in E24)\n→ Z43 (GND rail)
+Buffer -> Board : W22 · D28 (U1.2A (pin 5) in E28)\n→ Z47 (GND rail)
+Buffer -> Board : W23 · I29 (U1.3A (pin 9) in F29)\n→ Z49 (GND rail)
+Buffer -> Board : W24 · I26 (U1.4A (pin 12) in F26)\n→ Z45 (GND rail)
+Buffer -> Buffer : W25 · I42 (C1.ground lead in H42)\n→ B30 (U1.GND (pin 7) in E30)
+Board -> LED : W26 · Y59 (switched 5 V rail)\n→ I62 (C2.+ in J62)
+LED -> LED : W27 · H62 (C2.+ in J62)\n→ Ring.VDD
+Board -> LED : W28 · Z59 (GND rail)\n→ G61 (C2.− in J61)
+LED -> LED : W30 · H61 (C2.− in J61)\n→ Ring.GND
+Buffer -> Buffer : W534 · I24 (U1.VCC (pin 14) in F24)\n→ G43 (C1.5 V lead in H43)
+end
+@enduml
