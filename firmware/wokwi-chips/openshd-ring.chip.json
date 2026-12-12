@@ -1,0 +1,15 @@
+{
+  "name": "OpenSHD Diffuser Ring",
+  "author": "OpenSHD",
+  "pins": ["DIN", "VCC", "GND"],
+  "display": {"width": 192, "height": 192},
+  "controls": [
+    {"id": "mode", "label": "Rendering (0 raw, 1 segments, 2 diffuser)", "type": "range", "min": 0, "max": 2, "step": 1},
+    {"id": "diffusion", "label": "Diffusion (%)", "type": "range", "min": 0, "max": 100, "step": 1},
+    {"id": "ledCount", "label": "LED count", "type": "range", "min": 1, "max": 64, "step": 1},
+    {"id": "innerDiameter", "label": "Inner diameter (px)", "type": "range", "min": 0, "max": 184, "step": 1},
+    {"id": "outerDiameter", "label": "Outer diameter (px)", "type": "range", "min": 8, "max": 188, "step": 1},
+    {"id": "rotation", "label": "LED 0 angle (degrees clockwise from top)", "type": "range", "min": 0, "max": 359, "step": 1},
+    {"id": "clockwise", "label": "Clockwise LED order (0 or 1)", "type": "range", "min": 0, "max": 1, "step": 1}
+  ]
+}

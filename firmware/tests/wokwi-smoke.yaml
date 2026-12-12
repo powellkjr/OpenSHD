@@ -1,0 +1,102 @@
+name: OpenSHD serial and button smoke test
+version: 1
+author: OpenSHD
+steps:
+  - wait-serial: "OpenSHD ready"
+  - set-control:
+      part-id: isac
+      name: pressed
+      value: 1
+  - wait-serial: "INPUT isac down result=ok menu=home"
+  - set-control:
+      part-id: isac
+      name: pressed
+      value: 0
+  - wait-serial: "INPUT isac up result=ok menu=home"
+  - write-serial: "voice pulse\n"
+  - wait-serial: "ISAC says: Pulse activated."
+  - write-serial: "battery 12 discharging\n"
+  - wait-serial: "ISAC says: Battery low. 12 percent remaining."
+  - wait-serial: "battery=12 charging=off"
+  - write-serial: "accessory attach\n"
+  - wait-serial: "accessory=present"
+  - write-serial: "rx begin party open demo 1\n"
+  - wait-serial: "rx=demo"
+  - write-serial: "rx end party open demo 1\n"
+  - wait-serial: "tx=off rx=-"
+  - set-control:
+      part-id: ptt
+      name: pressed
+      value: 1
+  - wait-serial: "INPUT ptt down result=ok menu=home channel=party target=open volume=60 tx=on rx=-"
+  - set-control:
+      part-id: ptt
+      name: pressed
+      value: 0
+  - wait-serial: "INPUT ptt up result=ok menu=home channel=party target=open volume=60 tx=off rx=-"
+  - set-control:
+      part-id: menu
+      name: pressed
+      value: 1
+  - wait-serial: "INPUT encoder-click down result=ok menu=home"
+  - set-control:
+      part-id: menu
+      name: pressed
+      value: 0
+  - wait-serial: "INPUT encoder-click up result=ok menu=actions"
+  - write-serial: "isac\n"
+  - wait-serial: "ISAC says: Channels"
+  - write-serial: "click\n"
+  - wait-serial: "INPUT encoder-click tap result=ok menu=actions"
+  - write-serial: "isac\n"
+  - wait-serial: "ISAC says: Select channel"
+  - write-serial: "voice channel squad 0421\nvoice channel party 0217\n"
+  - wait-serial: "ISAC says: Channel set to party 0217."
+  - write-serial: "click\n"
+  - wait-serial: "INPUT encoder-click tap result=ok menu=channels"
+  - set-control:
+      part-id: menu-next
+      name: pressed
+      value: 1
+  - wait-serial: "INPUT encoder cw result=ok menu=channels channel=squad"
+  - set-control:
+      part-id: menu-next
+      name: pressed
+      value: 0
+  - write-serial: "click\n"
+  - wait-serial: "INPUT encoder-click tap result=ok menu=actions"
+  - write-serial: "back\nturn ccw\nclick\nturn ccw\nclick\n"
+  - wait-serial: "DEMO effect=party"
+  - wait-serial: "DEMO effect=squad"
+  - set-control:
+      part-id: menu-prev
+      name: pressed
+      value: 1
+  - wait-serial: "menu=home channel=party target=0217"
+  - set-control:
+      part-id: menu-prev
+      name: pressed
+      value: 0
+  - write-serial: "demo.lowbattery\n"
+  - wait-serial: "DEMO effect=low-battery mode=demo.lowbattery"
+  - delay: 3s
+  - write-serial: "status\n"
+  - wait-serial: "led=low-battery demo=demo.lowbattery"
+  - write-serial: "anim.status\n"
+  - wait-serial: "ANIM engine=1 effect=low-battery"
+  - write-serial: "demo.accessoryscan\n"
+  - wait-serial: "HAPTIC demo effect=accessory-scan waveform=108 queued"
+  - wait-serial: "DEMO effect=accessory-scan mode=demo.accessoryscan"
+  - write-serial: "haptic demo off\n"
+  - wait-serial: "HAPTIC demo off"
+  - write-serial: "haptic demo on\n"
+  - wait-serial: "HAPTIC demo on"
+  - wait-serial: "HAPTIC demo effect=accessory-scan waveform=108 queued"
+  - write-serial: "demo.jammer\n"
+  - wait-serial: "DEMO effect=jammer mode=demo.jammer"
+  - write-serial: "ptt down\n"
+  - wait-serial: "tx=on rx=- led=transmit demo=demo.jammer"
+  - write-serial: "ptt up\n"
+  - wait-serial: "tx=off rx=- led=jammer demo=demo.jammer"
+  - write-serial: "demo.stop\n"
+  - wait-serial: "menu=home channel=party"

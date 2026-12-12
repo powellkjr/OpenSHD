@@ -1,0 +1,9 @@
+{
+  "name": "OpenSHD DRV2605L and ERM",
+  "author": "OpenSHD",
+  "pins": ["SDA", "SCL", "VCC", "GND"],
+  "display": {"width": 236, "height": 148},
+  "controls": [
+    {"id": "ratedRpm", "label": "Motor rated RPM", "type": "range", "min": 1000, "max": 30000, "step": 100}
+  ]
+}

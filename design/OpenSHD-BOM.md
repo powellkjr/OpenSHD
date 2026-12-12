@@ -22,6 +22,7 @@ The A166 supplies mono playback and captures the headset microphone. Follow the 
 | 1 each | `SN74AHCT125N`, 330 Ω resistor, 100 nF bypass capacitor, and 680 µF capacitor rated at least 6.3 V | The bench uses the common switched 5 V rail for the buffer and ring. A default-off LED load switch such as TPS22918 is a production candidate, subject to inrush and rise-time checks. [Level shifting](https://learn.adafruit.com/neopixel-levelshifter) · [Load switch](https://www.ti.com/product/TPS22918) · [NeoPixel wiring](https://learn.adafruit.com/neopixel-uberguide/best-practices) |
 | 1 each | DRV2605L I²C breakout and separate adhesive two-wire 3 V ERM coin motor | Bench candidates. Target 10–12 mm diameter, 3–4 mm thick, 10,000–15,000 RPM, and about 60–100 mA or less. Verify motor voltage, peak draw, rated/overdrive settings and calibration. Mount the motor on the shell and test vibration through clothing. [Driver pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts) |
 | 1 | Native 3.3 V six-pin SPI microSD breakout | Bench module, approximately 17.9 × 17.9 mm. Verify pull-ups, decoupling, and MISO release. Card insertion is optional. |
+| 1 planned | GY-521 MPU6050 breakout | Six-axis bench motion sensor proposed at I²C address `0x68`. Confirm the breakout before updating the Fritzing sketch or ordering. $2–$5 is the handoff's bench estimate. [Bench and PCBA handoff](OpenSHD-Motion-Sensor-Bench-PCBA-Handoff.md) |
 
 ## Wearable power and assembly
 
@@ -45,6 +46,7 @@ The rear charging connector feeds the power module. The upper slide controls the
 | Audio | Integrate an A166-equivalent ES8311 circuit after validation of capture, playback, and amplifier control. |
 | Power | Integrate a charger and regulated 5 V supply with automatic USB source isolation. PMIC remains open. I²C-enabled IP5306 or equivalent is a candidate. BQ24074 plus converter remains a fallback. |
 | Haptics and monitoring | Integrated haptic driver. Fuel gauge if testing shows it is needed. |
+| Motion and orientation | Separate 6-axis inertial sensor and magnetometer. LSM6DS3TR-C and QMC6310U are evaluation parts. Allow $2–$5 in components pending sourcing and assembly review. [Orientation BOM decision](OpenSHD-Orientation.md) |
 | LED | Integrated level shifting and default-off power control. |
 | Flipper | Optional socket, regulated switched accessory supplies, protection, and passives on the common PCB. Separate population variants share the bare board. |
 

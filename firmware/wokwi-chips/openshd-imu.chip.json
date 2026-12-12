@@ -1,0 +1,13 @@
+{
+  "name": "OpenSHD Orientation Sensors",
+  "author": "OpenSHD",
+  "pins": ["SDA", "SCL", "VCC", "GND"],
+  "display": {"width": 160, "height": 112},
+  "controls": [
+    {"id": "pitch", "label": "Pitch (degrees + 90)", "type": "range", "min": 0, "max": 180, "step": 1},
+    {"id": "roll", "label": "Roll (degrees + 180)", "type": "range", "min": 0, "max": 360, "step": 1},
+    {"id": "heading", "label": "Magnetic heading (degrees)", "type": "range", "min": 0, "max": 359, "step": 1},
+    {"id": "scenario", "label": "Motion: stationary / tilt / rotate / shake / double tap / fall-like", "type": "range", "min": 0, "max": 5, "step": 1},
+    {"id": "fault", "label": "Fault: none / interference / missing mag / missing IMU / overflow", "type": "range", "min": 0, "max": 4, "step": 1}
+  ]
+}

@@ -91,6 +91,8 @@ The current [bench sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz) already omits DFPla
 
 Verify GPIO38/48 are exposed and whether the onboard RGB LED loads either pin. The map uses 23 conservative native GPIOs plus two provisional GPIOs. One additional native signal is needed for complete external signal coverage. Investigate another usable GPIO or I2C-controlled LED power enable; do not assume a final solution. Preserve native USB and avoid PSRAM/strapping conflicts. If GPIO38/48 cannot both be reclaimed, revisit the allocation. Also verify analog capabilities where required; GPIO connectivity alone does not establish analog compatibility.
 
+Standard 9-axis sensing uses the shared 3.3 V I²C bus on GPIO5/6. It is independent of the optional Flipper expansion. The exact sensors, placement and calibration remain provisional. [Motion and orientation addendum](OpenSHD-Orientation.md)
+
 ## 6. Flipper expansion
 
 Exact Flipper Zero physical mating geometry and external pin assignments are mandatory. Existing Flipper accessories should plug in directly without adapter or modification. Native ISAC drivers provide accessory functionality; Flipper firmware compatibility is out of scope. No separate expansion daughterboard.
@@ -171,6 +173,7 @@ Production: automatic power-source isolation using suitable reverse-current prot
 | Charger/5 V | JESSINIE module | Integrated PMIC, TBD |
 | Fuel gauge | MAX17048 module if needed | Integrated if needed |
 | Haptics | DRV2605L module | Integrated driver |
+| Motion and orientation | Compatible 3.3 V I²C breakouts for bench evaluation | Separate inertial and magnetic ICs. Final parts and placement pending. |
 | LED level shifting | SN74AHCT125N | Integrated logic and power control |
 | Encoder | KY-040 | Pending fit validation |
 | LED ring | 48 mm 16 pixels | Pending fit validation |
@@ -237,7 +240,7 @@ The [current Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz) includes the cor
 
 ## 14. Implementation and validation order
 
-1. Use the [dual-cell Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz), [55-jumper checklist](OpenSHD-Bench-Wiring-Checklist.md), and [sequence diagram](openshd-breadboard-hookup.svg) for the current bench wiring. Verify the physical connections before applying power. Add the proposed haptic branch after selecting and checking the driver and motor.
+1. Use the [dual-cell Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz), [61-jumper checklist](OpenSHD-Bench-Wiring-Checklist.md), and [sequence diagram](openshd-breadboard-hookup.svg) for the current bench wiring. Verify the physical connections before applying power. The haptic branch is in the sketch. Validate the physical driver, motor, and 3.3 V budget before powering it.
 2. Validate A166 microphone, headset/speaker output selection, internal flash and SD audio playback.
 3. Establish two-device ESP-NOW PTT; verify intelligibility and latency.
 4. Validate power module under low battery voltage and variable loads, charging transitions, shutdown, temperature and audio noise.
@@ -248,7 +251,10 @@ The [current Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz) includes the cor
 
 ## 15. Additional v0.4 implementation tasks
 
+- Use the [shared party workflow lab](../firmware/PARTY-WORKFLOWS.md) for standalone membership, timer, ready and managed PTT tests. Define leadership recovery, secure admission, and shared request policies before using them across physical units.
+
 - Define skill dispatcher and voice-pack manifest before hardcoding audio filenames. Prototype flash playback and fallback; then optional SD packs, numeric fragments and event priorities.
 - Validate local ESP-SR with simultaneous communications; defer phone and server integration until standalone operation works.
 - Record manufacturing component candidates and assembly variants; obtain real quotes after schematic and dimensions stabilize.
+- Verify inertial and magnetic component availability, placement, calibration and heading during charging, audio and haptics. [Orientation validation](OpenSHD-Orientation.md)
 - Validate haptic motor strength in the enclosure and compare the Fritzing representations against the physical parts.

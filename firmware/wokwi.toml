@@ -1,0 +1,17 @@
+[wokwi]
+version = 1
+firmware = "build/flasher_args.json"
+elf = "build/openshd.elf"
+rfc2217ServerPort = 4000
+
+[[chip]]
+name = "openshd-ring"
+binary = "wokwi-chips/openshd-ring.chip.wasm"
+
+[[chip]]
+name = "openshd-haptic"
+binary = "wokwi-chips/openshd-haptic.chip.wasm"
+
+[[chip]]
+name = "openshd-imu"
+binary = "wokwi-chips/openshd-imu.chip.wasm"

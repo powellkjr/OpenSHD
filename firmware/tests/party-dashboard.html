@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenSHD party simulator</title>
+<style>
+  :root{color-scheme:dark;--bg:#121618;--panel:#1d2326;--line:#394349;--muted:#a5b2b6;--ink:#ebf1f0;--orange:#ff995b}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+  main{max-width:1320px;margin:auto;padding:clamp(16px,3vw,42px)}header,.row,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header{justify-content:space-between;margin-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:30px}h2{font-size:19px}h3{font-size:17px}
+  button,input{font:inherit;border:1px solid var(--line);border-radius:6px;background:#252e32;color:var(--ink);padding:7px 10px}
+  button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--orange)}.primary{background:#512b1a;border-color:#a65c36;color:#ffdac5}
+  input[type=number]{width:5.3em}input[type=text]{flex:1;min-width:8em}label{display:inline-flex;align-items:center;gap:6px}
+  .cards,.summary{display:grid;gap:12px}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));margin:18px 0}
+  .summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  article,section{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px}
+  .spread{justify-content:space-between}.muted,summary{color:var(--muted)}.signal{color:var(--orange)}
+  .agent-title{display:grid;gap:3px}.agent-title .role{min-height:1.45em}
+  .ring{position:relative;width:116px;height:116px;margin:12px auto;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+  .ring strong{font:11px ui-monospace,monospace;text-transform:uppercase;text-align:center;max-width:80px}
+  .ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ring-colors,#111517);
+    mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px))}
+  .ring.selecting::after{content:"";position:absolute;top:-4px;left:calc(50% - 4px);
+    border:4px solid transparent;border-top-color:var(--ink)}
+  [data-control="menu"][aria-pressed="true"]{background:#512b1a;border-color:var(--orange);color:#ffdac5}
+  .routes{font-size:13px}
+  .speech{min-height:56px;margin-top:10px;font-size:13px;color:#d0dbdd}.speech p+p{margin-top:5px}
+  .actions,details,.device,.summary form{margin:10px 0}#status{min-height:1.4em;color:var(--orange)}#clock{font:18px ui-monospace,monospace}
+  .table-scroll{max-height:350px;overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font:12px ui-monospace,monospace}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--panel)}
+</style>
+</head>
+<body><main>
+<header><h1>OpenSHD party simulator</h1><div class="row"><label>Seed <input id="seed" type="number" min="0" value="217"></label><button class="primary" id="navigation">Load navigation scenario</button><button id="scenario">Load party scenario</button><button id="reset">Reset</button></div></header>
+<div class="summary">
+  <section><div class="row"><h2>Simulated time</h2><output id="clock">0:00</output></div>
+    <div class="row actions"><button id="play">Play</button><button data-ms="1000">+1 sec</button><button data-ms="60000">+1 min</button><button data-ms="300000">+5 min</button></div>
+    <p id="party-summary" class="muted"></p>
+  </section>
+  <section><h2>Network conditions</h2><form id="network">
+    <label>Delay ms <input name="delay" type="number" min="0" max="5000" value="40"></label>
+    <label>Jitter ms <input name="jitter" type="number" min="0" max="5000" value="0"></label>
+    <label>Loss % <input name="loss" type="number" min="0" max="100" value="0"></label>
+    <label>Duplicate % <input name="duplicate" type="number" min="0" max="100" value="0"></label><button>Apply</button>
+  </form></section>
+</div>
+<p id="status" role="status"></p>
+<div id="agents" class="cards"></div>
+<section><div class="row spread"><h2>Recent network and device events</h2><button id="export">Export visible log</button></div>
+<div class="table-scroll"><table><thead><tr><th>Time</th><th>Event</th><th>From</th><th>To</th><th>Detail</th><th>Result</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</main>
+<template id="agent-card"><article tabindex="0">
+  <div class="agent-title"><h3></h3><span class="role muted"></span><p class="routes muted"></p></div>
+  <div class="ring"><strong></strong></div>
+  <p class="muted destination"></p><p class="signal motor"></p>
+  <div class="row actions"><button type="button" class="ptt">Hold PTT</button><button type="button" data-control="isac">ISAC</button></div>
+  <div class="row actions"><button type="button" data-control="left" aria-label="Left">←</button><button type="button" data-control="menu" aria-pressed="false" title="Down arrow · Hold for Back">Menu</button><button type="button" data-control="right" aria-label="Right">→</button><output class="menu-time muted" aria-label="Menu or demo status"></output></div>
+  <p class="ready-key muted"></p>
+  <form class="command"><input aria-label="Recognized ISAC command" type="text" maxlength="105" placeholder="ISAC command"><button>Send</button></form>
+  <details><summary>Device controls</summary><div class="row device">
+    <label><input class="online" type="checkbox"> Online</label>
+    <label>Partition <input class="partition" type="number" min="0" max="9" value="0"></label>
+    <label>Battery % <input class="battery" type="number" min="0" max="100" value="100"></label>
+    <label><input class="accessory" type="checkbox"> Accessory</label>
+    <label>Heading° <input class="heading" type="number" min="0" max="359" value="0"></label>
+    <button type="button" class="tap">Double tap</button><button type="button" class="reboot">Reboot</button>
+  </div></details>
+  <div class="speech" aria-label="Recent ISAC announcements"></div>
+</article></template>
+<script type="module">
+const $ = selector => document.querySelector(selector);
+const cards = [];
+let latest, playing = false, requests = Promise.resolve(), pending = 0;
+function invoke(command, quiet = false) {
+  pending++;
+  requests = requests.then(async () => {
+    const response = await fetch('/command', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({command})});
+    if (!response.ok) throw new Error('The simulator did not answer.');
+    latest = await response.json();
+    if (!quiet) $('#status').textContent = latest.ok ? '' : 'Command unavailable or invalid. Check the agent and party state.';
+    render(latest);
+  }).catch(error => { $('#status').textContent = error.message; }).finally(() => pending--);
+  return requests;
+}
+function makeCard(index) {
+  const node = $('#agent-card').content.firstElementChild.cloneNode(true);
+  const find = selector => node.querySelector(selector);
+  const send = (action, value = '') => invoke([action,index,value].join(' ').trim());
+  find('.command').addEventListener('submit', event => {
+    event.preventDefault();
+    const text = find('.command input').value.trim();
+    if (text) send('cmd', text);
+  });
+  node.querySelectorAll('[data-control="left"], [data-control="right"]').forEach(button => {
+    button.onclick = () => send('control',button.dataset.control);
+  });
+  const menu = find('[data-control="menu"]');
+  let menuHeld = false;
+  const menuDown = () => { if (!menuHeld) { menuHeld = true; send('control','menu-down'); } };
+  const menuUp = () => { if (menuHeld) { menuHeld = false; send('control','menu-up'); } };
+  menu.onpointerdown = event => {
+    if (event.button !== 0) return;
+    menu.setPointerCapture(event.pointerId);
+    menuDown();
+  };
+  menu.onpointerup = menu.onpointercancel = menu.onlostpointercapture = menuUp;
+  menu.onkeydown = event => {
+    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); menuDown(); }
+  };
+  menu.onkeyup = event => {
+    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); menuUp(); }
+  };
+  menu.onclick = event => { if (event.detail === 0) send('control','menu'); };
+  const isac = find('[data-control="isac"]');
+  let isacHeld = false;
+  const isacDown = () => { if (!isacHeld) { isacHeld = true; send('control','isac-down'); } };
+  const isacUp = () => {
+    if (!isacHeld) return;
+    isacHeld = false;
+    send('control','isac-up');
+    if (latest?.agents[index]?.menu === 'Home') find('.command input').focus();
+  };
+  isac.onpointerdown = event => { isac.setPointerCapture(event.pointerId); isacDown(); };
+  isac.onpointerup = isac.onpointercancel = isac.onlostpointercapture = isac.onblur = isacUp;
+  isac.onkeydown = event => {
+    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); isacDown(); }
+  };
+  isac.onkeyup = event => {
+    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); isacUp(); }
+  };
+  isac.onclick = event => { if (event.detail === 0 && !isacHeld) { isacDown(); isacUp(); } };
+  const navigationKeys = {ArrowLeft:'left', ArrowRight:'right'};
+  node.addEventListener('keydown', event => {
+    if (event.target instanceof HTMLInputElement) return;
+    const action = navigationKeys[event.code];
+    if (action) {
+      event.preventDefault();
+      send('control',action);
+    } else if (event.code === 'ArrowDown') {
+      event.preventDefault();
+      menuDown();
+    } else if (event.code === 'ArrowUp') {
+      event.preventDefault();
+      isacDown();
+    }
+  });
+  node.addEventListener('keyup', event => {
+    if (event.code === 'ArrowDown' && menuHeld) {
+      event.preventDefault();
+      menuUp();
+    }
+    if (event.code === 'ArrowUp' && isacHeld) {
+      event.preventDefault();
+      isacUp();
+    }
+  });
+  node.addEventListener('focusout', event => {
+    if (!node.contains(event.relatedTarget)) {
+      if (isacHeld) isacUp();
+      if (menuHeld) menuUp();
+    }
+  });
+  const ptt = find('.ptt');
+  let held = false;
+  const start = () => { if (!held) { held = true; send('ptt','down'); } };
+  const stop = () => { if (held) { held = false; send('ptt','up'); } };
+  ptt.onpointerdown = event => { ptt.setPointerCapture(event.pointerId); start(); };
+  ptt.onpointerup = ptt.onpointercancel = ptt.onlostpointercapture = ptt.onblur = stop;
+  ptt.onkeydown = event => { if (event.code === 'Space') { event.preventDefault(); start(); } };
+  ptt.onkeyup = event => { if (event.code === 'Space') { event.preventDefault(); stop(); } };
+  for (const [selector, action] of [['.online','connect'], ['.accessory','accessory'], ['.battery','battery'],
+    ['.partition','partition'], ['.heading','heading']]) {
+    find(selector).onchange = event => send(action, event.target.type === 'checkbox' ? +event.target.checked : event.target.value);
+  }
+  find('.tap').onclick = () => send('gesture','double-tap');
+  find('.reboot').onclick = () => send('reboot');
+  $('#agents').append(node);
+  return {find};
+}
+function minutes(ms) {
+  const seconds = Math.ceil(ms / 1000);
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+function render(state) {
+  $('#clock').textContent = minutes(state.time);
+  const leader = state.agents.find(agent => agent.role === 'Leader');
+  const readyCount = leader?.members.filter(m => m.ready === 1).length;
+  $('#party-summary').textContent = leader ? ['Party ' + leader.partyChannel, leader.members.length + ' members',
+    leader.checking ? readyCount + ' ready' : '', minutes(leader.timer) + ' remaining'].filter(Boolean).join(' · ') : 'No active party';
+  state.agents.forEach((agent,i) => {
+    const {find} = cards[i] ?? (cards[i] = makeCard(i));
+    find('h3').textContent = 'Agent ' + agent.id;
+    const self = agent.members.find(member => member.id === agent.radioId);
+    const ready = agent.checking && self ? ['Pending','Ready','Not ready','Outside check'][self.ready] : '';
+    find('.role').textContent = [agent.role,ready].filter(Boolean).join(' · ');
+    find('.routes').textContent = [
+      'Party ' + (agent.partyChannel || '—'), 'Squad ' + (agent.squadChannel || '—'),
+      'Private ' + (agent.privateChannel || '—')
+    ].join(' · ');
+    find('.destination').textContent = 'PTT ' + agent.channel + ' · ' + (agent.activeChannelId || 'unavailable');
+    find('.motor').textContent = agent.haptic ? 'Haptic pulse' : 'Motor idle';
+    const ring = find('.ring');
+    const selectingChannel = agent.effect === 'channel-preview' && !agent.demoSelected;
+    const selectingMenu = agent.effect === 'menu-preview' && !agent.demoSelected;
+    const menuOpen = agent.menuRemaining > 0;
+    ring.classList.toggle('selecting', selectingMenu || selectingChannel);
+    const stops = [...agent.pixels, agent.pixels[0]].map((rgb,j) =>
+      'rgb(' + rgb.join(',') + ') ' + j * 360 / agent.pixels.length + 'deg');
+    ring.style.setProperty('--ring-colors', 'conic-gradient(in srgb, ' + stops.join(',') + ')');
+    find('strong').textContent = agent.checking ? (agent.readyChoice || 'Ready check') :
+      (menuOpen && (selectingMenu || selectingChannel ||
+      agent.effect === 'volume' || agent.effect === 'brightness')) ? agent.menu :
+      selectingChannel ? agent.activeChannelId : agent.effect;
+    find('[data-control="menu"]').setAttribute('aria-pressed', String(menuOpen || Boolean(agent.readyChoice)));
+    find('.menu-time').textContent = agent.checking ? (agent.readyChoice ? 'Press Menu to submit' : '') :
+      menuOpen ? (Math.ceil(agent.menuRemaining / 100) / 10).toFixed(1) + ' s' :
+      agent.demoSelected ? agent.menu : '';
+    find('.ready-key').textContent = agent.checking && self ?
+      agent.members.filter(member => member.ready !== 3).map(member =>
+        member.id + ' ' + ['amber','green','red'][member.ready]).join(' · ') : '';
+    find('.online').checked = agent.online;
+    find('.accessory').checked = agent.accessory;
+    for (const [selector,value] of [['.battery',agent.battery],['.partition',agent.group]]) {
+      if (document.activeElement !== find(selector)) find(selector).value = value;
+    }
+    find('.speech').replaceChildren(...agent.speech.slice(0,3).map(text => {
+      const p = document.createElement('p'); p.textContent = 'ISAC says: ' + text; return p;
+    }));
+  });
+  $('#events').replaceChildren(...[...state.events].reverse().map(event => {
+    const row = document.createElement('tr');
+    for (const value of event) {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    }
+    return row;
+  }));
+}
+$('#navigation').onclick = () => invoke('navigation ' + $('#seed').value);
+$('#scenario').onclick = () => invoke('scenario ' + $('#seed').value);
+$('#reset').onclick = () => invoke('reset ' + $('#seed').value);
+$('#play').onclick = () => { playing = !playing; $('#play').textContent = playing ? 'Pause' : 'Play'; };
+setInterval(() => {
+  const navigating = latest?.agents.some(agent => agent.menuHeld || agent.menuRemaining || agent.demoPlaying || agent.checking ||
+    (agent.effect === 'channel-preview' && !agent.demoSelected));
+  if (!pending && (playing || navigating)) invoke('advance 50', true);
+}, 50);
+document.querySelectorAll('[data-ms]').forEach(button => button.onclick = () => invoke('advance ' + button.dataset.ms));
+$('#network').onsubmit = event => {
+  event.preventDefault();
+  const values = new FormData(event.currentTarget);
+  invoke('network ' + ['delay','loss','duplicate','jitter'].map(name => values.get(name)).join(' '));
+};
+$('#export').onclick = () => {
+  if (!latest) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)], {type:'application/json'}));
+  const link = document.createElement('a'); link.href = url; link.download = 'openshd-party-events.json'; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+};
+invoke('state');
+</script></body></html>

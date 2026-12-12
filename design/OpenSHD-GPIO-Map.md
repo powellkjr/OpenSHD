@@ -32,7 +32,9 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Flipper pin 10 | 17 | Production proposal |
 | Flipper pin 12 | 18 | Production proposal |
 | Flipper pin 17 | TBD | Unassigned |
-| DRV2605L haptics | Shared I2C | Bench proposal · 0x5A |
+| DRV2605L haptics | Shared I2C | In bench sketch · 0x5A · pending hardware check |
+| Standard inertial sensor | Shared I2C | LSM6DS3TR-C candidate at 0x6A or 0x6B · polled |
+| Standard magnetometer | Shared I2C | QMC6310U candidate at 0x1C · polled |
 | MAX17048 fuel gauge, if retained | Shared I2C | Optional · pending power tests |
 
 The plan assigns 23 conservative GPIOs and two provisional ones. Verify both GPIO38 and GPIO48 before counting on either. Complete coverage still needs one native signal. Evaluate an alternate usable GPIO or an I²C-controlled LED power enable. Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Native USB access and the two side-facing ports are part of the current mechanical fit. [Espressif DevKitC-1 revision and power reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)

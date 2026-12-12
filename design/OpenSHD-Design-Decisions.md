@@ -14,6 +14,8 @@ This record reconciles the current Fusion mock-up, bench design, [wearable BOM](
 - **Skills and voice packs.** Local buttons, serial controls, and future speech inputs use the same dispatcher with stable skill and event IDs. Default original or licensed cues reside in flash. Optional versioned voice packs on microSD can override individual events, with flash or a generic cue as fallback. Phone and server features are optional extensions. Prototype event priorities, cancellation, and audio behavior during PTT before adding those extensions.
 - **Manufacturing.** Standard and Expanded share a bare PCB and differ in assembly BOM and placement data. Evaluate JLCPCB economic assembly and PCBWay using comparable small-batch quotes after the circuit, dimensions, and BOM stabilize. OpenSHD Lite remains an ESP32-based wiring proposal.
 
+Standard 9-axis motion sensing is accepted independently of the optional Flipper expansion. The Hosyond board stays. Sensor parts, placement and calibration are provisional. [Orientation design decision](OpenSHD-Orientation.md)
+
 ## Wearable enclosure and power
 
 | Area | Current decision and fit status |
@@ -30,13 +32,13 @@ This record reconciles the current Fusion mock-up, bench design, [wearable BOM](
 
 ## Bench wiring and power
 
-Use the [dual-cell Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz), [55-jumper checklist](OpenSHD-Bench-Wiring-Checklist.md), and [sequence diagram](openshd-breadboard-hookup.svg). The sketch shows A166, KY-040, PTT, ISAC, the ring, and native 3.3 V microSD on GPIO39/40/41/42 (SCK/MOSI/MISO/CS). Verify the card breakout's pull-ups, decoupling, and MISO release. The earlier single-cell sketch and diagram are historical.
+Use the [dual-cell Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz), [61-jumper checklist](OpenSHD-Bench-Wiring-Checklist.md), and [sequence diagram](openshd-breadboard-hookup.svg). The sketch shows A166, KY-040, PTT, ISAC, the ring, and native 3.3 V microSD on GPIO39/40/41/42 (SCK/MOSI/MISO/CS). Verify the card breakout's pull-ups, decoupling, and MISO release. The earlier single-cell sketch and diagram are historical.
 
 Start testing with one protected 1S cell. Two holders share ground and SW2 selects one positive at a time. Select a break-before-make switch rated for actual charge and discharge current. One JESSINIE USB-C charge/discharge module supplies the bench. Its IC, current capability, charge settings, load sharing, and low-load shutdown remain unverified. External regulated bench power is an option for initial firmware work. Production targets an integrated PMIC, with BQ24074 plus a converter as a fallback.
 
 SW1 controls the common system 5 V rail. SW3 opens the link from that rail to the Hosyond 5 V input. Open both switches before plugging in PC USB. Keep grounds common and verify isolation from peripheral power and signal paths before debugging with peripherals energized. Production targets automatic USB source isolation.
 
-The proposed DRV2605L breakout and separate 3 V ERM coin motor share the A166 I²C bus. Select and validate the breakout, power budget, settings, and motor in the real enclosure before adding the branch to Fritzing. See the [proposed haptic bench wiring](OpenSHD-Bench-Wiring-Checklist.md#proposed-haptic-branch).
+The proposed DRV2605L breakout and separate 3 V ERM coin motor share the A166 I²C bus. The branch is shown in Fritzing. Verify the breakout, 3.3 V budget, driver settings, and motor in the real enclosure. See the [haptic bench wiring](OpenSHD-Bench-Wiring-Checklist.md#drv2605l-and-coin-motor).
 
 ## Flipper population option
 

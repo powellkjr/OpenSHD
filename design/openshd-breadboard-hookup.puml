@@ -1,5 +1,5 @@
 @startuml
-title OpenSHD v0.3 · All 55 breadboard jumpers
+title OpenSHD v0.3 · All 61 breadboard jumpers
 skinparam defaultFontName SansSerif
 skinparam sequenceMessageAlign center
 hide footbox
@@ -14,6 +14,8 @@ participant "microSD" as SD
 participant "Encoder / buttons" as Controls
 participant "LED buffer / C1" as Buffer
 participant "R1 / C2 / ring" as LED
+participant "DRV2605L" as Haptic
+participant "Coin motor" as Motor
 
 legend top
   Each arrow is one physical jumper. Its number matches Fritzing and the Markdown checklist.
@@ -85,5 +87,13 @@ LED -> LED : W27 · H62 (C2.+ in J62)\n→ Ring.VDD
 Board -> LED : W28 · Z59 (GND rail)\n→ G61 (C2.− in J61)
 LED -> LED : W30 · H61 (C2.− in J61)\n→ Ring.GND
 Buffer -> Buffer : W534 · I24 (U1.VCC (pin 14) in F24)\n→ G43 (C1.5 V lead in H43)
+end
+group DRV2605L and coin motor
+ESP -> Haptic : W535 · D1 (ESP32.3V3 (J1-1) in B1)\n→ U2.VIN
+Board -> Haptic : W536 · X11 (GND rail)\n→ U2.GND
+ESP -> Haptic : W537 · D5 (ESP32.GPIO5 (J1-5) in B5)\n→ U2.SDA (shared with A166)
+ESP -> Haptic : W538 · D6 (ESP32.GPIO6 (J1-6) in B6)\n→ U2.SCL (shared with A166)
+Haptic -> Motor : W539 · U2.OUT+\n→ M1.+
+Haptic -> Motor : W540 · U2.OUT−\n→ M1.−
 end
 @enduml

@@ -10,9 +10,12 @@ Count from the antenna end on each header. **J1** starts with **3V3** and sits i
 |---|---|---|
 | J1-1 · 3V3 | A1 → B51 | KY-040 VCC |
 | J1-1 · 3V3 | C1 → I52 | SD1 pin 1 · 3V3 |
+| J1-1 · 3V3 | D1 → U2.VIN | DRV2605L 3.3 V power |
 | J1-4 · GPIO4 | A4 → I60 | PTT terminal 1 |
 | J1-5 · GPIO5 | A5 → A166 pin 4 | SDA |
+| J1-5 · GPIO5 | D5 → U2.SDA | DRV2605L on the shared SDA strip |
 | J1-6 · GPIO6 | A6 → A166 pin 2 | SCL |
+| J1-6 · GPIO6 | D6 → U2.SCL | DRV2605L on the shared SCL strip |
 | J1-7 · GPIO7 | A7 → A166 pin 9 | SCLK / BCLK |
 | J1-8 · GPIO15 | A8 → I56 | ISAC terminal 1 |
 | J1-12 · GPIO8 | A12 → A166 pin 5 | LRCK |
@@ -46,6 +49,7 @@ Holes in **A–E** share a strip per column. Holes in **F–J** share a separate
 | R1 · 330 Ω | **G63 / E63** across the center gap. |
 | C1 · 100 nF | **H42 / H43** between ground and switched 5 V. |
 | C2 · 680 µF | Negative **J61**, positive **J62**. |
+| U2 · DRV2605L and M1 · 3 V ERM coin motor | Both off-board. Use the terminal labels on the hardware. |
 
 ## Power and LED notes
 
@@ -129,17 +133,13 @@ Check off each jumper once. The arrow joins the two physical wire ends. The numb
 - [ ] **H61 → Ring.GND** — C2 negative strip to ring GND (Wire 30)
 - [ ] **I24 → G43** — U1 VCC strip to C1 supply strip (Wire 534)
 
-## Proposed haptic branch
+### DRV2605L and coin motor
 
-The DRV2605L and ERM motor are planned additions to the bench. Choose the exact breakout and verify its labels, supply current, and I²C pull-ups before assigning breadboard holes. This branch is outside the 55 jumpers in the sketch.
+- [ ] **D1 → U2.VIN** — ESP32 3V3 (J1-1 in B1) to driver power (Wire 535)
+- [ ] **X11 → U2.GND** — Common ground rail to the driver (Wire 536)
+- [ ] **D5 → U2.SDA** — ESP32 GPIO5 (J1-5 in B5), shared with A166 SDA (Wire 537)
+- [ ] **D6 → U2.SCL** — ESP32 GPIO6 (J1-6 in B6), shared with A166 SCL (Wire 538)
+- [ ] **U2.OUT+ → M1.+** — Driver positive output to the coin motor lead (Wire 539)
+- [ ] **U2.OUT− → M1.−** — Driver negative output to the other motor lead (Wire 540)
 
-| Driver terminal | Proposed connection |
-|---|---|
-| VIN | Suitable 3.3 V source with verified motor-start current budget |
-| GND | Common ground |
-| SDA | ESP32 GPIO5 (J1-5), shared with A166 SDA |
-| SCL | ESP32 GPIO6 (J1-6), shared with A166 SCL |
-| OUT+ / OUT− | Across the two leads of the 3 V ERM motor |
-| IN / INT, if present | Leave open for I²C control |
-
-The DRV2605L uses 7-bit address 0x5A. Check combined bus pull-ups, configure rated and overdrive voltage for the chosen ERM, and validate motor current and sensation in the enclosure. [DRV2605L breakout pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts)
+U2 uses I²C address **0x5A**. Leave its INT/IN terminal open. Both motor leads go to the driver outputs. The sketch uses ESP32 3V3 for U2; verify regulator headroom for motor startup and concurrent loads before powering the build. Check the combined I²C pull-ups, then configure rated voltage, overdrive, and calibration for the actual 3 V ERM motor. The breakout drawing is generic, so match the physical terminals by label. [DRV2605L breakout pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts)
