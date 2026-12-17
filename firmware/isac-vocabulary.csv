@@ -1,0 +1,180 @@
+status,proposed_id,legacy_cue,source,current_text,review_text
+current,system.online,ready,app.cpp,ISAC online.,ISAC online.
+current,agent.id_set,ready,app.cpp,Agent ID set to {agent}.,Agent ID set to {agent}.
+current,agent.blocked,ready,app.cpp,Agent {agent} blocked.,Agent {agent} blocked.
+current,agent.unblocked,ready,app.cpp,Agent {agent} unblocked.,Agent {agent} unblocked.
+current,battery.low,low_battery,app.cpp,Battery low. {percent} percent remaining.,Battery low. {percent} percent remaining.
+current,battery.level,battery,app.cpp,Battery at {percent} percent.,Battery at {percent} percent.
+current,battery.charging,battery,app.cpp,Battery at {percent} percent. Charging.,Charging. Battery at {percent} percent.
+current,accessory.connected,accessory,app.cpp,Accessory connected.,Accessory connected.
+current,accessory.disconnected,unavailable,app.cpp,Accessory disconnected.,Accessory disconnected.
+current,accessory.absent,unavailable,app.cpp,No accessory connected.,No accessory connected.
+current,battery.unavailable,unavailable,app.cpp,Battery reading unavailable.,Battery reading unavailable.
+current,compass.unavailable,unavailable,app.cpp,Calibrated magnetic heading unavailable.,Magnetic heading unavailable.
+current,compass.heading,compass,app.cpp,Magnetic heading {degrees} degrees.,Magnetic heading {degrees} degrees.
+current,gesture.shake,gesture,app.cpp,Shake detected.,Shake detected.
+current,gesture.double_tap,gesture,app.cpp,Double tap detected.,Double tap detected.
+current,gesture.tilt,gesture,app.cpp,Tilt detected.,Tilt detected.
+current,check.gesture,gesture,app.cpp,Ready status confirmed.,Ready response sent.
+current,effect.pulse,pulse,app.cpp,Pulse activated.,Pulse activated.
+current,radio.incoming,incoming,app.cpp,Incoming transmission from {agent}.,Incoming transmission from {agent}.
+current,radio.selected,channel,app.cpp,Channel set to {kind} {target}.,{kind} channel. {target}.
+current,private.left,channel,app.cpp,Left private channel.,Private channel closed.
+current,squad.left,channel,app.cpp,Left squad.,Left squad.
+current,squad.none,channel,party.cpp,No nearby squads.,No nearby squads.
+current,squad.list,channel,party.cpp,Nearby squads.{squads},Nearby squads.{squads}
+current,squad.item,channel,party.cpp, Squad {code}., Squad {code}.
+current,error.busy,unavailable,app.cpp,Busy.,Busy.
+current,error.unavailable,unavailable,app.cpp,Unavailable.,Unavailable.
+current,check.no_party,unavailable,app.cpp,Join a party before starting a ready check.,Join a party first.
+current,check.leader_only,unavailable,app.cpp,Only the party leader can start a ready check.,Only the party leader can start a ready check.
+current,party.expired,unavailable,app.cpp,Party no longer available.,Party no longer available.
+current,party.leave_first,unavailable,app.cpp,Leave your current party before joining another.,Leave your current party first.
+current,party.unavailable,unavailable,app.cpp,Party unavailable.,Party unavailable.
+current,party.none,menu,app.cpp,No nearby parties detected. Try again after discovery.,No nearby parties detected.
+current,party.joining,menu,app.cpp,Joining P{code}.,Joining party {code}.
+current,check.in_progress,menu,app.cpp,Ready check in progress.,Ready check in progress.
+current,check.choice_yes,menu,app.cpp,Ready,Ready
+current,check.choice_no,menu,app.cpp,Not ready,Not ready
+current,check.selected_yes,party,app.cpp,Ready selected.,Ready response sent.
+current,check.selected_no,party,app.cpp,Not ready selected.,Not ready response sent.
+current,party.created,party,party.cpp,Party channel {code} created.,Party {code} created.
+current,party.discovered,party,party.cpp,New party channel created. {code}.,Party {code} detected.
+current,party.connected,party,party.cpp,Connected to party channel {code}.,Joined party {code}.
+current,party.disconnected,party,party.cpp,Disconnected from party channel {code}.,Left party {code}.
+current,party.member_joined,party,party.cpp,Agent {agent} has joined the channel.,Another agent has joined your team.
+current,party.member_left,party,party.cpp,Agent {agent} has left the channel.,"Alert. An agent has left your team."
+current,party.join_timeout,party,party.cpp,Party join timed out.,Party join timed out.
+current,party.ambiguous,party,party.cpp,More than one party uses that code.,Multiple parties use that code.
+current,party.leader_stays,party,party.cpp,The leader must remain while other agents are connected.,The leader must stay until all members leave.
+current,party.list_one,party,party.cpp,1 nearby party detected.{parties},One party detected.{parties}
+current,party.list_many,party,party.cpp,{count} nearby parties detected.{parties},{count} parties detected.{parties}
+current,party.item_current,party,party.cpp, Current party channel {code}., Current party {code}.
+current,party.item_other,party,party.cpp, Party channel {code}., Party {code}.
+current,party.status,party,party.cpp,Party channel {code}. {count} agents connected.,Party {code}. {count} {agent_unit} connected.
+current,agent.none,party,party.cpp,No nearby agents.,No nearby agents.
+current,agent.list,party,party.cpp,Nearby agents.{agents},Nearby agents.{agents}
+current,agent.item,party,party.cpp, {agent}., {agent}.
+current,check.started,party,party.cpp,Agent {agent} has initiated a ready check.,Ready check started by agent {agent}.
+current,check.member_yes,party,party.cpp,Agent {agent} is ready.,Agent {agent} ready.
+current,check.member_no,party,party.cpp,Agent {agent} is not ready.,Agent {agent} not ready.
+current,check.complete,party,party.cpp,Ready check complete. All agents ready.,All agents ready.
+current,check.timeout,party,party.cpp,Ready check timed out.,Ready check timed out.
+current,timer.started,party,party.cpp,Ten-minute party timer started.,Ten-minute party timer started.
+current,timer.paused,party,party.cpp,Party timer paused.,Party timer paused.
+current,timer.resumed,party,party.cpp,Party timer resumed.,Party timer resumed.
+current,timer.extended,party,party.cpp,Two minutes added to party timer.,Two minutes added.
+current,timer.cancelled,party,party.cpp,Party timer cancelled.,Party timer cancelled.
+current,timer.warning,party,party.cpp,One minute remaining.,One minute remaining.
+current,timer.complete,party,party.cpp,Party timer complete.,Party timer complete.
+current,timer.remaining,party,party.cpp,"{minutes} minutes, {seconds} seconds remaining.",{duration} remaining.
+current,menu.join_option,menu,app.cpp,Join P{code},Join party {code}
+current,menu.current_option,menu,app.cpp,Current P{code},Current party {code}
+current,menu.channel,menu,app.cpp,Channel {kind} {target},{kind} channel. {target}.
+current,menu.volume,menu,app.cpp,Volume {percent} percent,Volume {percent} percent
+current,menu.brightness,menu,app.cpp,Brightness {percent} percent,Brightness {percent} percent
+current,menu.demo_playing,menu,app.cpp,Demo {effect},Demo {effect}
+current,menu.demo_paused,menu,app.cpp,Paused {effect},Paused {effect}
+label,menu.root.channels,menu,app.cpp,Channels,Channels
+label,menu.root.party,menu,app.cpp,Party,Party
+label,menu.root.squad,menu,app.cpp,Squad,Squad
+label,menu.root.agents,menu,app.cpp,Agents,Agents
+label,menu.root.timer,menu,app.cpp,Timer,Timer
+label,menu.root.device,menu,app.cpp,Device,Device
+label,menu.root.effects,menu,app.cpp,Effects,Effects
+label,menu.root.demos,menu,app.cpp,Demos,Demos
+label,menu.channel.select_channel,menu,app.cpp,Select channel,Select channel
+label,menu.channel.private_channel,menu,app.cpp,Private channel,Private channel
+prompt,prompt.private_channel,menu,app.cpp,Say channel private followed by the agent ID.,Say channel private followed by the agent ID.
+label,menu.party.list_parties,menu,app.cpp,List parties,List parties
+label,menu.party.create_party,menu,app.cpp,Create party,Create party
+label,menu.party.join_party,menu,app.cpp,Join party,Join party
+label,menu.party.leave_party,menu,app.cpp,Leave party,Leave party
+label,menu.party.switch_to_party,menu,app.cpp,Switch to party,Switch to party
+label,menu.party.party_status,menu,app.cpp,Party status,Party status
+label,menu.party.ready_check,menu,app.cpp,Ready check,Ready check
+prompt,prompt.create_party,menu,app.cpp,Say create party channel followed by four digits.,Say create party channel followed by four digits.
+label,menu.squad.list_squads,menu,app.cpp,List squads,List squads
+label,menu.squad.create_squad,menu,app.cpp,Create squad,Create squad
+label,menu.squad.join_squad,menu,app.cpp,Join squad,Join squad
+label,menu.squad.leave_squad,menu,app.cpp,Leave squad,Leave squad
+label,menu.squad.switch_to_squad,menu,app.cpp,Switch to squad,Switch to squad
+prompt,prompt.create_squad,menu,app.cpp,Say create squad followed by four digits.,Say create squad followed by four digits.
+prompt,prompt.join_squad,menu,app.cpp,Say join squad followed by four digits.,Say join squad followed by four digits.
+label,menu.agent.list_agents,menu,app.cpp,List agents,List agents
+label,menu.agent.change_id,menu,app.cpp,Change ID,Change ID
+label,menu.agent.block_agent,menu,app.cpp,Block agent,Block agent
+prompt,prompt.change_id,menu,app.cpp,Say change agent ID followed by your new ID.,Say change agent ID followed by your new ID.
+prompt,prompt.block_agent,menu,app.cpp,Say block agent followed by their ID.,Say block agent followed by their ID.
+label,menu.timer.start_ten_minute_party_timer,menu,app.cpp,Start ten-minute party timer,Start ten-minute party timer
+label,menu.timer.time_remaining,menu,app.cpp,Time remaining,Time remaining
+label,menu.timer.pause_party_timer,menu,app.cpp,Pause party timer,Pause party timer
+label,menu.timer.resume_party_timer,menu,app.cpp,Resume party timer,Resume party timer
+label,menu.timer.add_two_minutes,menu,app.cpp,Add two minutes,Add two minutes
+label,menu.timer.cancel_party_timer,menu,app.cpp,Cancel party timer,Cancel party timer
+label,menu.device.volume,menu,app.cpp,Volume,Volume
+label,menu.device.brightness,menu,app.cpp,Brightness,Brightness
+label,menu.device.show_compass,menu,app.cpp,Show compass,Show compass
+label,menu.device.turn_compass_off,menu,app.cpp,Turn compass off,Turn compass off
+label,menu.device.check_accessories,menu,app.cpp,Check accessories,Check accessories
+label,menu.device.accessory_scan,menu,app.cpp,Accessory scan,Accessory scan
+label,menu.device.battery,menu,app.cpp,Battery,Battery
+label,menu.device.status,menu,app.cpp,Status,Status
+label,menu.effect.pulse,menu,app.cpp,Pulse,Pulse
+label,menu.effect.rogue,menu,app.cpp,Rogue,Rogue
+label,menu.effect.recovery,menu,app.cpp,Recovery,Recovery
+label,menu.effect.dark_zone_scan,menu,app.cpp,Dark Zone scan,Dark Zone scan
+label,menu.effect.banshee,menu,app.cpp,Banshee,Banshee
+label,menu.effect.jammer,menu,app.cpp,Jammer,Jammer
+label,menu.demo.navigation,menu,app.cpp,Navigation,Navigation
+label,menu.demo.radio_and_voice,menu,app.cpp,Radio and Voice,Radio and Voice
+label,menu.demo.device_status,menu,app.cpp,Device Status,Device Status
+label,menu.demo.beacon_effects,menu,app.cpp,Beacon Effects,Beacon Effects
+label,menu.demo.demo_loop,menu,app.cpp,Demo loop,Demo loop
+label,menu.demo_navigation.party,menu,app.cpp,Party,Party
+label,menu.demo_navigation.squad,menu,app.cpp,Squad,Squad
+label,menu.demo_navigation.private,menu,app.cpp,Private,Private
+label,menu.demo_navigation.channel_wheel,menu,app.cpp,Channel wheel,Channel wheel
+label,menu.demo_navigation.menu_wheel,menu,app.cpp,Menu wheel,Menu wheel
+label,menu.demo_navigation.compass,menu,app.cpp,Compass,Compass
+label,menu.demo_navigation.volume,menu,app.cpp,Volume,Volume
+label,menu.demo_navigation.brightness,menu,app.cpp,Brightness,Brightness
+label,menu.demo_radio.transmit,menu,app.cpp,Transmit,Transmit
+label,menu.demo_radio.receive,menu,app.cpp,Receive,Receive
+label,menu.demo_radio.listening,menu,app.cpp,Listening,Listening
+label,menu.demo_radio.processing,menu,app.cpp,Processing,Processing
+label,menu.demo_radio.speaking,menu,app.cpp,Speaking,Speaking
+label,menu.demo_device.battery,menu,app.cpp,Battery,Battery
+label,menu.demo_device.low_battery,menu,app.cpp,Low battery,Low battery
+label,menu.demo_device.charging,menu,app.cpp,Charging,Charging
+label,menu.demo_device.accessory_scan,menu,app.cpp,Accessory scan,Accessory scan
+label,menu.demo_device.confirmation,menu,app.cpp,Confirmation,Confirmation
+label,menu.demo_device.ready_check,menu,app.cpp,Ready check,Ready check
+label,menu.demo_device.error,menu,app.cpp,Error,Error
+label,menu.demo_beacon.startup,menu,app.cpp,Startup,Startup
+label,menu.demo_beacon.standby,menu,app.cpp,Standby,Standby
+label,menu.demo_beacon.rogue,menu,app.cpp,Rogue,Rogue
+label,menu.demo_beacon.recovery,menu,app.cpp,Recovery,Recovery
+label,menu.demo_beacon.pulse,menu,app.cpp,Pulse,Pulse
+label,menu.demo_beacon.dark_zone_scan,menu,app.cpp,Dark Zone scan,Dark Zone scan
+label,menu.demo_beacon.banshee,menu,app.cpp,Banshee,Banshee
+label,menu.demo_beacon.jammer,menu,app.cpp,Jammer,Jammer
+simulator,input.listening,,party_lab.cpp + simulator.cpp,Listening.,
+proposed,command.unrecognized,,,,Command not recognized.
+proposed,command.cancelled,,,,Command cancelled.
+proposed,timer.leader_only,,,,Only the party leader can change the timer.
+proposed,timer.inactive,,,,No active party timer.
+proposed,timer.already_running,,,,Party timer already running.
+proposed,check.already_running,,,,Ready check already in progress.
+proposed,check.outside,,,,You joined after this ready check started.
+proposed,party.full,,,,Party full.
+proposed,squad.created,,,,Squad {code} created.
+proposed,squad.joined,,,,Joined squad {code}.
+proposed,private.selected,,,,Private channel with agent {agent}.
+proposed,radio.busy,,,,Channel busy.
+proposed,battery.charge_started,,,,Charging started.
+proposed,battery.full,,,,Battery fully charged.
+proposed,accessory.scanning,,,,Scanning for accessories.
+proposed,audio.pack_fallback,,,,Default voice selected.
+proposed,audio.volume,,,,Volume set to {percent} percent.
+proposed,device.brightness,,,,Brightness set to {percent} percent.

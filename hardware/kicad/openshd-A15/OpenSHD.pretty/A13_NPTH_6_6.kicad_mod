@@ -1,0 +1,6 @@
+(footprint "A13_NPTH_6_6" (version 20241229)(generator "pcbnew")(layer "F.Cu")
+ (property "Reference" "REF**" (at 0 0)(layer "F.SilkS")(effects(font(size 1 1))))
+ (property "Value" "A13_NPTH_6_6" (at 0 0)(layer "F.Fab")(effects(font(size 1 1))))
+ (attr through_hole exclude_from_pos_files exclude_from_bom)
+ (fp_circle(center 0 0)(end 3.5 0)(stroke(width .05)(type default))(fill none)(layer "F.CrtYd"))
+ (pad "" np_thru_hole circle (at 0 0)(size 6.6 6.6)(drill 6.6)(layers "*.Cu" "*.Mask")))

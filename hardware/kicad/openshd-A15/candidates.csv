@@ -1,0 +1,87 @@
+Reference,Sheet,Value,Candidate MPN,JLCPCB candidate,Status,Side,X mm,Y mm,Footprint,Catalog
+J1,Processor,Hosyond J1,SLW-122-01-L-S,C22160621,Study,F,-23.4,4.25,OpenSHD:SLW-122-01-L-S_4.57mm_THT_fit,https://jlcpcb.com/partdetail/C22160621
+J3,Processor,Hosyond J3,SLW-122-01-L-S,C22160621,Study,F,-23.4,29.65,OpenSHD:SLW-122-01-L-S_4.57mm_THT_fit,https://jlcpcb.com/partdetail/C22160621
+J4,Storage,DM3AT-SF-PEJM5,DM3AT-SF-PEJM5,C114218,Study,B,-6.0,16.95,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,https://jlcpcb.com/partdetail/C114218
+R6,Storage,10k,0603WAF1002T5E,C25804,Study,B,5.0,9.45,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+R7,Storage,10k,0603WAF1002T5E,C25804,Study,B,5.0,12.25,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+R8,Storage,10k,0603WAF1002T5E,C25804,Study,B,5.0,15.05,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+R9,Storage,10k,0603WAF1002T5E,C25804,Study,B,5.0,17.85,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+R10,Storage,10k,0603WAF1002T5E,C25804,Study,B,5.0,20.65,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+C2,Storage,100n,CC0603KRX7R9BB104,C14663,Study,B,5.0,23.45,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+U2,Haptics,DRV2605LDGS,DRV2605LDGSR,C527464,Study,B,0.0,62.0,Package_SO:VSSOP-10_3x3mm_P0.5mm,https://jlcpcb.com/partdetail/C527464
+C3,Haptics,1u,CL10A105KB8NNNC,C15849,Study,B,5.0,61.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C15849
+C4,Haptics,1u,CL10A105KB8NNNC,C15849,Study,B,5.0,63.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C15849
+R11,Orientation,4k7,0603WAF4701T5E,C23162,Study,F,-3.0,25.45,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C23162
+R12,Orientation,4k7,0603WAF4701T5E,C23162,Study,F,2.5,25.45,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C23162
+J5,Flipper,Expansion 1-8,PM254-1-08-W-8.5,C2897390,Study,F,-20.32,-38.5,OpenSHD:HCTL_PM254_1_08_W_8.5,https://jlcpcb.com/partdetail/C2897390
+J6,Flipper,Expansion 9-18,PM254-1-10-W-8.5,C2897392,Study,F,17.78,-38.5,OpenSHD:HCTL_PM254_1_10_W_8.5,https://jlcpcb.com/partdetail/C2897392
+U7,Orientation,LSM6DS3TR-C,LSM6DS3TR-C,C967633,Study,F,-11.0,20.45,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,https://jlcpcb.com/partdetail/C967633
+C27,Orientation,100n,CC0603KRX7R9BB104,C14663,Study,F,-14.0,25.45,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+C28,Orientation,100n,CC0603KRX7R9BB104,C14663,Study,F,-8.5,25.45,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+U8,Orientation,MMC5603NJ,MMC5603NJ,C404328,HOLD,F,11.0,20.45,OpenSHD:MMC5603NJ,https://jlcpcb.com/partdetail/C404328
+C29,Orientation,2u2,CL10A225KO8NNNC,C23630,Study,F,8.0,25.45,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C30,Orientation,4u7,CL10A475KO8NNNC,C19666,Study,F,13.5,25.45,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C19666
+U9,NFC,ST25R3916B,ST25R3916B-AQET,C17315217,Study,B,10.0,-2.04,Package_DFN_QFN:UFQFPN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm,https://jlcpcb.com/partdetail/C17315217
+Y1,NFC,27.12 MHz,7M27100009,C90919,Study,B,15.6,-1.55,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,https://jlcpcb.com/partdetail/C90919
+R19,NFC,10k,0603WAF1002T5E,C25804,Study,F,8.5,0.55,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25804
+C33,NFC,2u2,CL10A225KO8NNNC,C23630,Study,F,12.6,0.55,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C34,NFC,10n,0603B103K500NT,C57112,Study,B,10.0,2.08,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C35,NFC,2u2,CL10A225KO8NNNC,C23630,Study,F,16.0,0.55,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C36,NFC,10n,0603B103K500NT,C57112,Study,B,5.0,1.15,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C37,NFC,2u2,CL10A225KO8NNNC,C23630,Study,F,10.8,-5.1,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C38,NFC,10n,0603B103K500NT,C57112,Study,B,5.0,-4.9,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C39,NFC,1u,CL10A105KB8NNNC,C15849,Study,F,5.0,-3.11,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C15849
+C40,NFC,10n,0603B103K500NT,C57112,Study,B,5.0,-2.7,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C41,NFC,22n,CL10B223KB8NNNC,C21122,Study,B,5.0,-0.5,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C21122
+C42,NFC,2u2,CL10A225KO8NNNC,C23630,Study,F,5.0,-1.28,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C43,NFC,10n,0603B103K500NT,C57112,Study,F,5.0,0.55,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C90,NFC,2u2,CL10A225KO8NNNC,C23630,Study,F,16.0,-1.6,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C23630
+C91,NFC,10n,0603B103K500NT,C57112,Study,F,5.0,-4.94,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C57112
+C92,NFC,12p,TCC0603COG120G500CT,C5448886,Study,B,15.6,-4.85,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C5448886
+C93,NFC,12p,TCC0603COG120G500CT,C5448886,Study,B,15.6,1.1,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C5448886
+D7,Storage,SRV05-4,SRV05-4,C2836319,Study,B,10.0,15.45,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C2836319
+D8,Headset,SRV05-4,SRV05-4,C2836319,Study,B,9.5,93.0,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C2836319
+U14,Flipper,SN74CBTLV3245A,SN74CBTLV3245APWR,C7156,Study,B,-20.0,-43.45,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,https://jlcpcb.com/partdetail/C7156
+C60,Flipper,100n,CC0603KRX7R9BB104,C14663,Study,B,-14.0,-43.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+U15,Flipper,SN74CBTLV3245A,SN74CBTLV3245APWR,C7156,Study,B,18.0,-43.45,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,https://jlcpcb.com/partdetail/C7156
+C61,Flipper,100n,CC0603KRX7R9BB104,C14663,Study,B,12.0,-43.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+U16,Flipper,SN74LVC1G04,SN74LVC1G04DBVR,C7827,Study,B,-10.0,-43.0,Package_TO_SOT_SMD:SOT-23-5,https://jlcpcb.com/partdetail/C7827
+R40,Flipper,100k,0603WAF1003T5E,C25803,Study,B,-14.0,-45.5,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25803
+C62,Flipper,100n,CC0603KRX7R9BB104,C14663,Study,B,-10.0,-46.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+U17,ExpansionPower,TPS2553,TPS2553DBVR,C55266,Study,B,-23.2,-3.2,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C55266
+R41,ExpansionPower,100k,0603WAF1003T5E,C25803,Study,B,-19.4,0.0,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25803
+C63,ExpansionPower,1u,CL10A105KB8NNNC,C15849,Study,B,-19.4,-4.8,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C15849
+C64,ExpansionPower,10u,CL21A106KOQNNNE,C1713,Study,B,-19.4,-2.4,Capacitor_SMD:C_0805_2012Metric,https://jlcpcb.com/partdetail/C1713
+U18,ExpansionPower,TPS2553,TPS2553DBVR,C55266,Study,B,23.2,-3.2,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C55266
+R42,ExpansionPower,100k,0603WAF1003T5E,C25803,Study,B,19.4,0.0,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C25803
+C65,ExpansionPower,1u,CL10A105KB8NNNC,C15849,Study,B,19.4,-4.8,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C15849
+C66,ExpansionPower,10u,CL21A106KOQNNNE,C1713,Study,B,19.4,-2.4,Capacitor_SMD:C_0805_2012Metric,https://jlcpcb.com/partdetail/C1713
+D9,ExpansionPower,SRV05-4,SRV05-4,C2836319,Study,B,-27.5,-43.0,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C2836319
+D10,ExpansionPower,SRV05-4,SRV05-4,C2836319,Study,B,8.0,-43.0,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C2836319
+D11,ExpansionPower,SRV05-4,SRV05-4,C2836319,Study,B,26.0,-43.0,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C2836319
+U4,Power,IP2326,IP2326,C2832094,HOLD,B,-13.0,73.0,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm,https://jlcpcb.com/partdetail/C2832094
+C11,Power,100n,CC0603KRX7R9BB104,C14663,HOLD,B,-9.0,73.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+C12,Power,22u 25V,CL31A226KAHNNNE,C12891,HOLD,B,-17.0,73.0,Capacitor_SMD:C_1206_3216Metric,https://jlcpcb.com/partdetail/C12891
+C13,Power,22u 25V,CL31A226KAHNNNE,C12891,HOLD,B,-19.6,73.0,Capacitor_SMD:C_1206_3216Metric,https://jlcpcb.com/partdetail/C12891
+U10,Power,HY2120-LB,HY2120-LB,C168778,HOLD,B,-3.0,81.0,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C168778
+U5,Power,AP63301,AP63301WU-7,C2158003,HOLD,F,-4.0,73.0,Package_TO_SOT_SMD:TSOT-23-6,https://jlcpcb.com/partdetail/C2158003
+C14,Power,10u,CL21A106KOQNNNE,C1713,HOLD,F,-8.0,73.0,Capacitor_SMD:C_0805_2012Metric,https://jlcpcb.com/partdetail/C1713
+C15,Power,22u,CL31A226KPHNNNE,C5672,HOLD,F,3.0,79.0,Capacitor_SMD:C_1206_3216Metric,https://jlcpcb.com/partdetail/C5672
+C16,Power,22u,CL31A226KPHNNNE,C5672,HOLD,F,8.0,79.0,Capacitor_SMD:C_1206_3216Metric,https://jlcpcb.com/partdetail/C5672
+C17,Power,100n,CC0603KRX7R9BB104,C14663,HOLD,F,-0.1,73.0,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+R13,Power,158k,FRC0603F1583TS,C2974029,HOLD,F,-4.0,77.0,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C2974029
+R14,Power,30.1k,RMC060330.1K1%N,C325686,HOLD,F,-4.0,79.0,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C325686
+L2,Power,6.8uH,FSA0630-6R8MT,C41384282,HOLD,F,6.15,73.0,OpenSHD:FSA0630,https://jlcpcb.com/partdetail/C41384282
+J2,USB,USB-C 2.0,TYPE-C-31-M-12,C165948,Study,F,-9.70,107.7,OpenSHD:HRO_TYPE-C-31-M-12,https://jlcpcb.com/partdetail/C165948
+R22,USB,5k1,0603WAF5101T5E,C23186,Study,F,-5.6,100.5,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C23186
+R23,USB,5k1,0603WAF5101T5E,C23186,Study,F,-12.6,100.5,Resistor_SMD:R_0603_1608Metric,https://jlcpcb.com/partdetail/C23186
+D1,USB,USBLC6-2SC6,USBLC6-2SC6,C7519,Study,F,-9.1,100.5,Package_TO_SOT_SMD:SOT-23-6,https://jlcpcb.com/partdetail/C7519
+C44,USB,100n,CC0603KRX7R9BB104,C14663,Study,F,-12.6,97.8,Capacitor_SMD:C_0603_1608Metric,https://jlcpcb.com/partdetail/C14663
+BT1,Supply,A POS,MY-18650-04-J,C19184125,HOLD,F,-21.8,35.7,OpenSHD:MY-18650-04-J,https://jlcpcb.com/partdetail/C19184125
+BT2,Supply,A NEG,MY-18650-05-J,C19184124,HOLD,F,-22.25,106.3,OpenSHD:MY-18650-05-J,https://jlcpcb.com/partdetail/C19184124
+BT3,Supply,B POS,MY-18650-04-J,C19184125,HOLD,F,21.8,35.7,OpenSHD:MY-18650-04-J,https://jlcpcb.com/partdetail/C19184125
+BT4,Supply,B NEG,MY-18650-05-J,C19184124,HOLD,F,22.25,106.3,OpenSHD:MY-18650-05-J,https://jlcpcb.com/partdetail/C19184124
+J8,Headset,CTIA 3.5 mm,SJ2-35464A-SMT-TR,C4992439,HOLD,F,10.1,103.674,OpenSHD:SJ2-35464A-SMT-TR,https://jlcpcb.com/partdetail/C4992439
+M1,Haptics,ERM motor,VZ43FC1B5640007L,C17392095,Study,F,0.0,62.0,OpenSHD:VZ43FC1B5640007L,https://jlcpcb.com/partdetail/C17392095
+J21,Harness,IDC 2x15 1.27 mm,HC-JN127-4.9L-2x15PS-02A-Y,C56143526,HOLD,F,0,52,OpenSHD:IDC30_HC,https://jlcpcb.com/partdetail/C56143526
+SW4,Harness,SK12D07VG5,SK12D07VG5,C3020419,HOLD,F,0.45,104.474,OpenSHD:SK12D07VG5,https://jlcpcb.com/partdetail/C3020419

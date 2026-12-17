@@ -1,0 +1,13 @@
+[wokwi]
+version = 1
+firmware = "../build-wokwi-mpu6050/flasher_args.json"
+elf = "../build-wokwi-mpu6050/openshd.elf"
+rfc2217ServerPort = 4002
+
+[[chip]]
+name = "openshd-ring"
+binary = "../wokwi-chips/openshd-ring.chip.wasm"
+
+[[chip]]
+name = "openshd-haptic"
+binary = "../wokwi-chips/openshd-haptic.chip.wasm"

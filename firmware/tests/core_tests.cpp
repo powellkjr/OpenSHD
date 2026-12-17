@@ -1,4 +1,5 @@
 #include "openshd/app.hpp"
+#include "mpu6050.hpp"
 #include "party_lab.hpp"
 
 #include <algorithm>
@@ -58,6 +59,9 @@ void dispatch() {
     CHECK(devices.clips.back().cue == Cue::ready);
     app.isac();
     CHECK(devices.listening == 1);
+    CHECK(app.led_effect() == LedEffect::listening);
+    app.tick(6000);
+    CHECK(app.led_effect() == LedEffect::party);
     CHECK(app.dispatch("   PuLsE\t") == Result::ok);
     CHECK(devices.clips.back().cue == Cue::pulse && devices.pulses == 1);
     CHECK(app.dispatch("volume 75") == Result::ok);
@@ -187,7 +191,9 @@ void menus() {
     CHECK(app.menu() == Menu::home);
     CHECK(app.led_effect() == LedEffect::party && app.volume() == 0);
     app.isac_button(true);
+    CHECK(app.led_effect() == LedEffect::listening);
     app.isac_button(false);
+    CHECK(app.led_effect() == LedEffect::party);
     CHECK(devices.listening == 1);
     constexpr uint32_t wheel_at = 36000;
     app.tick(wheel_at);
@@ -235,6 +241,35 @@ void menus() {
     CHECK(sim.command(0, "leave party"));
     leader.rotate(1);
     CHECK(leader.channel() == Channel::squad && leader.destination() == "blue");
+
+    App prompts("bravo", devices.ports());
+    prompts.click();
+    prompts.rotate(1);
+    prompts.click();
+    prompts.tick(2900);
+    prompts.click();
+    CHECK(prompts.menu_text() == "List parties" && prompts.menu_remaining_ms() == 3000);
+    prompts.rotate(1);
+    prompts.click();
+    CHECK(prompts.input_prompt() == "create party channel");
+    prompts.click();
+    CHECK(prompts.input_prompt().empty());
+    prompts.rotate(1);
+    prompts.rotate(1);
+    prompts.click();
+    prompts.click();
+    CHECK(prompts.menu_text() == "List squads");
+    prompts.rotate(1);
+    prompts.isac_button(true);
+    prompts.click();
+    prompts.isac_button(false);
+    CHECK(prompts.input_prompt() == "create squad");
+    CHECK(prompts.dispatch("create squad 1234") == Result::ok && prompts.input_prompt().empty());
+    prompts.isac_button(true);
+    prompts.tick(9900);
+    CHECK(prompts.led_effect() == LedEffect::listening);
+    prompts.isac_button(false);
+    CHECK(prompts.led_effect() == LedEffect::squad);
 }
 
 void animations() {
@@ -430,6 +465,53 @@ void voice_pack() {
     CHECK(pack.resolve(Cue::accessory, readable).source == AssetSource::generic);
 }
 
+void phrases() {
+    using Keys = std::vector<std::string_view>;
+    const auto joined = VoicePhrase::party_connected("0217");
+    CHECK(joined.id == "party.connected" && joined.clips == Keys({"joined", "d0", "d2", "d1", "d7"}));
+    CHECK(VoicePhrase::party_created("0217").clips == Keys({"created_prefix", "d0", "d2", "d1", "d7", "created_suffix"}));
+    CHECK(VoicePhrase::radio_selected(Channel::party, "open").clips == Keys({"party", "open"}));
+    CHECK(VoicePhrase::radio_selected(Channel::direct, "6408").clips == Keys({"private", "d6", "d4", "d0", "d8"}));
+    CHECK(VoicePhrase::radio_selected(Channel::squad, "ops").clips.empty());
+    CHECK(VoicePhrase::party_connected("02/7").clips.empty());
+    CHECK(VoicePhrase::check_started("2462").clips == Keys({"check_prefix", "d2", "d4", "d6", "d2"}));
+    CHECK(VoicePhrase::battery_low(15).clips == Keys({"battery_low", "n15", "percent"}));
+    CHECK(VoicePhrase::battery_low(0).clips == Keys({"battery_low", "d0", "percent"}));
+    CHECK(VoicePhrase::battery_low(16).clips.empty());
+
+    lab::Simulation sim;
+    const auto count = [&](std::string_view agent, std::string_view id) {
+        return std::count_if(sim.events().begin(), sim.events().end(), [&](const auto& e) {
+            return e.recipient == agent && e.phrase.id == id;
+        });
+    };
+    CHECK(sim.command(0, "status") && count("2462", "system.online") == 1);
+    CHECK(sim.command(0, "create party channel 0217"));
+    sim.advance(1300);
+    CHECK(sim.command(1, "join party channel 0217"));
+    sim.advance(2500);
+    CHECK(count("2462", "party.created") == 1 && count("8121", "party.connected") == 1);
+    CHECK(count("8121", "radio.selected") == 0 && count("2462", "radio.selected") == 0);
+    CHECK(sim.command(1, "switch to party channel") && count("8121", "radio.selected") == 1);
+    CHECK(sim.command(0, "initiate ready check"));
+    sim.advance(1500);
+    CHECK(sim.command(1, "ready"));
+    sim.advance(3000);
+    CHECK(count("2462", "check.started") == 1 && count("8121", "check.complete") == 1);
+    CHECK(count("6408", "check.started") == 0 && count("6408", "check.complete") == 0);
+    sim.battery(0, 15);
+    CHECK(count("2462", "battery.low") == 1);
+    CHECK(std::any_of(sim.events().begin(), sim.events().end(), [](const auto& e) {
+        return e.phrase.id == "battery.low" && e.priority == Priority::alert;
+    }));
+    CHECK(sim.command(0, "start ten-minute party timer"));
+    CHECK(sim.command(0, "initiate ready check"));
+    sim.advance(545000);
+    for (const auto id : {"timer.started", "timer.warning", "check.timeout"}) {
+        CHECK(count("2462", id) == 1 && count("8121", id) == 1 && count("6408", id) == 0);
+    }
+}
+
 void channels() {
     Radio radio;
     Devices bravo_devices;
@@ -507,6 +589,9 @@ void channels() {
     CHECK(sim.command(0, "channel private scout") && sim.app(0).destination() == "8121");
     CHECK(sim.command(0, "leave squad") && sim.app(0).channel() == Channel::direct);
     CHECK(sim.app(0).channel_id(Channel::squad) == "S0000");
+    CHECK(sim.command(0, "leave private"));
+    CHECK(sim.app(0).channel_id(Channel::direct).empty() && sim.app(0).active_channel_id() == "P0000");
+    CHECK(!sim.command(0, "leave private"));
 }
 
 void optional_hardware() {
@@ -525,6 +610,81 @@ void optional_hardware() {
     CHECK(with_radio.ptt(true) == Result::ok);
     CHECK(with_radio.ptt(false) == Result::ok);
     CHECK(radio.sent.size() == 2);
+}
+
+void mpu6050() {
+    using namespace motion;
+    struct Registers {
+        uint8_t id{0x68};
+        bool installed{}, read_fault{};
+        mutable unsigned probes{}, reads{};
+        mutable std::vector<std::array<uint8_t, 2>> writes;
+        // +0.707 g Y, +0.707 g Z, and -1 deg/s X. Temperature bytes are deliberately nonzero.
+        std::array<uint8_t, 14> data{0, 0, 0x16, 0xa1, 0x16, 0xa1, 0xff, 0x52, 0xff, 0x7d, 0, 0, 0, 0};
+        bool read(uint8_t reg, uint8_t* out, size_t size) const {
+            if (reg == 0x75 && size == 1) {
+                ++probes;
+                if (installed) *out = id;
+                return installed;
+            }
+            CHECK(reg == 0x3b && size == data.size());
+            ++reads;
+            if (read_fault) return false;
+            std::copy(data.begin(), data.end(), out);
+            return true;
+        }
+        bool write(uint8_t reg, uint8_t value) const {
+            writes.push_back({reg, value});
+            return true;
+        }
+    } registers;
+    Mpu6050 sensor;
+    CHECK(!sensor.poll(0, registers).inertial_valid && registers.probes == 1);
+    CHECK(!sensor.poll(999, registers).inertial_valid && registers.probes == 1);
+    registers.installed = true;
+    registers.id = 0x69;
+    CHECK(!sensor.poll(1000, registers).inertial_valid && registers.writes.empty());
+    registers.id = 0x68;
+    CHECK(!sensor.poll(2000, registers).inertial_valid);
+    const std::vector<std::array<uint8_t, 2>> expected{{0x6b, 0x01}, {0x1c, 0x08}, {0x1b, 0x00}};
+    CHECK(registers.writes == expected);
+    CHECK(!sensor.poll(2049, registers).inertial_valid && registers.reads == 0);
+    auto sample = sensor.poll(2050, registers);
+    CHECK(sample.inertial_valid && !sample.magnetic_valid && !sample.magnetic_calibrated);
+    CHECK(std::abs(sample.acceleration_g.y - .7071f) < .001f);
+    CHECK(std::abs(sample.gyro_rad_s.x + .01745f) < .0001f);
+
+    Devices devices;
+    Radio radio;
+    auto ports = devices.ports();
+    ports.radio = &radio;
+    App app("alpha", ports);
+    app.tick(sample.time_ms);
+    app.submit_motion(sample);
+    CHECK(std::abs(app.orientation().pitch_deg - 45) < .1f && app.orientation().down_on_ring_deg);
+    CHECK(app.dispatch("compass on") == Result::unavailable);
+    CHECK(app.ptt(true) == Result::ok);
+
+    registers.read_fault = true;
+    app.tick(2075);
+    app.submit_motion(sensor.poll(2075, registers));
+    CHECK(!app.orientation().attitude_valid && app.led_effect() == LedEffect::transmit);
+    CHECK(app.ptt(false) == Result::ok && radio.sent.size() == 2);
+    CHECK(!sensor.poll(3074, registers).inertial_valid && registers.probes == 3);
+    registers.read_fault = false;
+    CHECK(!sensor.poll(3075, registers).inertial_valid && registers.probes == 4);
+    CHECK(sensor.poll(3125, registers).inertial_valid);
+
+    // Two +3 g pulses exercise the double-tap path through the configured ±4 g range.
+    Service gestures;
+    registers.data = {0, 0, 0, 0, 0x20, 0};
+    CHECK(!gestures.update(sensor.poll(3150, registers)));
+    registers.data[4] = 0x60;
+    CHECK(!gestures.update(sensor.poll(3250, registers)));
+    registers.data[4] = 0x20;
+    CHECK(!gestures.update(sensor.poll(3300, registers)));
+    registers.data[4] = 0x60;
+    CHECK(gestures.update(sensor.poll(3450, registers)) == Gesture::double_tap);
 }
 
 void orientation() {
@@ -703,6 +863,7 @@ void party() {
     CHECK(sim.command(0, "Create party channel 0217"));
     sim.advance(1300);
     CHECK(state(0).code == "0217" && state(0).members.size() == 1);
+    CHECK(sim.app(0).active_channel_id() == "P0217");
     CHECK(heard("2462", "zero two one seven created") == 1);
     CHECK(heard("6408", "New party channel created. Zero two one seven.") == 1);
     CHECK(state(3).members.empty() && !sim.command(3, "ready"));
@@ -728,6 +889,7 @@ void party() {
     CHECK(!sim.app(1).receiving());
 
     CHECK(!sim.command(1, "initiate ready check"));
+    CHECK(heard("8121", "Only the party leader") == 1);
     CHECK(sim.command(0, "initiate ready check"));
     sim.advance(1500);
     CHECK(sim.command(1, "ready"));
@@ -794,7 +956,7 @@ void party() {
     CHECK(late.command(1, "join party channel 0217"));
     late.advance(500);
     CHECK(late.command(0, "initiate ready check"));
-    CHECK(late.command(0, "start ten-minute party timer"));
+    CHECK(late.command(0, "start a party timer"));
     late.advance(350);
     CHECK(late.command(2, "join party channel 0217"));
     late.advance(1500);
@@ -803,10 +965,54 @@ void party() {
     CHECK(late.command(1, "ready"));
     late.advance(3500);
     CHECK(!late.app(0).coordination().ready_check_active());
+    CHECK(late.app(2).active_channel_id() == "P0217");
     CHECK(std::none_of(late.events().begin(), late.events().end(), [](const auto& event) {
         return event.kind == "speech" && event.recipient == "3904" &&
                event.detail == "Ready check complete. All agents ready.";
     }));
+
+    auto open_join = [](App& app) {
+        app.click();
+        app.rotate(1);
+        app.click();
+        app.rotate(1);
+        app.rotate(1);
+        CHECK(app.menu_text() == "Join party");
+        app.click();
+    };
+    lab::Simulation picker;
+    auto& guest = picker.app(2);
+    open_join(guest);
+    CHECK(guest.menu() == Menu::home);
+    CHECK(picker.command(0, "create party channel 0217"));
+    CHECK(picker.command(1, "create party channel 8456"));
+    picker.advance(1300);
+    CHECK(picker.command(2, "find nearby parties"));
+    open_join(guest);
+    CHECK(guest.menu_text() == "Join P0217");
+    CHECK(guest.led_inputs(guest.led_effect()).wheel.count == 2);
+    guest.rotate(-1);
+    CHECK(guest.menu_text() == "Join P8456");
+    guest.back();
+    CHECK(guest.menu_text() == "Join party");
+    guest.click();
+    guest.click();
+    picker.advance(1500);
+    CHECK(guest.coordination().state().code == "0217");
+    CHECK(guest.active_channel_id() == "P0217");
+    open_join(guest);
+    CHECK(guest.menu_text() == "Current P0217");
+    guest.click();
+    CHECK(guest.active_channel_id() == "P0217");
+
+    auto& talking = picker.app(3);
+    CHECK(talking.ptt(true) == Result::ok);
+    CHECK(picker.command(3, "join party channel 8456"));
+    picker.advance(500);
+    CHECK(talking.coordination().state().code == "8456" && talking.active_channel_id() == "P0000");
+    CHECK(talking.ptt(false) == Result::ok);
+    picker.advance(50);
+    CHECK(talking.active_channel_id() == "P8456");
 
     lab::Simulation collision;
     CHECK(collision.command(0, "create party channel 0217"));
@@ -840,9 +1046,11 @@ int main(int argc, char** argv) {
     else if (name == "menus") menus();
     else if (name == "animations") animations();
     else if (name == "voice_pack") voice_pack();
+    else if (name == "phrases") phrases();
     else if (name == "channels") channels();
     else if (name == "optional_hardware") optional_hardware();
     else if (name == "orientation") orientation();
+    else if (name == "mpu6050") mpu6050();
     else if (name == "ready_ring") ready_ring();
     else if (name == "party") party();
     else if (name == "protocol") protocol();

@@ -1,0 +1,3 @@
+# Machine-local editor settings and debug output
+/.vscode/settings.json
+/debug.log

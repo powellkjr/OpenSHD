@@ -16,6 +16,7 @@ struct Playback {
     Priority priority;
     unsigned volume;
     std::string message;
+    VoicePhrase phrase{};
 };
 
 struct Audio {
@@ -63,7 +64,7 @@ struct Ports {
     Transport* radio{};
 };
 
-enum class Menu { home, actions, channels, volume, brightness, demo };
+enum class Menu { home, actions, channels, volume, brightness, demo, join_party };
 
 class App {
 public:
@@ -80,13 +81,14 @@ public:
     void rotate(int direction);
     Result ptt(bool pressed);
     bool receive(const Packet& packet);
-    bool receive(const PartyMessage& message) { return coordination_.receive(message); }
+    bool receive(const PartyMessage& message);
     void battery_changed();
     void accessory_changed();
     void set_voice_pack(VoicePack pack, VoicePack::Readable sd_readable);
     void request_animation(LedEffect effect, uint32_t duration_ms = 0);
     void end_processing();
     void set_audio_playing(bool active) { audio_playing_ = active; }
+    bool audio_playing() const { return audio_playing_; }
     void submit_pcm(const int16_t* samples, size_t count) { envelope_.submit(samples, count); }
     void submit_motion(const motion::Sample& sample);
     void motion_gesture(motion::Gesture gesture);
@@ -98,9 +100,11 @@ public:
     const std::string& agent_display_id() const { return agent_alias_.empty() ? agent_ : agent_alias_; }
     Menu menu() const { return menu_; }
     std::string menu_text() const;
+    std::string_view input_prompt() const { return input_prompt_; }
     uint32_t menu_remaining_ms() const;
     std::string_view ready_choice() const;
     bool menu_button_held() const { return menu_pressed_at_.has_value(); }
+    bool isac_button_held() const { return isac_held_; }
     LedEffect led_effect() const;
     LedEffect demo_effect() const { return demo_effect_; }
     LedEffect demo_mode() const { return demo_mode_; }
@@ -111,14 +115,17 @@ public:
     std::string channel_id(Channel channel) const;
     std::string active_channel_id() const;
     unsigned volume() const { return volume_; }
+    unsigned brightness() const { return brightness_; }
     bool transmitting() const { return tx_.has_value(); }
     const std::optional<Packet>& receiving() const { return rx_; }
     std::optional<BatteryState> battery() const;
     bool accessory_present() const;
 
 private:
-    void cue(Cue event, std::string message, Priority priority = Priority::normal);
-    Result select_channel(Channel channel, std::string_view destination, bool use_joined_party = false);
+    void cue(Cue event, std::string message, VoicePhrase phrase = {}, Priority priority = Priority::normal);
+    Result select_channel(Channel channel, std::string_view destination, bool use_joined_party = false,
+                          bool announce = true);
+    void activate_party_route();
     std::string_view joined_destination(Channel channel) const;
     bool joined_channel(Channel channel) const { return !joined_destination(channel).empty(); }
     std::string_view active_channel_name() const;
@@ -134,13 +141,17 @@ private:
     Ports ports_;
     Party coordination_;
     bool managed_ptt_{};
-    struct PartyNotice { std::string message; bool signal; };
+    bool party_route_pending_{};
+    struct PartyNotice { std::string message; bool signal; VoicePhrase phrase; };
     std::deque<PartyNotice> party_notices_;
     uint32_t party_notice_at_{};
     VoicePack voice_pack_;
     VoicePack::Readable sd_readable_;
     Menu menu_{Menu::home};
+    std::string_view input_prompt_;
     unsigned menu_index_{};
+    std::vector<PartyOption> party_options_;
+    unsigned party_index_{};
     std::optional<unsigned> menu_group_;
     std::optional<unsigned> demo_page_;
     uint32_t menu_at_{};

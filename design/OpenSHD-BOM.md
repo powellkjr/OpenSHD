@@ -38,19 +38,21 @@ The A166 supplies mono playback and captures the headset microphone. Follow the 
 
 The rear charging connector feeds the power module. The upper slide controls the system rail and the lower slide selects the active battery. Start bench tests with one cell. Keep common ground and verify isolation of power and signal paths before powering peripherals during USB debugging.
 
-## Production targets
+## A15 production study
 
-| Function | Common PCB target |
+For current part selections and availability work, use the [A15 main candidates](../hardware/kicad/openshd-A15/candidates.csv), [daughterboard candidates](../hardware/kicad/openshd-A15/faceplate/candidates.csv), and [quote-only inputs](../hardware/kicad/openshd-A15/quote-only/). Preserve all HOLD and DNP assignments. The two boards use a keyed 30-way IDC link. [A15 engineering and procurement status](../hardware/kicad/openshd-A15/cad-status.md)
+
+### Power budget before part selection
+
+The 5 V / 2 A bench label implies 10 W. At an **assumed** 3.0 V converter input and 85% efficiency, this would draw about 3.92 A from the selected path (10 W ÷ 0.85 ÷ 3.0 V). This calculation sets neither a discharge cutoff nor a safe current rating. The reserve cell contributes zero. Measure voltage drop and temperature through the cell protection, contacts, selector, terminals and copper at the actual worst load.
+
+| Measurement | Include |
 | --- | --- |
-| MCU and storage | Retain the Hosyond initially. Integrate the microSD socket and SPI passives on every board. |
-| Audio | Integrate an A166-equivalent ES8311 circuit after validation of capture, playback, and amplifier control. |
-| Power | Integrate a charger and regulated 5 V supply with automatic USB source isolation. PMIC remains open. I²C-enabled IP5306 or equivalent is a candidate. BQ24074 plus converter remains a fallback. |
-| Haptics and monitoring | Integrated haptic driver. Fuel gauge if testing shows it is needed. |
-| Motion and orientation | Separate 6-axis inertial sensor and magnetometer. LSM6DS3TR-C and QMC6310U are evaluation parts. Allow $2–$5 in components pending sourcing and assembly review. [Orientation BOM decision](OpenSHD-Orientation.md) |
-| LED | Integrated level shifting and default-off power control. |
-| Flipper | Optional socket, regulated switched accessory supplies, protection, and passives on the common PCB. Separate population variants share the bare board. |
+| 5 V | Hosyond during radio TX, amplifier peaks, 16 pixels at maximum supported brightness and startup, accessory limit and downstream regulator input |
+| 3.3 V | SD writes, sensors, haptic startup, switched accessories and any codec or NFC loads assigned here. Count each converter input only once upstream. |
+| System | Compare simultaneous peaks, sustained operation and sleep with and without an accessory. Include NFC field generation, loaded charging, PC USB transitions, switch-off leakage and low-cell brownout. |
 
-Publish separate standard and expanded BOM/CPL files for the same main PCB. Select manufacturer and assembly catalog numbers after validation. Verify stock, alternatives, side placement, and assembly classification before comparing actual fabrication and assembly quotes. See the [v0.4 manufacturing plan](OpenSHD-Architecture-Update-v0.4.md#12-manufacturing-and-builder-configurations).
+Rail limits, thermal margin, accessory current caps and runtime remain open until measured. Verify automatic isolation of both programming ports from the rear charger and system rail.
 
 ## Proposed GPIO assignment
 

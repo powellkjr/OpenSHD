@@ -3,6 +3,11 @@ menu "OpenSHD"
         bool "Enable Wokwi device adapters and UART event injection"
         default n
 
+    config OPENSHD_SIM_MPU6050
+        bool "Use the six-axis MPU6050 bench sensor in Wokwi"
+        depends on OPENSHD_SIMULATOR
+        default n
+
     config OPENSHD_LED_PIXELS
         int "WS2812 ring pixel count"
         range 1 64

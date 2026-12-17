@@ -1,0 +1,234 @@
+Board,Ref,ID,MPN,Code,Status,Option,Requested,Decision,Technology
+main,J1,OSH001,SLW-122-01-L-S,C22160621,Study,Base,C7499337,Deferred - retain previous,TH / mixed
+main,J3,OSH001,SLW-122-01-L-S,C22160621,Study,Base,C7499337,Deferred - retain previous,TH / mixed
+main,J4,OSH002,DM3AT-SF-PEJM5,C114218,Study,Base,C114218,Engineering only,SMT
+main,R6,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,R7,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,R8,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,R9,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,R10,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,C2,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+main,U2,OSH005,DRV2605LDGSR,C527464,Study,Base,C527464,Engineering only,SMT
+main,C3,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+main,C4,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+main,R11,OSH007,0603WAF4701T5E,C23162,Study,Base,C23162,Engineering only,SMT
+main,R12,OSH007,0603WAF4701T5E,C23162,Study,Base,C23162,Engineering only,SMT
+main,J5,OSH008,PM254-1-08-W-8.5,C2897390,Study,Flipper,C2897390,Engineering only,TH / mixed
+main,J6,OSH009,PM254-1-10-W-8.5,C2897392,Study,Flipper,C2897392,Engineering only,TH / mixed
+main,U7,OSH010,LSM6DS3TR-C,C967633,Study,Base,C967633,Engineering only,SMT
+main,C27,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+main,C28,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+main,U8,OSH011,MMC5603NJ,C404328,DNP HOLD,Base,C404328,Engineering only,SMT
+main,C29,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C30,OSH013,CL10A475KO8NNNC,C19666,Study,Base,C19666,Engineering only,SMT
+main,U9,OSH014,ST25R3916B-AQET,C17315217,Study,Base,C17315217,Engineering only,SMT
+main,Y1,OSH015,7M27100009,C90919,Study,Base,C90919,Engineering only,SMT
+main,R19,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+main,C33,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C34,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C35,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C36,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C37,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C38,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C39,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+main,C40,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C41,OSH017,CL10B223KB8NNNC,C21122,Study,Base,C21122,Engineering only,SMT
+main,C42,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C43,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C90,OSH012,CL10A225KO8NNNC,C23630,Study,Base,C23630,Engineering only,SMT
+main,C91,OSH016,0603B103K500NT,C57112,Study,Base,C57112,Engineering only,SMT
+main,C92,OSH018,TCC0603COG120G500CT,C5448886,Study,Base,C5448886,Engineering only,SMT
+main,C93,OSH018,TCC0603COG120G500CT,C5448886,Study,Base,C5448886,Engineering only,SMT
+main,D7,OSH019,SRV05-4,C2836319,Study,Base,C2836319,Engineering only,SMT
+main,D8,OSH019,SRV05-4,C2836319,Study,Base,C2836319,Engineering only,SMT
+main,U14,OSH020,SN74CBTLV3245APWR,C7156,Study,Flipper,C7156,Engineering only,SMT
+main,C60,OSH004,CC0603KRX7R9BB104,C14663,Study,Flipper,C14663,Engineering only,SMT
+main,U15,OSH020,SN74CBTLV3245APWR,C7156,Study,Flipper,C7156,Engineering only,SMT
+main,C61,OSH004,CC0603KRX7R9BB104,C14663,Study,Flipper,C14663,Engineering only,SMT
+main,U16,OSH021,SN74LVC1G04DBVR,C7827,Study,Flipper,C7827,Engineering only,SMT
+main,R40,OSH022,0603WAF1003T5E,C25803,Study,Flipper,C25803,Engineering only,SMT
+main,C62,OSH004,CC0603KRX7R9BB104,C14663,Study,Flipper,C14663,Engineering only,SMT
+main,U17,OSH023,TPS2553DBVR,C55266,Study,Flipper,C55266,Engineering only,SMT
+main,R41,OSH022,0603WAF1003T5E,C25803,Study,Flipper,C25803,Engineering only,SMT
+main,C63,OSH006,CL10A105KB8NNNC,C15849,Study,Flipper,C15849,Engineering only,SMT
+main,C64,OSH024,CL21A106KOQNNNE,C1713,Study,Flipper,C1713,Engineering only,SMT
+main,U18,OSH023,TPS2553DBVR,C55266,Study,Flipper,C55266,Engineering only,SMT
+main,R42,OSH022,0603WAF1003T5E,C25803,Study,Flipper,C25803,Engineering only,SMT
+main,C65,OSH006,CL10A105KB8NNNC,C15849,Study,Flipper,C15849,Engineering only,SMT
+main,C66,OSH024,CL21A106KOQNNNE,C1713,Study,Flipper,C1713,Engineering only,SMT
+main,D9,OSH019,SRV05-4,C2836319,Study,Flipper,C2836319,Engineering only,SMT
+main,D10,OSH019,SRV05-4,C2836319,Study,Flipper,C2836319,Engineering only,SMT
+main,D11,OSH019,SRV05-4,C2836319,Study,Flipper,C2836319,Engineering only,SMT
+main,U4,OSH025,IP2326,C2832094,DNP HOLD,Base,C2832094,Engineering only,SMT
+main,C11,OSH004,CC0603KRX7R9BB104,C14663,DNP HOLD,Base,C14663,Engineering only,SMT
+main,C12,OSH026,CL31A226KAHNNNE,C12891,DNP HOLD,Base,C12891,Engineering only,SMT
+main,C13,OSH026,CL31A226KAHNNNE,C12891,DNP HOLD,Base,C12891,Engineering only,SMT
+main,U10,OSH027,HY2120-LB,C168778,DNP HOLD,Base,C168778,Engineering only,SMT
+main,U5,OSH028,AP63301WU-7,C2158003,DNP HOLD,Base,C2158003,Engineering only,SMT
+main,C14,OSH024,CL21A106KOQNNNE,C1713,DNP HOLD,Base,C1713,Engineering only,SMT
+main,C15,OSH029,CL31A226KPHNNNE,C5672,DNP HOLD,Base,C5672,Engineering only,SMT
+main,C16,OSH029,CL31A226KPHNNNE,C5672,DNP HOLD,Base,C5672,Engineering only,SMT
+main,C17,OSH004,CC0603KRX7R9BB104,C14663,DNP HOLD,Base,C14663,Engineering only,SMT
+main,R13,OSH030,FRC0603F1583TS,C2974029,DNP HOLD,Base,C2974029,Engineering only,SMT
+main,R14,OSH031,RMC060330.1K1%N,C325686,DNP HOLD,Base,C325686,Engineering only,SMT
+main,L2,OSH032,FSA0630-6R8MT,C41384282,DNP HOLD,Base,C41384282,Engineering only,SMT
+main,J2,OSH033,TYPE-C-31-M-12,C165948,Study,Base,C165948,Engineering only,TH / mixed
+main,R22,OSH034,0603WAF5101T5E,C23186,Study,Base,C23186,Engineering only,SMT
+main,R23,OSH034,0603WAF5101T5E,C23186,Study,Base,C23186,Engineering only,SMT
+main,D1,OSH035,USBLC6-2SC6,C7519,Study,Base,C7519,Engineering only,SMT
+main,C44,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+main,BT1,OSH036,MY-18650-04-J,C19184125,DNP HOLD,Base,C19184125,Engineering only,TH / mixed
+main,BT2,OSH037,MY-18650-05-J,C19184124,DNP HOLD,Base,C19184124,Engineering only,TH / mixed
+main,BT3,OSH036,MY-18650-04-J,C19184125,DNP HOLD,Base,C19184125,Engineering only,TH / mixed
+main,BT4,OSH037,MY-18650-05-J,C19184124,DNP HOLD,Base,C19184124,Engineering only,TH / mixed
+main,J8,OSH038,SJ2-35464A-SMT-TR,C4992439,DNP HOLD,Base,C5155561,Deferred - retain previous,SMT
+main,M1,OSH039,VZ43FC1B5640007L,C17392095,Study,Base,C2836756,Deferred - retain previous,SMT
+main,J21,OSH040,HC-JN127-4.9L-2x15PS-02A-Y,C56143526,DNP HOLD,Base,C56143526,Engineering only,SMT
+main,SW4,OSH041,SK12D07VG5,C3020419,HOLD,Base,C3020419,Engineering only,TH / mixed
+daughterboard,U1,OSH042,SN74AHCT1G125DBVR,C7484,Study,Base,C7484,Engineering only,SMT
+daughterboard,U3,OSH043,ES8311,C962342,Study,Base,C962342,Engineering only,SMT
+daughterboard,U6,OSH044,NS4150B,C189961,Study,Base,C189961,Engineering only,SMT
+daughterboard,U13,OSH045,TPS22918DBVR,C131941,Study,Base,C131941,Engineering only,SMT
+daughterboard,D4,OSH019,SRV05-4,C2836319,Study,Base,C2836319,Engineering only,SMT
+daughterboard,D5,OSH019,SRV05-4,C2836319,Study,Base,C2836319,Engineering only,SMT
+daughterboard,D6,OSH019,SRV05-4,C2836319,Study,Base,C2836319,Engineering only,SMT
+daughterboard,U19,OSH046,SN74LVC1G17DBVR,C7394021,DNP HOLD,Base,C7394021,Engineering only,SMT
+daughterboard,C1,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C5,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C6,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C7,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C8,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C9,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C10,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C18,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C19,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C20,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C21,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C22,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,C23,OSH024,CL21A106KOQNNNE,C1713,Study,Base,C1713,Engineering only,SMT
+daughterboard,C24,OSH047,CL21A226MPQNNNE,C29277,Study,Base,C29277,Engineering only,SMT
+daughterboard,C25,OSH048,CL10B102KB8NNNC,C1588,Study,Base,C1588,Engineering only,SMT
+daughterboard,C26,OSH048,CL10B102KB8NNNC,C1588,Study,Base,C1588,Engineering only,SMT
+daughterboard,R16,OSH049,0603WAF4702T5E,C25819,Study,Base,C25819,Engineering only,SMT
+daughterboard,R17,OSH049,0603WAF4702T5E,C25819,Study,Base,C25819,Engineering only,SMT
+daughterboard,R18,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,FB1,OSH050,ACMS201209A6012A,C963878,Study,Base,C963878,Engineering only,SMT
+daughterboard,FB2,OSH050,ACMS201209A6012A,C963878,Study,Base,C963878,Engineering only,SMT
+daughterboard,R34,OSH022,0603WAF1003T5E,C25803,Study,Base,C25803,Engineering only,SMT
+daughterboard,R35,OSH051,0603WAF3300T5E,C23138,Study,Base,C23138,Engineering only,SMT
+daughterboard,C53,OSH048,CL10B102KB8NNNC,C1588,Study,Base,C1588,Engineering only,SMT
+daughterboard,C54,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C55,OSH024,CL21A106KOQNNNE,C1713,Study,Base,C1713,Engineering only,SMT
+daughterboard,FB3,OSH050,ACMS201209A6012A,C963878,Study,Base,C963878,Engineering only,SMT
+daughterboard,FB4,OSH050,ACMS201209A6012A,C963878,DNP HOLD,Base,C963878,Engineering only,SMT
+daughterboard,C56,OSH052,CL31A107MQHNNNE,C15008,DNP HOLD,Base,C15008,Engineering only,SMT
+daughterboard,R36,OSH053,0603WAF470JT5E,C23182,Study,Base,C23182,Engineering only,SMT
+daughterboard,R37,OSH053,0603WAF470JT5E,C23182,Study,Base,C23182,Engineering only,SMT
+daughterboard,R38,OSH054,0603WAF2201T5E,C4190,Study,Base,C4190,Engineering only,SMT
+daughterboard,C57,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,C58,OSH006,CL10A105KB8NNNC,C15849,Study,Base,C15849,Engineering only,SMT
+daughterboard,R39,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,C59,OSH004,CC0603KRX7R9BB104,C14663,Study,Base,C14663,Engineering only,SMT
+daughterboard,SW1,OSH055,EC11E15204A3,C470710,Study,Base,C470710,Engineering only,TH / mixed
+daughterboard,SW2,OSH056,PTS647SM38SMTR2LFS,C2689502,Study,Base,C2689502,Engineering only,SMT
+daughterboard,SW3,OSH056,PTS647SM38SMTR2LFS,C2689502,Study,Base,C2689502,Engineering only,SMT
+daughterboard,MK1,OSH057,CMC-4013-SMT-TR,C7558046,DNP HOLD,Base,C233265,Deferred - retain previous,SMT
+daughterboard,R100,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,R101,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,R102,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,R103,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,R104,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
+daughterboard,LED1,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C100,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED2,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C101,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED3,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C102,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED4,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C103,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED5,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C104,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED6,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C105,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED7,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C106,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED8,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C107,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED9,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C108,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED10,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C109,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED11,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C110,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED12,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C111,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED13,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C112,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED14,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C113,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED15,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C114,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED16,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C115,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED17,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C116,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED18,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C117,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED19,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C118,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED20,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C119,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED21,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C120,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED22,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C121,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED23,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C122,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED24,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C123,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED25,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C124,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED26,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C125,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED27,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C126,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED28,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C127,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED29,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C128,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED30,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C129,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED31,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C130,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED32,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C131,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED33,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C132,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED34,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C133,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED35,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C134,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED36,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C135,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED37,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C136,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED38,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C137,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED39,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C138,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED40,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C139,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED41,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C140,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED42,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C141,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED43,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C142,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED44,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C143,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED45,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C144,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,LED46,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
+daughterboard,C145,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
+daughterboard,J21,OSH060,HC-JN127-4.9L-2x15PS-02A-Y,C56143526,DNP HOLD,Base,C56143526,Engineering only,SMT
+daughterboard,LS1,OSH061,CMS-131304-SMT-TR,C9900205221,DNP HOLD,Base,C50198761,Deferred - retain previous,SMT

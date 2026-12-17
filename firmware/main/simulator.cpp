@@ -1,6 +1,7 @@
 #include "simulator.hpp"
 #include "control_log.hpp"
 
+#include <array>
 #include <cstdio>
 
 #include "driver/uart.h"
@@ -150,6 +151,67 @@ void print_state(const App& app, bool sd_mounted) {
                 app.menu() == Menu::demo ? demo_mode_name(app.demo_mode()).data() : "-");
 }
 
+void Simulator::imu_command(App& app, std::string_view line) {
+    const auto operation = take_word(line);
+    const auto argument = take_word(line);
+    if (!take_word(line).empty()) std::puts("RESULT invalid");
+    else if (operation == "status" && argument.empty()) {
+        const auto view = app.orientation();
+        std::printf("IMU time=%lu attitude=%s mag=%s calibrated=%s pitch=%.1f roll=%.1f heading=%.1f"
+                    " accel_g=%.3f,%.3f,%.3f gyro_rad_s=%.3f,%.3f,%.3f\n",
+                    static_cast<unsigned long>(view.sample.time_ms), view.attitude_valid ? "valid" : "unavailable",
+                    view.sample.magnetic_valid ? "valid" : "unavailable",
+                    view.sample.magnetic_calibrated ? "yes" : "no",
+                    view.pitch_deg, view.roll_deg, view.magnetic_heading_deg.value_or(-1),
+                    view.sample.acceleration_g.x, view.sample.acceleration_g.y, view.sample.acceleration_g.z,
+                    view.sample.gyro_rad_s.x, view.sample.gyro_rad_s.y, view.sample.gyro_rad_s.z);
+    } else if (operation == "calibration" && (argument == "on" || argument == "off")) {
+        imu_calibrated_ = argument == "on";
+        std::puts("RESULT ok");
+    } else if (operation == "gesture" && (argument == "shake" || argument == "double-tap" || argument == "tilt")) {
+        app.motion_gesture(argument == "shake" ? motion::Gesture::shake :
+                           argument == "double-tap" ? motion::Gesture::double_tap : motion::Gesture::tilt);
+        std::puts("RESULT ok");
+    } else std::puts("RESULT invalid");
+}
+
+void Simulator::haptic_command(std::string_view line) {
+    using Operation = SimHaptic::Operation;
+    const auto command = take_word(line);
+    const auto argument = take_word(line);
+    const auto value = parse_unsigned(argument);
+    if (!take_word(line).empty()) {
+        std::puts("RESULT invalid");
+        return;
+    }
+    bool queued;
+    if (command == "demo" && (argument == "on" || argument == "off")) {
+        demo_haptics_ = argument == "on";
+        std::printf("HAPTIC demo %s\n", demo_haptics_ ? "on" : "off");
+        return;
+    }
+    if (command == "play" && value && *value >= 1 && *value <= 123) {
+        queued = haptic_.enqueue(Operation::play, *value);
+    } else if (command == "rtp" && value && *value <= 255) {
+        queued = haptic_.enqueue(Operation::real_time, *value);
+    } else if (argument.empty() && command == "heartbeat") {
+        queued = haptic_.enqueue(Operation::heartbeat);
+    } else if (argument.empty() && command == "stop") {
+        queued = haptic_.enqueue(Operation::stop);
+    } else if (argument.empty() && command == "status") {
+        queued = haptic_.enqueue(Operation::status);
+    } else {
+        std::puts("RESULT invalid");
+        return;
+    }
+    if (queued && command != "status") {
+        // Manual playback owns the motor until demo haptics are explicitly re-enabled.
+        demo_haptics_ = false;
+        haptic_demo_effect_ = LedEffect::count;
+    }
+    std::puts(queued ? "RESULT queued" : "RESULT unavailable");
+}
+
 void Simulator::command(App& app, bool sd_mounted, std::string_view line, uint32_t now) {
     const auto command_line = line;
     const auto verb = take_word(line);
@@ -194,66 +256,10 @@ void Simulator::command(App& app, bool sd_mounted, std::string_view line, uint32
                     party.ready_check_active() ? "on" : "off", static_cast<unsigned long>(party.remaining_ms()));
         return;
     }
-    if (verb == "imu") {
-        const auto operation = take_word(line);
-        const auto argument = take_word(line);
-        if (!take_word(line).empty()) std::puts("RESULT invalid");
-        else if (operation == "status" && argument.empty()) {
-            const auto view = app.orientation();
-            std::printf("IMU time=%lu attitude=%s mag=%s calibrated=%s pitch=%.1f roll=%.1f heading=%.1f\n",
-                        static_cast<unsigned long>(view.sample.time_ms), view.attitude_valid ? "valid" : "unavailable",
-                        view.sample.magnetic_valid ? "valid" : "unavailable",
-                        view.sample.magnetic_calibrated ? "yes" : "no",
-                        view.pitch_deg, view.roll_deg, view.magnetic_heading_deg.value_or(-1));
-        } else if (operation == "calibration" && (argument == "on" || argument == "off")) {
-            imu_calibrated_ = argument == "on";
-            std::puts("RESULT ok");
-        } else if (operation == "gesture" && (argument == "shake" || argument == "double-tap" || argument == "tilt")) {
-            app.motion_gesture(argument == "shake" ? motion::Gesture::shake :
-                               argument == "double-tap" ? motion::Gesture::double_tap : motion::Gesture::tilt);
-            std::puts("RESULT ok");
-        } else std::puts("RESULT invalid");
-        return;
-    }
-    if (verb == "haptic") {
-        using Operation = SimHaptic::Operation;
-        const auto command = take_word(line);
-        const auto argument = take_word(line);
-        const auto value = parse_unsigned(argument);
-        if (!take_word(line).empty()) {
-            std::puts("RESULT invalid");
-            return;
-        }
-        bool queued;
-        if (command == "demo" && (argument == "on" || argument == "off")) {
-            demo_haptics_ = argument == "on";
-            std::printf("HAPTIC demo %s\n", demo_haptics_ ? "on" : "off");
-            return;
-        }
-        if (command == "play" && value && *value >= 1 && *value <= 123) {
-            queued = haptic_.enqueue(Operation::play, *value);
-        } else if (command == "rtp" && value && *value <= 255) {
-            queued = haptic_.enqueue(Operation::real_time, *value);
-        } else if (argument.empty() && command == "heartbeat") {
-            queued = haptic_.enqueue(Operation::heartbeat);
-        } else if (argument.empty() && command == "stop") {
-            queued = haptic_.enqueue(Operation::stop);
-        } else if (argument.empty() && command == "status") {
-            queued = haptic_.enqueue(Operation::status);
-        } else {
-            std::puts("RESULT invalid");
-            return;
-        }
-        if (queued && command != "status") {
-            // Manual playback owns the motor until demo haptics are explicitly re-enabled.
-            demo_haptics_ = false;
-            haptic_demo_effect_ = LedEffect::count;
-        }
-        std::puts(queued ? "RESULT queued" : "RESULT unavailable");
-        return;
-    }
+    if (verb == "imu") return imu_command(app, line);
+    if (verb == "haptic") return haptic_command(line);
     if (verb == "cmd" || verb.substr(0, 5) == "demo.") {
-        const auto result = app.dispatch(verb.substr(0, 5) == "demo." ? command_line : line);
+        const auto result = app.dispatch(verb == "cmd" ? line : command_line);
         std::printf("RESULT %s\n", result_name(result));
         print_state(app, sd_mounted);
         return;

@@ -1,0 +1,38 @@
+name: OpenSHD native MPU6050 smoke test
+version: 1
+author: OpenSHD
+steps:
+  - wait-serial: "OpenSHD ready"
+  - delay: 500ms
+  - write-serial: "imu status\n"
+  - wait-serial: "attitude=valid mag=unavailable calibrated=no"
+  - write-serial: "imu status\n"
+  - wait-serial: "heading=-1.0"
+  - set-control:
+      part-id: imu
+      name: accelY
+      value: 0.707
+  - set-control:
+      part-id: imu
+      name: accelZ
+      value: 0.707
+  - delay: 800ms
+  - write-serial: "imu status\n"
+  - wait-serial: "accel_g=0.000,0.707,0.707"
+  - set-control:
+      part-id: imu
+      name: rotationX
+      value: 30
+  - delay: 250ms
+  - write-serial: "imu status\n"
+  - wait-serial: "gyro_rad_s=0.524,0.000,0.000"
+  - set-control:
+      part-id: imu
+      name: rotationX
+      value: 0
+  - write-serial: "cmd compass on\n"
+  - wait-serial: "Calibrated magnetic heading unavailable."
+  - write-serial: "ptt down\n"
+  - wait-serial: "tx=on rx=- led=transmit"
+  - write-serial: "ptt up\n"
+  - wait-serial: "tx=off"

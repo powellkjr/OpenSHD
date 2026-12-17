@@ -44,8 +44,14 @@ std::string instance_id(std::string_view agent, uint32_t now, uint32_t sequence)
     std::snprintf(out, sizeof(out), "%016llx", static_cast<unsigned long long>(hash));
     return out;
 }
-auto find_member(PartyState& state, std::string_view id) {
+template <typename State>
+auto find_member(State& state, std::string_view id) {
     return std::find_if(state.members.begin(), state.members.end(), [id](const auto& m) { return m.agent == id; });
+}
+bool all_participants_ready(const PartyState& state) {
+    return std::all_of(state.members.begin(), state.members.end(), [](const auto& m) {
+        return m.ready == 1 || m.ready == 3;
+    });
 }
 std::string state_payload(const PartyState& s) {
     auto text = s.code + " " + std::to_string(s.revision) + " " + std::to_string(s.timer_id) +
@@ -108,7 +114,7 @@ Party::Party(std::string agent, Send send, Notice notice)
     : agent_(std::move(agent)), send_(std::move(send)), notice_(std::move(notice)) {}
 
 bool Party::member(std::string_view agent) const {
-    return std::any_of(state_.members.begin(), state_.members.end(), [agent](const auto& m) { return m.agent == agent; });
+    return find_member(state_, agent) != state_.members.end();
 }
 bool Party::send(PartyOp op, std::string_view to, std::string_view payload, std::string_view instance) {
     if (instance.empty()) instance = state_.instance.empty() ? "-" : std::string_view(state_.instance);
@@ -171,8 +177,7 @@ uint32_t Party::remaining_ms() const {
 }
 
 bool Party::can_respond_to_ready_check() const {
-    const auto self = std::find_if(state_.members.begin(), state_.members.end(),
-                                   [this](const auto& member) { return member.agent == agent_; });
+    const auto self = find_member(state_, agent_);
     return ready_check_active() && self != state_.members.end() && self->ready != 3 &&
            remaining(leader() ? state_.ready_deadline : local_ready_deadline_, now_) > 0;
 }
@@ -207,14 +212,25 @@ void Party::tick(uint32_t now) {
             report("Party timer complete.", true);
         } else if (left <= 60000 && !warned_) {
             warned_ = true;
-            report("One minute remaining.");
+            report("One minute remaining.", false, VoicePhrase::timer_warning());
         }
     }
     if (leader() && state_.ready_deadline && !remaining(state_.ready_deadline, now_)) {
         state_.ready_deadline = 0;
         publish();
-        report("Ready check timed out.");
+        report("Ready check timed out.", false, VoicePhrase::check_timeout());
     }
+}
+
+std::vector<PartyOption> Party::nearby_parties() const {
+    std::vector<PartyOption> options;
+    for (const auto& [instance, ad] : adverts_) {
+        if (instance != state_.instance && now_ - ad.seen < lifetime_ms)
+            options.push_back({ad.code, instance});
+    }
+    std::sort(options.begin(), options.end(), [](const auto& a, const auto& b) { return a.code < b.code; });
+    if (!state_.instance.empty()) options.insert(options.begin(), PartyOption{state_.code, state_.instance});
+    return options;
 }
 
 std::optional<Result> Party::dispatch(std::string_view cmd) {
@@ -230,7 +246,7 @@ std::optional<Result> Party::dispatch(std::string_view cmd) {
         state_.members.push_back({agent_, 3});
         state_.revision = 1;
         advertise();
-        report("Party channel " + digits(code) + " created.", true);
+        report("Party channel " + digits(code) + " created.", true, VoicePhrase::party_created(code));
         return Result::ok;
     }
     if (cmd.substr(0, join.size()) == join) {
@@ -274,12 +290,12 @@ std::optional<Result> Party::dispatch(std::string_view cmd) {
         return Result::ok;
     }
     if (cmd == "find nearby parties") {
-        const bool joined = !state_.instance.empty();
-        const auto count = adverts_.size() + (joined && !adverts_.count(state_.instance) ? 1 : 0);
+        const auto options = nearby_parties();
+        const auto count = options.size();
         auto listing = std::to_string(count) + (count == 1 ? " nearby party detected." : " nearby parties detected.");
-        if (joined) listing += " Current party channel " + digits(state_.code) + ".";
-        for (const auto& entry : adverts_) {
-            if (entry.first != state_.instance) listing += " Party channel " + digits(entry.second.code) + ".";
+        for (const auto& option : options) {
+            listing += option.instance == state_.instance ? " Current party channel " : " Party channel ";
+            listing += digits(option.code) + ".";
         }
         report(std::move(listing));
         return Result::ok;
@@ -304,7 +320,7 @@ std::optional<Result> Party::dispatch(std::string_view cmd) {
         state_.ready_deadline = now_ + 30000;
         last_response_.clear();
         for (auto& m : state_.members) m.ready = m.agent == agent_ ? 1 : 0;
-        report("Agent " + agent_ + " has initiated a ready check.");
+        report("Agent " + agent_ + " has initiated a ready check.", false, VoicePhrase::check_started(agent_));
         set_ready(agent_, true);
         return Result::ok;
     }
@@ -334,7 +350,7 @@ Result Party::timer(std::string_view verb) {
         state_.timer_id = ++sequence_;
         state_.timer_deadline = now_ + 600000;
         warned_ = false;
-        report("Ten-minute party timer started.");
+        report("Ten-minute party timer started.", false, VoicePhrase::timer_started());
     } else if (!left) return Result::unavailable;
     else if (verb == "pause party timer") {
         if (state_.timer_paused_ms) return Result::busy;
@@ -369,9 +385,9 @@ void Party::set_ready(std::string_view agent, bool ready) {
         it->ready = status;
         report("Agent " + std::string(agent) + (ready ? " is ready." : " is not ready."));
     }
-    if (std::all_of(state_.members.begin(), state_.members.end(), [](const auto& m) { return m.ready == 1 || m.ready == 3; })) {
+    if (all_participants_ready(state_)) {
         state_.ready_deadline = 0;
-        report("Ready check complete. All agents ready.", true);
+        report("Ready check complete. All agents ready.", true, VoicePhrase::check_complete());
     }
     publish();
 }
@@ -383,27 +399,26 @@ void Party::apply_state(PartyState next, uint32_t leader_time) {
         joining_.reset();
         sync_sent_ = now_;
         send(PartyOp::sync, state_.leader);
-        report("Connected to party channel " + digits(state_.code) + ".", true);
+        report("Connected to party channel " + digits(state_.code) + ".", true, VoicePhrase::party_connected(state_.code));
     } else {
         for (const auto& old : before.members) if (!member(old.agent))
             report("Agent " + old.agent + " has left the channel.");
         for (const auto& m : state_.members) {
-            if (std::none_of(before.members.begin(), before.members.end(),
-                             [&](const auto& old) { return old.agent == m.agent; }))
+            if (find_member(before, m.agent) == before.members.end())
                 report("Agent " + m.agent + " has joined the channel.");
         }
     }
     const auto previous_deadline = local_deadline_;
-    local_ready_deadline_ = !state_.ready_deadline ? 0 :
-        have_clock_ ? state_.ready_deadline - clock_offset_ : now_ + remaining(state_.ready_deadline, leader_time);
-    if (state_.timer_deadline) {
-        local_deadline_ = have_clock_ ? state_.timer_deadline - clock_offset_ :
-                          now_ + remaining(state_.timer_deadline, leader_time);
-    } else local_deadline_ = 0;
+    const auto local_deadline = [this, leader_time](uint32_t deadline) -> uint32_t {
+        if (!deadline) return 0;
+        return have_clock_ ? deadline - clock_offset_ : now_ + remaining(deadline, leader_time);
+    };
+    local_ready_deadline_ = local_deadline(state_.ready_deadline);
+    local_deadline_ = local_deadline(state_.timer_deadline);
     if (state_.timer_id != announced_timer_ && (state_.timer_deadline || state_.timer_paused_ms)) {
         announced_timer_ = state_.timer_id;
         warned_ = false;
-        report("Ten-minute party timer started.");
+        report("Ten-minute party timer started.", false, VoicePhrase::timer_started());
     } else if (before.timer_paused_ms == 0 && state_.timer_paused_ms) report("Party timer paused.");
     else if (before.timer_paused_ms && state_.timer_deadline) report("Party timer resumed.");
     else if ((before.timer_deadline || before.timer_paused_ms) && !state_.timer_deadline && !state_.timer_paused_ms)
@@ -415,13 +430,13 @@ void Party::apply_state(PartyState next, uint32_t leader_time) {
     }
     const bool participant = find_member(state_, agent_)->ready != 3;
     if (participant && state_.ready_id && state_.ready_id != before.ready_id) {
-        report("Agent " + state_.leader + " has initiated a ready check.");
+        report("Agent " + state_.leader + " has initiated a ready check.", false, VoicePhrase::check_started(state_.leader));
     }
     if (participant && state_.ready_id && !state_.ready_deadline &&
         (before.ready_deadline || state_.ready_id != before.ready_id)) {
-        const bool all_ready = std::all_of(state_.members.begin(), state_.members.end(),
-                                           [](const auto& m) { return m.ready == 1 || m.ready == 3; });
-        report(all_ready ? "Ready check complete. All agents ready." : "Ready check timed out.", all_ready);
+        const bool all_ready = all_participants_ready(state_);
+        report(all_ready ? "Ready check complete. All agents ready." : "Ready check timed out.", all_ready,
+               all_ready ? VoicePhrase::check_complete() : VoicePhrase::check_timeout());
     }
 }
 
@@ -459,12 +474,12 @@ bool Party::receive(const PartyMessage& m) {
         const bool from_leader = !state_.instance.empty() && m.instance == state_.instance && m.sender == state_.leader;
         const bool admission = joining_ && m.sender == joining_->leader && m.instance == joining_->instance;
         if (!from_leader && !admission) return false;
-        const auto next = parse_state(m);
+        auto next = parse_state(m);
         if (!next || (admission && next->code != joining_->code) ||
-            std::none_of(next->members.begin(), next->members.end(), [&](const auto& p) { return p.agent == agent_; }))
+            find_member(*next, agent_) == next->members.end())
             return false;
         if (!state_.instance.empty() && next->revision <= state_.revision) return false;
-        apply_state(*next, m.at);
+        apply_state(std::move(*next), m.at);
         return true;
     }
     if (m.instance != state_.instance) return false;

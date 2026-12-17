@@ -1,0 +1,598 @@
+(kicad_sch (version 20250114)(generator "eeschema")(uuid "fae4de78-16d0-5b43-9e42-f09518d9f574")(paper "A3" )
+(lib_symbols
+(symbol "74xGxx:74AHCT1G125"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -2.54 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74AHCT1G125"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Single Gate Buff Tri-State LVC CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT* SG-*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	(symbol "74AHCT1G125_0_1"
+			(polyline
+				(pts
+					(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74AHCT1G125_1_1"
+			(pin input line
+				(at -15.24 0 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input inverted
+				(at 0 10.16 270)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 12.7 0 180)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "OpenSHD:TPS22918DBVR" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "TPS22918" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (symbol "TPS22918DBVR_0_1" (rectangle (start -13.97 5.08) (end 13.97 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "TPS22918DBVR_1_1" (pin power_in line (at -17.78 2.54 0) (length 3.81) (name "VIN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+ (pin power_in line (at -17.78 0.0 0) (length 3.81) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+ (pin input line (at -17.78 -2.54 0) (length 3.81) (name "ON" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 -2.54 180) (length 3.81) (name "CT" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 0.0 180) (length 3.81) (name "QOD" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+ (pin power_out line (at 17.78 2.54 180) (length 3.81) (name "VOUT" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+))(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "OpenSHD:SRV05-4" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "D" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "SRV05-4" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (symbol "SRV05-4_0_1" (rectangle (start -13.97 5.08) (end 13.97 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "SRV05-4_1_1" (pin passive line (at -17.78 2.54 0) (length 3.81) (name "IO1" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+ (pin power_in line (at -17.78 0.0 0) (length 3.81) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -2.54 0) (length 3.81) (name "IO2" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 -2.54 180) (length 3.81) (name "IO3" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+ (pin power_in line (at 17.78 0.0 180) (length 3.81) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 2.54 180) (length 3.81) (name "IO4" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+)))
+(text "03    /    Switched ring  /  AHCT level shift" (exclude_from_sim no)(at 18 14 0)(effects (font (size 2.4 2.4)) (justify left)))
+(text "U13 switches the ring and buffer together. R34 holds ON low at startup. CT sets the ramp. QOD is unused." (exclude_from_sim no)(at 18 23 0)(effects (font (size 1.4 1.4)) (justify left)))
+(text "Fit R35 only once in the signal path. Test rise time and hot plug behavior with bulk capacitance at the ring." (exclude_from_sim no)(at 18 29 0)(effects (font (size 1.4 1.4)) (justify left)))
+(hierarchical_label "GND" (shape bidirectional)(at 309.88 55.88 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 55.88)(xy 320.04 55.88))(stroke(width 0)(type default)))
+(label "GND" (at 320.04 55.88 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "LED11" (shape bidirectional)(at 309.88 60.96 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 60.96)(xy 320.04 60.96))(stroke(width 0)(type default)))
+(label "LED11" (at 320.04 60.96 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "RING_5V" (shape bidirectional)(at 309.88 66.04 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 66.04)(xy 320.04 66.04))(stroke(width 0)(type default)))
+(label "RING_5V" (at 320.04 66.04 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "SYS_5V" (shape bidirectional)(at 309.88 71.12 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 71.12)(xy 320.04 71.12))(stroke(width 0)(type default)))
+(label "SYS_5V" (at 320.04 71.12 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "LED_EN21" (shape bidirectional)(at 309.88 76.2 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 76.2)(xy 320.04 76.2))(stroke(width 0)(type default)))
+(label "LED_EN21" (at 320.04 76.2 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "DIN_5V" (shape bidirectional)(at 309.88 81.28 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 81.28)(xy 320.04 81.28))(stroke(width 0)(type default)))
+(label "DIN_5V" (at 320.04 81.28 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "74xGxx:74AHCT1G125")(at 90.17 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "dff8803d-8615-5cfb-90a4-092105d0803d")
+(property "Reference" "U1" (at 98.17 67.01 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "74AHCT1G125" (at 98.17 69.55 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 90.17 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "SN74AHCT1G125DBVR" (at 90.17 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C7484" (at 90.17 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "2" (uuid "bccc7c73-6440-5f6f-981e-41a3055301ef"))(pin "5" (uuid "b0f9e0be-280b-578d-9a2b-d5fcb78c4759"))(pin "3" (uuid "4bc65eb4-460f-5f94-8b7a-9bd2daba2c63"))(pin "1" (uuid "27491d6b-040e-5862-ad70-40d052b44e52"))(pin "4" (uuid "f929581c-7211-5af6-8d56-81c37db41673"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "U1")(unit 1)))))
+(wire (pts(xy 74.93 90.17)(xy 69.85 90.17))(stroke(width 0)(type default)))
+(label "LED11" (at 69.85 90.17 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 85.09 80.01)(xy 85.09 74.93))(stroke(width 0)(type default)))
+(label "RING_5V" (at 85.09 74.93 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 85.09 100.33)(xy 85.09 105.41))(stroke(width 0)(type default)))
+(label "GND" (at 85.09 105.41 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 90.17 80.01)(xy 90.17 74.93))(stroke(width 0)(type default)))
+(label "GND" (at 90.17 74.93 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 102.87 90.17)(xy 107.95 90.17))(stroke(width 0)(type default)))
+(label "LED_BUF" (at 107.95 90.17 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 180.34 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "f3edc89c-cec9-525a-b47d-1f31a78d4fda")
+(property "Reference" "C1" (at 188.34 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "100n" (at 188.34 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.34 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CC0603KRX7R9BB104" (at 180.34 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C14663" (at 180.34 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "6e19c84c-d32b-573d-b9d8-704e19615a31"))(pin "2" (uuid "9c0cfdaa-ab5e-5003-968a-578f23496adc"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "C1")(unit 1)))))
+(wire (pts(xy 180.34 86.36)(xy 180.34 81.28))(stroke(width 0)(type default)))
+(label "RING_5V" (at 180.34 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 180.34 93.98)(xy 180.34 99.06))(stroke(width 0)(type default)))
+(label "GND" (at 180.34 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "OpenSHD:TPS22918DBVR")(at 72.39 158.75 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "73237f27-3964-534f-bfa4-0dbd1ed81862")
+(property "Reference" "U13" (at 80.39 143.21 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "TPS22918" (at 80.39 145.75 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 72.39 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "TPS22918DBVR" (at 72.39 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C131941" (at 72.39 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "1428741b-0d85-5d6e-ac37-9c7fc2629fa5"))(pin "2" (uuid "19f41c40-993e-5e22-a3cf-8a2eb534a950"))(pin "3" (uuid "4b1b0b54-221b-5a1a-aad9-c73e92a0bb8a"))(pin "4" (uuid "a46a7a91-4f03-5b71-a8a4-f0340dc67ec2"))(pin "5" (uuid "32b9e168-c167-513a-86fa-00ebecb5fe4c"))(pin "6" (uuid "aff571a6-e853-5d87-b690-1b25ebb00438"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "U13")(unit 1)))))
+(wire (pts(xy 54.61 156.21)(xy 49.53 156.21))(stroke(width 0)(type default)))
+(label "SYS_5V" (at 49.53 156.21 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 54.61 158.75)(xy 49.53 158.75))(stroke(width 0)(type default)))
+(label "GND" (at 49.53 158.75 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 54.61 161.29)(xy 49.53 161.29))(stroke(width 0)(type default)))
+(label "LED_EN21" (at 49.53 161.29 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 90.17 161.29)(xy 95.25 161.29))(stroke(width 0)(type default)))
+(label "LED_CT" (at 95.25 161.29 0)(effects (font (size 1 1)) (justify left)))
+(no_connect(at 90.17 158.75))
+(wire (pts(xy 90.17 156.21)(xy 95.25 156.21))(stroke(width 0)(type default)))
+(label "RING_5V" (at 95.25 156.21 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:R")(at 144.78 158.75 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "a16b3b2f-c9e4-599c-a9d8-ccf5ba258311")
+(property "Reference" "R34" (at 152.78 141.94 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "100k" (at 152.78 144.48 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 144.78 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "0603WAF1003T5E" (at 144.78 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C25803" (at 144.78 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "ab040896-7ee8-5a09-b6ef-511200d73cbf"))(pin "2" (uuid "bb70d38a-4009-5fa2-a2a4-c3d8bb5357eb"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "R34")(unit 1)))))
+(wire (pts(xy 144.78 154.94)(xy 144.78 149.86))(stroke(width 0)(type default)))
+(label "LED_EN21" (at 144.78 149.86 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 144.78 162.56)(xy 144.78 167.64))(stroke(width 0)(type default)))
+(label "GND" (at 144.78 167.64 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:R")(at 241.3 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "2c505585-d761-5743-9a30-df6fc2e1f6a2")
+(property "Reference" "R35" (at 249.3 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "330R" (at 249.3 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 241.3 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "0603WAF3300T5E" (at 241.3 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C23138" (at 241.3 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "06b91e65-0425-5982-bda9-104f22636c5c"))(pin "2" (uuid "dfbec778-f8dc-52b0-96f7-237dbf671a8b"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "R35")(unit 1)))))
+(wire (pts(xy 241.3 86.36)(xy 241.3 81.28))(stroke(width 0)(type default)))
+(label "LED_BUF" (at 241.3 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 241.3 93.98)(xy 241.3 99.06))(stroke(width 0)(type default)))
+(label "DIN_5V" (at 241.3 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 196.85 158.75 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "286293f6-eefe-54a7-ae2b-b0d201f79cf5")
+(property "Reference" "C53" (at 204.85 141.94 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "1n" (at 204.85 144.48 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 196.85 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CL10B102KB8NNNC" (at 196.85 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C1588" (at 196.85 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "01da5c0e-96cc-53d3-b00b-d1dc01dd6e29"))(pin "2" (uuid "c7263363-0f6f-5567-97b7-434d6b91502a"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "C53")(unit 1)))))
+(wire (pts(xy 196.85 154.94)(xy 196.85 149.86))(stroke(width 0)(type default)))
+(label "LED_CT" (at 196.85 149.86 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 196.85 162.56)(xy 196.85 167.64))(stroke(width 0)(type default)))
+(label "GND" (at 196.85 167.64 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 245.11 158.75 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "ad9fe8da-a208-5c97-8956-0be59a021222")
+(property "Reference" "C54" (at 253.11 141.94 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "1u" (at 253.11 144.48 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 245.11 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CL10A105KB8NNNC" (at 245.11 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C15849" (at 245.11 158.75 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "661c11d7-f765-539c-a6a3-2c08fdfa9b3c"))(pin "2" (uuid "ee87d1dd-9553-5836-9514-7a7a56c906a0"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "C54")(unit 1)))))
+(wire (pts(xy 245.11 154.94)(xy 245.11 149.86))(stroke(width 0)(type default)))
+(label "SYS_5V" (at 245.11 149.86 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 245.11 162.56)(xy 245.11 167.64))(stroke(width 0)(type default)))
+(label "GND" (at 245.11 167.64 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 245.11 219.71 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "bf6fef59-5899-57a0-94d4-ba99ffa1967a")
+(property "Reference" "C55" (at 253.11 202.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "10u" (at 253.11 205.44 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 245.11 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CL21A106KOQNNNE" (at 245.11 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C1713" (at 245.11 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "5d10bd77-a748-5076-ba7c-2b921805aa8f"))(pin "2" (uuid "b50122ea-daef-5daf-9d61-01fed39ec349"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "C55")(unit 1)))))
+(wire (pts(xy 245.11 215.9)(xy 245.11 210.82))(stroke(width 0)(type default)))
+(label "RING_5V" (at 245.11 210.82 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 245.11 223.52)(xy 245.11 228.6))(stroke(width 0)(type default)))
+(label "GND" (at 245.11 228.6 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "OpenSHD:SRV05-4")(at 72.39 219.71 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "3f4dae75-a9ab-5441-997e-ff2aafd354eb")
+(property "Reference" "D4" (at 80.39 204.17 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "SRV05-4" (at 80.39 206.71 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 72.39 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "SRV05-4" (at 72.39 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C2836319" (at 72.39 219.71 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "e5192069-74bf-53c4-ac3b-3d06936020dd"))(pin "2" (uuid "05deea16-8b17-571a-b3bf-9fda7756a5b4"))(pin "3" (uuid "9b43d27f-dccb-5f2d-a489-6be16b3de24e"))(pin "4" (uuid "3e292412-2ca6-563f-be16-8e00efafc0c5"))(pin "5" (uuid "3deb7786-de75-5b8a-99ab-4c0308bbabbc"))(pin "6" (uuid "81838e73-3c02-5fbf-ba84-1c7ad464ed92"))(instances(project "faceplate"(path "/fe9fda62-44dc-5470-9513-f24460c22eea/c21b1cfd-aea9-5911-8a58-52b0c63b070f"(reference "D4")(unit 1)))))
+(wire (pts(xy 54.61 217.17)(xy 49.53 217.17))(stroke(width 0)(type default)))
+(label "DIN_5V" (at 49.53 217.17 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 54.61 219.71)(xy 49.53 219.71))(stroke(width 0)(type default)))
+(label "GND" (at 49.53 219.71 180)(effects (font (size 1 1)) (justify right)))
+(no_connect(at 54.61 222.25))
+(no_connect(at 90.17 222.25))
+(wire (pts(xy 90.17 219.71)(xy 95.25 219.71))(stroke(width 0)(type default)))
+(label "RING_5V" (at 95.25 219.71 0)(effects (font (size 1 1)) (justify left)))
+(no_connect(at 90.17 217.17))
+
+)

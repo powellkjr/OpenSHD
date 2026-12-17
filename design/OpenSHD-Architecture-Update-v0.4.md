@@ -6,14 +6,14 @@ Status: Agreed design direction; electrical and mechanical validation pending.
 
 ## 1. Main PCB and manufacturing
 
-- One common main PCB for standard and Flipper-enabled builds.
+- One main PCB assembly including NFC and the complete Flipper interface.
 - No expansion daughterboard, mandatory secondary processor or mandatory GPIO expander.
 - Prefer integrated, factory-assembled surface-mount circuits (PCBA) for production, with ordinary hand-solderable final assembly for builders. Through-hole-only construction is no longer a requirement.
 - Use existing development boards and inexpensive breakout modules for bench testing. Do not constrain the final enclosure around temporary breakouts.
 - Retain the Hosyond ESP32-S3 N16R8 development board initially; evaluate further integration later.
 - Evaluate two versus four PCB layers based on cost, audio noise, RF performance and power routing.
 - Publish KiCad sources, Gerbers, BOM, component placement files, firmware and assembly instructions.
-- Group all Flipper-specific parts in one clearly marked area of the main PCB. A builder not interested in expansion can omit the entire section without affecting core functionality. Use separate assembly BOMs/placement variants with the same bare PCB.
+- Group all Flipper-specific parts in one clearly marked area of the main PCB. Use one BOM and placement file. The expansion circuit is always fitted and the device operates without an accessory.
 
 ## 2. Core behavior retained
 
@@ -91,7 +91,7 @@ The current [bench sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz) already omits DFPla
 
 Verify GPIO38/48 are exposed and whether the onboard RGB LED loads either pin. The map uses 23 conservative native GPIOs plus two provisional GPIOs. One additional native signal is needed for complete external signal coverage. Investigate another usable GPIO or I2C-controlled LED power enable; do not assume a final solution. Preserve native USB and avoid PSRAM/strapping conflicts. If GPIO38/48 cannot both be reclaimed, revisit the allocation. Also verify analog capabilities where required; GPIO connectivity alone does not establish analog compatibility.
 
-Standard 9-axis sensing uses the shared 3.3 V I²C bus on GPIO5/6. It is independent of the optional Flipper expansion. The exact sensors, placement and calibration remain provisional. [Motion and orientation addendum](OpenSHD-Orientation.md)
+Standard 9-axis sensing uses the shared 3.3 V I²C bus on GPIO5/6. It is independent of the Flipper interface. The exact sensors, placement and calibration remain provisional. [Motion and orientation addendum](OpenSHD-Orientation.md)
 
 ## 6. Flipper expansion
 
@@ -120,7 +120,7 @@ Exact Flipper Zero physical mating geometry and external pin assignments are man
 
 Target all 18 contacts (13 signals and five supply/ground contacts). Currently 17 contacts are proposed, including two provisional GPIOs. Qualify each accessory for electrical levels, alternate functions, timing, analog behavior, power and drivers. Do not claim universal compatibility.
 
-### Optional population area
+### Expansion circuitry
 
 Include on the main PCB: exact 8+10 pin socket footprint, dedicated regulated 3.3 V accessory supply, current-limited 5 V and 3.3 V outputs, signal protection and routing. Default accessory power off; GPIO47 currently reserved for enable. Investigate appropriate ESD protection, series resistors and bus isolation, referencing original Flipper hardware. Prevent unpowered accessory backfeed and external bus faults from disabling core communications. Shared SPI requires separate chip selects, correct SD initialization and MISO release. Start with power-off insertion/removal.
 
@@ -177,7 +177,7 @@ Production: automatic power-source isolation using suitable reverse-current prot
 | LED level shifting | SN74AHCT125N | Integrated logic and power control |
 | Encoder | KY-040 | Pending fit validation |
 | LED ring | 48 mm 16 pixels | Pending fit validation |
-| Flipper | Test hardware as needed | Optional population on common PCB |
+| Flipper | Test hardware as needed | Fitted on every PCB |
 
 No DFPlayer and no second microSD. Factory assembly is preferred to purchasing retail breakouts for each finished unit. Prior cost comparisons are estimates, not quotes; get actual manufacturing pricing after schematic, board size and component sourcing are established.
 
@@ -187,7 +187,7 @@ No DFPlayer and no second microSD. Factory assembly is preferred to purchasing r
 - Screw-in modular battery carrier; batteries must clear M5 fasteners.
 - Combined faceplate and battery cover tucks on one side and screws on the other.
 - Four interchangeable printed hex inserts (PTT, ISAC, antenna, headset), two per side.
-- Front plate variant with or without Flipper expansion opening.
+- Provide access to the Flipper expansion sockets.
 - Centered rotary and ring, removable carrier, stepped diffuser; verify knob click and removal clearance.
 - Preserve existing six-M5 fastener concept and rear switch/charging arrangement pending fit checks.
 - Both Hosyond USB ports remain accessible in current mechanical concept.
@@ -224,7 +224,7 @@ For storage planning, 16 kHz mono 16-bit PCM is 1.92 MB/minute; 4-bit ADPCM is a
 
 ## 12. Manufacturing and builder configurations
 
-Target JLCPCB economic assembly initially, with PCBWay as an alternative and potential Shared Projects distribution channel. Keep KiCad sources manufacturer-independent. Select components before layout based on validated electrical requirements, actual manufacturer part numbers, LCSC numbers, stock, package, assembly classification and alternatives. Prefer basic/preferred extended components when equivalent; do not compromise critical circuits merely to avoid feeder fees. Group factory-assembled parts on one side where practical. Compare real 5-board and 25-board quotes, including setup, feeders, fabrication, assembly, shipping and optional Flipper population. Per-order setup fees mean small individual orders may be expensive. Earlier cost figures are illustrative, not quotes; check current fees at order time.
+Target JLCPCB economic assembly initially, with PCBWay as an alternative and potential Shared Projects distribution channel. Keep KiCad sources manufacturer-independent. Select components before layout based on validated electrical requirements, actual manufacturer part numbers, LCSC numbers, stock, package, assembly classification and alternatives. Prefer basic/preferred extended components when equivalent; do not compromise critical circuits merely to avoid feeder fees. Group factory-assembled parts on one side where practical. Compare real 5-board and 25-board quotes, including setup, feeders, fabrication, assembly, shipping and Flipper interface components. Per-order setup fees mean small individual orders may be expensive. Earlier cost figures are illustrative, not quotes; check current fees at order time.
 
 References: [JLCPCB parts](https://jlcpcb.com/parts), [KiCad JLCPCB tools](https://github.com/Bouni/kicad-jlcpcb-tools), [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit), [PCBWay Shared Projects](https://www.pcbway.com/project/). Publish standard and expansion assembly BOM/CPL variants for the same board. Community batch orders are a future option, not a commitment to stock or sell boards.
 
@@ -255,6 +255,6 @@ The [current Fritzing sketch](OpenSHD-Bench-v0.3-Dual-Cell.fzz) includes the cor
 
 - Define skill dispatcher and voice-pack manifest before hardcoding audio filenames. Prototype flash playback and fallback; then optional SD packs, numeric fragments and event priorities.
 - Validate local ESP-SR with simultaneous communications; defer phone and server integration until standalone operation works.
-- Record manufacturing component candidates and assembly variants; obtain real quotes after schematic and dimensions stabilize.
+- Record manufacturing component candidates for the single assembly; obtain real quotes after schematic and dimensions stabilize.
 - Verify inertial and magnetic component availability, placement, calibration and heading during charging, audio and haptics. [Orientation validation](OpenSHD-Orientation.md)
 - Validate haptic motor strength in the enclosure and compare the Fritzing representations against the physical parts.

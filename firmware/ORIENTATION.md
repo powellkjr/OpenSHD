@@ -1,5 +1,28 @@
 # Motion and orientation in Wokwi
 
+## Six-axis MPU6050 bench profile
+
+The optional `wokwi-mpu6050/wokwi.toml` uses Wokwi's native MPU6050 at `0x68`, on GPIO5 SDA and GPIO6 SCL. The firmware reads acceleration and angular velocity as one burst and sends the samples through the shared orientation, gesture, and ring logic. The configured ranges are ±4 g and ±250°/s. The six-axis profile reports magnetic heading as unavailable. Use the custom nine-axis profile below for compass validation. [Wokwi MPU6050 controls](https://docs.wokwi.com/parts/wokwi-mpu6050) · [MPU6050 register map](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf)
+
+From `firmware/` in Git Bash, use the `idf_build` function in the [build guide](README.md#install-and-build):
+
+```bash
+idf_build -B build-wokwi-mpu6050 -D SDKCONFIG=sdkconfig.wokwi-mpu6050 \
+  -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.wokwi;sdkconfig.defaults.wokwi-mpu6050' build
+```
+
+Select `wokwi-mpu6050/wokwi.toml` in VS Code and start the simulator. Use the part's acceleration and rotation controls, then run `imu status` to read its vectors and attitude. A stationary tilt can use `accelY=0.707` and `accelZ=0.707`. Set `accelZ` to 3 g for two short pulses roughly 200 ms apart, with 1 g between them, to exercise double-tap detection. To test absent hardware, temporarily disconnect the virtual MPU6050 SDA connection and restart this profile. Attitude should stay unavailable, and PTT and the ring should still respond. The controlled I²C read-failure and recovery case is covered by the desktop test.
+
+```bash
+ctest --test-dir build-host -R 'orientation|mpu6050' --output-on-failure
+wokwi-cli lint --offline --warnings-as-errors wokwi-mpu6050
+wokwi-cli wokwi-mpu6050 --scenario tests/wokwi-mpu6050-smoke.yaml --timeout 30000
+```
+
+The headless run requires a Wokwi CI token. The native profile exercises the bench sensor protocol in simulation. Physical adapter integration, wiring, and mounting validation are tracked in the [bench handoff](../design/OpenSHD-Motion-Sensor-Bench-PCBA-Handoff.md).
+
+## Nine-axis compass profile
+
 The **OpenSHD Orientation Sensors** chip appears in the single-agent and paired Wokwi configurations. Each simulated agent gets its own chip on SDA GPIO5 and SCL GPIO6, sharing the virtual bus with the DRV2605L. Sampling runs in a separate task and the app reads the latest sample without waiting for I²C. The stock diagram can run without the chip.
 
 | Simulated target | Address | Register coverage used by firmware |

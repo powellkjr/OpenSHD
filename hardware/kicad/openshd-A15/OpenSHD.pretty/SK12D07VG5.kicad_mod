@@ -1,0 +1,8 @@
+(footprint "SK12D07VG5" (version 20241229)(generator "pcbnew")(layer "F.Cu")
+ (property "Reference" "REF**" (at 0 0)(layer "F.Fab")(hide yes)(effects(font(size .6 .6))))
+ (property "Value" "SK12D07VG5" (at 0 0)(layer "F.Fab")(hide yes)(effects(font(size .6 .6))))
+ (attr through_hole)
+ (fp_rect(start -4.6 -2.55)(end 4.6 2.55)(stroke(width .05)(type default))(fill none)(layer "F.CrtYd"))
+(fp_rect(start -4.35 -2.3)(end 4.35 2.3)(stroke(width .1)(type default))(fill none)(layer "F.Fab"))
+(fp_rect(start -2 2.3)(end 2 7.2)(stroke(width .1)(type default))(fill none)(layer "F.Fab"))(pad "1" thru_hole circle (at -2 0)(size 1.6 1.6)(drill 1)(layers "*.Cu" "*.Mask"))(pad "2" thru_hole circle (at 0 0)(size 1.6 1.6)(drill 1)(layers "*.Cu" "*.Mask"))(pad "3" thru_hole circle (at 2 0)(size 1.6 1.6)(drill 1)(layers "*.Cu" "*.Mask"))(pad "" thru_hole oval (at -4.15 0)(size 1.2 2.2)(drill oval .7 1.6)(layers "*.Cu" "*.Mask"))(pad "" thru_hole oval (at 4.15 0)(size 1.2 2.2)(drill oval .7 1.6)(layers "*.Cu" "*.Mask"))
+ (model "${KIPRJMOD}/models/C3020419.step" (offset(xyz 0 0 4.3))(scale(xyz 1 1 1))(rotate(xyz 0 0 0))))

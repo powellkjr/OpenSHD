@@ -124,9 +124,13 @@ ready=welcome.raw
 pulse=pulse.raw
 ```
 
-Use mono 16-bit little-endian PCM at 16 kHz with lowercase `.raw` filenames. Optional fields are `attribution` and `license`. Supported cue IDs are `ready`, `channel`, `battery`, `low_battery`, `pulse`, `accessory`, `unavailable`, and `incoming`. The simulator logs the resolved file for an available SD cue, a built-in cue ID for common events, or a generic beep ID. These IDs exercise playback selection. The starter firmware ships no audio recordings.
+Use mono 16-bit little-endian PCM at 16 kHz with lowercase `.raw` filenames. Optional fields are `attribution` and `license`. Supported cue IDs are `ready`, `channel`, `battery`, `low_battery`, `pulse`, `accessory`, `unavailable`, `incoming`, `compass`, `gesture`, `party` and `menu`. The simulator logs the resolved file for an available SD cue, a built-in cue ID for common events, or a generic beep ID. These IDs exercise playback selection. The starter firmware ships no audio recordings.
+
+See the [ISAC vocabulary review](ISAC-VOCABULARY.md) for proposed phrase IDs, wording and composition rules. The [Voice B preview](MOBILE-COMPANION.md#voice-b-preview) plays a subset in paired browsers. Those phrase IDs are not version 1 manifest keys.
 
 The single-board and paired diagrams also include the [orientation sensor model and compass commands](ORIENTATION.md). Use the [four-agent desktop dashboard](PARTY-WORKFLOWS.md) to exercise party membership, timers and ready checks with controlled time and network conditions.
+
+To [pair phones by QR code](MOBILE-COMPANION.md), run `python firmware/tests/start-companion.py` from the repository root on a trusted private LAN. The launcher builds the desktop target and prints the developer and phone addresses. In this mode the PC owns the simulation clock. Pause freezes automatic advancement even during menu navigation and ready checks.
 
 ## Run tests
 

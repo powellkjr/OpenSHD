@@ -1,5 +1,7 @@
 #pragma once
 
+#include "openshd/voice_pack.hpp"
+
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -29,6 +31,10 @@ struct PartyMember {
     unsigned ready{};  // 0 pending, 1 ready, 2 not ready, 3 outside the current check.
 };
 
+struct PartyOption {
+    std::string code, instance;
+};
+
 struct PartyState {
     std::string instance, code, leader;
     uint32_t revision{}, timer_id{}, timer_deadline{}, timer_paused_ms{}, ready_id{}, ready_deadline{};
@@ -38,7 +44,7 @@ struct PartyState {
 class Party {
 public:
     using Send = std::function<bool(const PartyMessage&)>;
-    using Notice = std::function<void(std::string, bool)>;
+    using Notice = std::function<void(std::string, bool, VoicePhrase)>;
 
     Party(std::string agent, Send send, Notice notice);
     const PartyState& state() const { return state_; }
@@ -50,6 +56,7 @@ public:
     std::optional<std::string> resolve_agent(std::string_view name) const;
     bool alias_available(std::string_view name) const;
     std::string nearby_squads() const;
+    std::vector<PartyOption> nearby_parties() const;
     uint32_t remaining_ms() const;
     bool ready_check_active() const { return state_.ready_deadline != 0; }
     bool can_respond_to_ready_check() const;
@@ -66,7 +73,9 @@ private:
     void apply_state(PartyState next, uint32_t leader_time);
     void set_ready(std::string_view agent, bool ready);
     Result timer(std::string_view verb);
-    void report(std::string text, bool signal = false) { notice_(std::move(text), signal); }
+    void report(std::string text, bool signal = false, VoicePhrase phrase = {}) {
+        notice_(std::move(text), signal, std::move(phrase));
+    }
 
     std::string agent_;
     std::string alias_, squad_;

@@ -1,0 +1,491 @@
+(kicad_sch (version 20250114)(generator "eeschema")(uuid "86c536dd-b6f3-5d20-a414-624c07bca041")(paper "A3" )
+(lib_symbols
+(symbol "Driver_Haptic:DRV2605LDGS"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -10.16 8.255 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "DRV2605LDGS"
+			(at 2.54 -8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "Package_SO:VSSOP-10_3x3mm_P0.5mm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/drv2605l.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Haptic driver for LRAs and ERMs with effect library, 2-5.2V, VSSOP-10"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "haptic driver i2c"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "VSSOP*3x3mm*P0.5mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "DRV2605LDGS_0_1"
+			(rectangle
+				(start -10.16 7.62)
+				(end 10.16 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "DRV2605LDGS_1_1"
+			(pin bidirectional line
+				(at -12.7 5.08 0)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "IN/TRIG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -5.08 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 10.16 270)
+				(length 2.54)
+				(name "VDD/NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 5.08 180)
+				(length 2.54)
+				(name "OUT+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "OUT-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 -5.08 180)
+				(length 2.54)
+				(name "REG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "OpenSHD:VZ43FC1B5640007L" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "M" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "ERM motor" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "OpenSHD:VZ43FC1B5640007L" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (symbol "VZ43FC1B5640007L_0_1" (rectangle (start -13.97 3.81) (end 13.97 -3.81) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "VZ43FC1B5640007L_1_1" (pin passive line (at -17.78 1.27 0) (length 3.81) (name "POS" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -1.27 0) (length 3.81) (name "NEG" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 1.27 180) (length 3.81) (name "CASE" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+)))
+(text "04    /    DRV2605L  /  ERM" (exclude_from_sim no)(at 18 14 0)(effects (font (size 2.4 2.4)) (justify left)))
+(text "I2C mode with EN high and IN/TRIG low. Check standby current and power-up sequencing. Provide shared bus pull-ups once." (exclude_from_sim no)(at 18 23 0)(effects (font (size 1.4 1.4)) (justify left)))
+(text "Calibrate the 3 V ERM before full drive. Both outputs are driven. Keep motor wiring away from the compass." (exclude_from_sim no)(at 18 29 0)(effects (font (size 1.4 1.4)) (justify left)))
+(hierarchical_label "3V3" (shape bidirectional)(at 309.88 55.88 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 55.88)(xy 320.04 55.88))(stroke(width 0)(type default)))
+(label "3V3" (at 320.04 55.88 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "SDA5" (shape bidirectional)(at 309.88 60.96 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 60.96)(xy 320.04 60.96))(stroke(width 0)(type default)))
+(label "SDA5" (at 320.04 60.96 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "SCL6" (shape bidirectional)(at 309.88 66.04 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 66.04)(xy 320.04 66.04))(stroke(width 0)(type default)))
+(label "SCL6" (at 320.04 66.04 0)(effects (font (size 1 1)) (justify left)))
+(hierarchical_label "GND" (shape bidirectional)(at 309.88 71.12 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 71.12)(xy 320.04 71.12))(stroke(width 0)(type default)))
+(label "GND" (at 320.04 71.12 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Driver_Haptic:DRV2605LDGS")(at 82.55 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "3df19fb8-7878-585f-9735-46e05a413728")
+(property "Reference" "U2" (at 90.55 67.01 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "DRV2605LDGS" (at 90.55 69.55 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Package_SO:VSSOP-10_3x3mm_P0.5mm" (at 82.55 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "DRV2605LDGSR" (at 82.55 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C527464" (at 82.55 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "3" (uuid "ed4b4ff6-6e15-5df0-af57-d34a084ac159"))(pin "2" (uuid "e4eb9f4f-0165-5a5d-9171-467345eae52a"))(pin "4" (uuid "09e9b7f7-c228-5d3a-9e8b-556ac236573a"))(pin "5" (uuid "2ba8c16a-dc33-564b-93c5-37e71ca08f67"))(pin "6" (uuid "27da51ec-2d2a-5ea5-8b22-ab9968896618"))(pin "10" (uuid "05428ad8-af53-5713-8987-a2ece0d65fdd"))(pin "8" (uuid "5f804723-77a2-5b9d-83f2-1762a81ed838"))(pin "7" (uuid "7e85cdab-1646-5db4-bffe-75255c9ffb61"))(pin "9" (uuid "35a6b0c6-6a7a-54ac-bc63-56a975b5c459"))(pin "1" (uuid "95583624-1925-50a8-9c3a-2582b386ef85"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/3f286ff5-c777-5090-99b1-88f97a519301"(reference "U2")(unit 1)))))
+(wire (pts(xy 69.85 85.09)(xy 64.77 85.09))(stroke(width 0)(type default)))
+(label "SDA5" (at 64.77 85.09 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 69.85 87.63)(xy 64.77 87.63))(stroke(width 0)(type default)))
+(label "SCL6" (at 64.77 87.63 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 69.85 92.71)(xy 64.77 92.71))(stroke(width 0)(type default)))
+(label "GND" (at 64.77 92.71 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 69.85 95.25)(xy 64.77 95.25))(stroke(width 0)(type default)))
+(label "3V3" (at 64.77 95.25 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 80.01 80.01)(xy 80.01 74.93))(stroke(width 0)(type default)))
+(label "3V3" (at 80.01 74.93 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 82.55 80.01)(xy 82.55 74.93))(stroke(width 0)(type default)))
+(label "3V3" (at 82.55 74.93 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 82.55 100.33)(xy 82.55 105.41))(stroke(width 0)(type default)))
+(label "GND" (at 82.55 105.41 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 95.25 85.09)(xy 100.33 85.09))(stroke(width 0)(type default)))
+(label "ERM_P" (at 100.33 85.09 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 95.25 87.63)(xy 100.33 87.63))(stroke(width 0)(type default)))
+(label "ERM_N" (at 100.33 87.63 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 95.25 95.25)(xy 100.33 95.25))(stroke(width 0)(type default)))
+(label "REG" (at 100.33 95.25 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 165.1 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "8f946408-197f-5ff1-b50c-4f56c44b293d")
+(property "Reference" "C3" (at 173.1 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "1u" (at 173.1 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 165.1 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CL10A105KB8NNNC" (at 165.1 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C15849" (at 165.1 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "8ee9ab7d-2dd2-5243-b974-13e955c3ac5d"))(pin "2" (uuid "7c4ef249-1db3-5c8c-9509-9195583761e7"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/3f286ff5-c777-5090-99b1-88f97a519301"(reference "C3")(unit 1)))))
+(wire (pts(xy 165.1 86.36)(xy 165.1 81.28))(stroke(width 0)(type default)))
+(label "3V3" (at 165.1 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 165.1 93.98)(xy 165.1 99.06))(stroke(width 0)(type default)))
+(label "GND" (at 165.1 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 219.71 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "a0e0c0fe-ed0b-5ed6-93c6-1a3eb86ab811")
+(property "Reference" "C4" (at 227.71 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "1u" (at 227.71 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 219.71 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CL10A105KB8NNNC" (at 219.71 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C15849" (at 219.71 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "4acae4c9-43bb-5b7b-8769-6ff4a58b5725"))(pin "2" (uuid "d2ae16d5-faf3-58e3-97ed-b753fde63d0f"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/3f286ff5-c777-5090-99b1-88f97a519301"(reference "C4")(unit 1)))))
+(wire (pts(xy 219.71 86.36)(xy 219.71 81.28))(stroke(width 0)(type default)))
+(label "REG" (at 219.71 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 219.71 93.98)(xy 219.71 99.06))(stroke(width 0)(type default)))
+(label "GND" (at 219.71 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "OpenSHD:VZ43FC1B5640007L")(at 190.5 154.94 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "eff4c295-34f5-5713-8626-af8385f74e63")
+(property "Reference" "M1" (at 198.5 140.67 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "ERM motor" (at 198.5 143.21 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "OpenSHD:VZ43FC1B5640007L" (at 190.5 154.94 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "VZ43FC1B5640007L" (at 190.5 154.94 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C17392095" (at 190.5 154.94 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "c5d26514-b1c4-5564-b42d-8993d9f2e2ef"))(pin "2" (uuid "23d56e81-4d74-5ace-a93e-704656893ec1"))(pin "3" (uuid "dab66c9e-3c1a-57c0-9e1b-0fe1cf9bddbe"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/3f286ff5-c777-5090-99b1-88f97a519301"(reference "M1")(unit 1)))))
+(wire (pts(xy 172.72 153.67)(xy 167.64 153.67))(stroke(width 0)(type default)))
+(label "ERM_P" (at 167.64 153.67 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 172.72 156.21)(xy 167.64 156.21))(stroke(width 0)(type default)))
+(label "ERM_N" (at 167.64 156.21 180)(effects (font (size 1 1)) (justify right)))
+(no_connect(at 208.28 153.67))
+
+)

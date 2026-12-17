@@ -18,6 +18,12 @@ Press **Menu** to open the device menu, move with **Left** or **Right**, then pr
 
 The top controls pause or advance simulated time and set latency, jitter, packet loss and packet duplication. Jitter can change packet delivery order. The device controls disconnect an agent or assign it to a network partition, reboot it, adjust battery and accessory state, set a simulated magnetic heading, or inject a double tap. Hold **PTT** on either a focused keyboard button or a pointer. The native executable returns structured data for the dashboard. The export contains the visible recent event window.
 
+### Two phones and a desktop leader
+
+Start the [companion launcher](MOBILE-COMPANION.md) and use **Reset**. Choose **Add agent** for **8121** and **3904**. Open each link in a separate browser tab or scan its QR code. On desktop agent **2462**, send `create party channel 0217`. After discovery, choose **Party → Join party → Join P0217** on both agents. Confirm all three devices automatically select P0217. Leave **6408** independent.
+
+From 2462 send `start ten-minute party timer` and `initiate ready check`. Compare the timers. Answer independently on the phones, eventually setting both ready. Verify one completion per participant. Hold PTT, interrupt the sending phone's connection, and confirm the transmitter releases and the receiver returns to standby. Reconnect in the same tab. Check that 6408 has no member roster, party timer or party receive effect. Repeat with simulated packet loss and accelerated time, then reset network conditions.
+
 ### First scenarios and assertions
 
 | Scenario | Initial state and action | Intended recipients and state checks |

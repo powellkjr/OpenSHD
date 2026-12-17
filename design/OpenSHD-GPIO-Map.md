@@ -32,18 +32,32 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Flipper pin 10 | 17 | Production proposal |
 | Flipper pin 12 | 18 | Production proposal |
 | Flipper pin 17 | TBD | Unassigned |
+| NFC SPI SCK / MOSI / MISO | 39 / 40 / 41 | Share with SD and Flipper, subject to bus tests |
+| NFC chip select | TBD | Dedicated output |
+| NFC IRQ | TBD | Dedicated interrupt input |
 | DRV2605L haptics | Shared I2C | In bench sketch · 0x5A · pending hardware check |
 | Standard inertial sensor | Shared I2C | LSM6DS3TR-C candidate at 0x6A or 0x6B · polled |
 | Standard magnetometer | Shared I2C | QMC6310U candidate at 0x1C · polled |
 | MAX17048 fuel gauge, if retained | Shared I2C | Optional · pending power tests |
 
-The plan assigns 23 conservative GPIOs and two provisional ones. Verify both GPIO38 and GPIO48 before counting on either. Complete coverage still needs one native signal. Evaluate an alternate usable GPIO or an I²C-controlled LED power enable. Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Native USB access and the two side-facing ports are part of the current mechanical fit. [Espressif DevKitC-1 revision and power reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+## Routing blockers
+
+The common board reserves 17 GPIOs for base functions and six more for expansion (1, 2, 16, 17, 18, 47). GPIO38 and GPIO48 are provisional expansion pins pending the Hosyond RGB LED and header check. Even if both work, **three signals remain unassigned** for the combined build. Each unusable provisional pin adds another deficit. Do not reuse contacts from an absent option because both options must coexist on the same copper.
+
+Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Check the actual 44-pin carrier against the [Espressif reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html). The [board constants](../firmware/main/board.hpp) agree with the controls, LED data and SD rows. The [simulator shortcuts](../firmware/main/board.cpp) on 1, 2 and 16 conflict with expansion if enabled on physical hardware.
+
+Before routing, check whether the codec needs MCLK, amplifier enable or jack detect, and whether the PMIC needs a status interrupt. Moving both slow power enables to an I²C expander would free at most two pins. Verify reset defaults and bus-fault behavior first. Keep SPI timing, IRQ and 1-Wire native. No remapping is approved.
+
+| Bus | Acceptance test |
+| --- | --- |
+| SPI | Hold all selects inactive at reset. Initialize SD in SPI mode with other devices deselected. Check each device's mode and clock, MISO release, and 3.3 V logic compatibility with each switched rail on and off. Exercise NFC interrupts during card reads. See [ST25R3916B §4.3](https://www.st.com/resource/en/datasheet/st25r3916b.pdf#page=49). |
+| I²C | Inventory actual addresses including codec, PMIC, optional gauge, and accessories. The three numeric production sensor/driver addresses above do not overlap. Measure combined pull-ups, rise times and leakage into unpowered options. Check recovery with an accessory holding SDA low. |
 
 The A166 uses the same bench audio assignments. GPIO17 and GPIO18 are planned for expansion. The LED and Flipper power enables are production planning assignments. The bench LED can use the common switched 5 V rail with the existing AHCT buffer.
 
 ## External Flipper Zero connector
 
-Use the exact 8+10-pin mating geometry and original external pin numbering. The socket and all supporting parts are an optional population area on the common PCB. Native OpenSHD drivers must qualify each accessory. GPIO connectivity establishes neither analog nor alternate-function behavior. [Flipper GPIO and modules](https://docs.flipper.net/zero/gpio-and-modules) · [Flipper schematics](https://docs.flipper.net/zero/development/hardware/schematic/)
+Use the exact 8+10-pin mating geometry and original external pin numbering. Fit the socket and all supporting parts on every PCB. Native OpenSHD drivers must qualify each accessory. GPIO connectivity establishes neither analog nor alternate-function behavior. [Flipper GPIO and modules](https://docs.flipper.net/zero/gpio-and-modules) · [Flipper schematics](https://docs.flipper.net/zero/development/hardware/schematic/)
 
 | Flipper contact | Original role | OpenSHD assignment |
 |---:|---|---|

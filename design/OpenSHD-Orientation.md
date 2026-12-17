@@ -2,7 +2,7 @@
 
 Standard OpenSHD units will include nine-axis sensing. The Hosyond ESP32-S3 N16R8 and the optional Flipper expansion remain part of the architecture. The motion subsystem operates independently of that expansion. The current firmware exercises provisional sensors in Wokwi.
 
-The bench handoff proposes a GY-521 MPU6050 and a native Wokwi MPU6050 profile for six-axis tests. That profile, its Fritzing wiring, and the physical adapter are pending. The existing custom Wokwi orientation chip still exercises the provisional production register interfaces and magnetic-heading behavior. [Bench and PCBA handoff](OpenSHD-Motion-Sensor-Bench-PCBA-Handoff.md)
+The bench handoff proposes a GY-521 MPU6050. The native Wokwi MPU6050 profile exercises six-axis data through the shared orientation service. The physical adapter and Fritzing wiring are pending. The custom Wokwi orientation chip exercises the provisional production register interfaces and magnetic-heading behavior. [Simulator profiles](../firmware/ORIENTATION.md) · [Bench and PCBA handoff](OpenSHD-Motion-Sensor-Bench-PCBA-Handoff.md)
 
 ## Parts under evaluation
 

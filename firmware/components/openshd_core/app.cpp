@@ -36,13 +36,17 @@ constexpr std::array menu_colors{led::Color::standby, led::Color::banshee, led::
 
 constexpr uint32_t menu_hold_ms = 600;
 constexpr unsigned demos_group = 7;
-enum class MenuAction { run, open, prompt, group, demo_category, demo_effect };
+enum class MenuAction { run, list, open, prompt, group, demo_category, demo_effect };
 struct Action {
     std::string_view label, command;
     MenuAction type{MenuAction::run};
     Menu screen{Menu::home};
     LedEffect demo{LedEffect::count};
+    std::string_view prompt{};
 };
+constexpr Action prompt(std::string_view label, std::string_view message, std::string_view prefix) {
+    return {label, message, MenuAction::prompt, Menu::home, LedEffect::count, prefix};
+}
 struct MenuPage { const Action* actions; size_t count; };
 
 template <size_t N>
@@ -59,21 +63,21 @@ constexpr Action root_actions[]{
 };
 constexpr Action channel_actions[]{
     {"Select channel", "", MenuAction::open, Menu::channels},
-    {"Private channel", "Say channel private followed by the agent ID.", MenuAction::prompt}
+    prompt("Private channel", "Say channel private followed by the agent ID.", "channel private")
 };
 constexpr Action party_actions[]{
-    {"List parties", "find nearby parties"},
-    {"Create party", "Say create party channel followed by four digits.", MenuAction::prompt},
-    {"Join party", "Say join party channel followed by four digits.", MenuAction::prompt},
+    {"List parties", "find nearby parties", MenuAction::list},
+    prompt("Create party", "Say create party channel followed by four digits.", "create party channel"),
+    {"Join party", "", MenuAction::open, Menu::join_party},
     {"Leave party", "leave party"},
     {"Switch to party", "switch to party channel"},
     {"Party status", "party status"},
     {"Ready check", "initiate ready check"}
 };
 constexpr Action squad_actions[]{
-    {"List squads", "list squads"},
-    {"Create squad", "Say create squad followed by four digits.", MenuAction::prompt},
-    {"Join squad", "Say join squad followed by four digits.", MenuAction::prompt},
+    {"List squads", "list squads", MenuAction::list},
+    prompt("Create squad", "Say create squad followed by four digits.", "create squad"),
+    prompt("Join squad", "Say join squad followed by four digits.", "join squad"),
     {"Leave squad", "leave squad"},
     {"Switch to squad", "switch to squad channel"}
 };
@@ -158,16 +162,16 @@ uint32_t demo_interval(unsigned speed) {
 App::App(std::string agent, Ports ports, unsigned animation_speed)
     : agent_(std::move(agent)), ports_(ports),
       coordination_(agent_, [this](const PartyMessage& message) { return ports_.radio && ports_.radio->send(message); },
-          [this](std::string text, bool signal) {
+          [this](std::string text, bool signal, VoicePhrase phrase) {
               if (party_notices_.size() >= 16) party_notices_.pop_front();
-              party_notices_.push_back({std::move(text), signal});
+              party_notices_.push_back({std::move(text), signal, std::move(phrase)});
           }),
       animation_speed_(std::clamp(animation_speed, 25U, 400U)),
       demo_interval_(demo_interval(animation_speed_)) {}
 
 void App::start() {
     request_animation(LedEffect::startup);
-    cue(Cue::ready, "ISAC online.");
+    cue(Cue::ready, "ISAC online.", VoicePhrase::online());
 }
 
 void App::tick(uint32_t now_ms) {
@@ -184,6 +188,7 @@ void App::tick(uint32_t now_ms) {
         channel_wheel_at_.reset();
     }
     coordination_.tick(now_ms);
+    if (party_route_pending_ && !tx_ && !coordination_.ready_check_active()) activate_party_route();
     envelope_.advance(now_ms);
     if (requested_effect_ != LedEffect::count && now_ - requested_at_ >= requested_duration_) {
         requested_effect_ = LedEffect::count;
@@ -205,7 +210,7 @@ void App::tick(uint32_t now_ms) {
         auto notice = std::move(party_notices_.front());
         party_notices_.pop_front();
         party_notice_at_ = now_ + 1100;
-        cue(Cue::party, std::move(notice.message));
+        cue(Cue::party, std::move(notice.message), std::move(notice.phrase));
         if (notice.signal) {
             request_animation(LedEffect::confirmation);
             if (ports_.haptics) ports_.haptics->pulse();
@@ -217,7 +222,8 @@ LedEffect App::led_effect() const {
     if (tx_) return LedEffect::transmit;
     if (rx_) return LedEffect::receive;
     if (coordination_.ready_check_active()) return LedEffect::ready_check;
-    if (menu_ == Menu::actions) return LedEffect::menu_preview;
+    if (isac_held_ && menu_ == Menu::home && ports_.speech) return LedEffect::listening;
+    if (menu_ == Menu::actions || menu_ == Menu::join_party) return LedEffect::menu_preview;
     if (demo_playing()) return demo_effect_;
     if (menu_ == Menu::channels ||
         (menu_ == Menu::home && channel_wheel_at_ && joined_channel(channel_))) return LedEffect::channel_preview;
@@ -290,10 +296,12 @@ led::Inputs App::led_inputs(LedEffect effect) const {
     }
     if (effect == LedEffect::menu_preview) {
         auto& wheel = inputs.wheel;
-        wheel.count = static_cast<unsigned>(menu_page(menu_group_, demo_page_).count);
-        const auto selected = demo_playing() ? 0U : menu_index_;
+        const bool joining = menu_ == Menu::join_party;
+        const auto count = joining ? party_options_.size() : menu_page(menu_group_, demo_page_).count;
+        wheel.count = static_cast<unsigned>(std::min(count, menu_colors.size()));
+        const auto selected = joining ? party_index_ : demo_playing() ? 0U : menu_index_;
         for (unsigned i = 0; i < wheel.count; ++i) {
-            wheel.colors[i] = menu_colors[(selected + i) % wheel.count];
+            wheel.colors[i] = menu_colors[((selected + i) % count) % menu_colors.size()];
         }
         if (!demo_playing()) {
             wheel.age_ms = now_ - menu_at_;
@@ -309,9 +317,10 @@ led::Inputs App::led_inputs(LedEffect effect) const {
     return inputs;
 }
 
-void App::cue(Cue event, std::string message, Priority priority) {
+void App::cue(Cue event, std::string message, VoicePhrase phrase, Priority priority) {
     if (ports_.audio) {
-        ports_.audio->play({event, voice_pack_.resolve(event, sd_readable_), priority, volume_, std::move(message)});
+        ports_.audio->play({event, voice_pack_.resolve(event, sd_readable_), priority, volume_,
+                            std::move(message), std::move(phrase)});
     }
 }
 
@@ -352,7 +361,7 @@ void App::battery_changed() {
     const bool low = state && state->percent <= 15 && !state->charging;
     if (low && !battery_low_) {
         cue(Cue::low_battery, "Battery low. " + std::to_string(state->percent) + " percent remaining.",
-            Priority::alert);
+            VoicePhrase::battery_low(state->percent), Priority::alert);
         if (ports_.haptics) ports_.haptics->pulse();
     }
     battery_low_ = low;
@@ -367,6 +376,7 @@ void App::accessory_changed() {
 }
 
 void App::isac() {
+    input_prompt_ = {};
     if (coordination_.ready_check_active()) {
         const auto choice = ready_choice();
         cue(Cue::menu, choice.empty() ? "Ready check in progress." : std::string(choice));
@@ -377,10 +387,10 @@ void App::isac() {
         return;
     }
     if (ports_.speech) {
-        request_animation(LedEffect::listening, 6000);
+        if (!isac_held_) request_animation(LedEffect::listening, 6000);
         ports_.speech->listen();
     }
-    else cue(Cue::ready, "ISAC online.");
+    else cue(Cue::ready, "ISAC online.", VoicePhrase::online());
 }
 
 void App::isac_button(bool pressed) {
@@ -390,6 +400,7 @@ void App::isac_button(bool pressed) {
 }
 
 Result App::dispatch(std::string_view command) {
+    input_prompt_ = {};
     std::string normalized(command);
     for (auto& c : normalized) {
         if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
@@ -398,16 +409,38 @@ Result App::dispatch(std::string_view command) {
     if (first == std::string::npos) return Result::invalid;
     const auto last = normalized.find_last_not_of(" \t\r\n");
     const auto full = std::string_view(normalized).substr(first, last - first + 1);
-    if (full == "leave party" && (transmitting() || coordination_.ready_check_active())) return Result::busy;
+    const bool leaving_party = full == "leave party";
+    if (leaving_party && (transmitting() || coordination_.ready_check_active())) return Result::busy;
+    if (full == "initiate ready check" && coordination_.state().leader != agent_) {
+        cue(Cue::unavailable, coordination_.state().instance.empty() ? "Join a party before starting a ready check." :
+            "Only the party leader can start a ready check.");
+        return Result::unavailable;
+    }
+    const bool was_independent = coordination_.state().instance.empty();
     if (const auto result = coordination_.dispatch(full)) {
-        if (full == "leave party" && *result == Result::ok && managed_ptt_) {
-            managed_ptt_ = false;
-            rx_.reset();
+        if (was_independent && !coordination_.state().instance.empty()) activate_party_route();
+        if (leaving_party && *result == Result::ok) {
+            party_route_pending_ = false;
+            channel_wheel_at_.reset();
+            if (managed_ptt_) {
+                managed_ptt_ = false;
+                rx_.reset();
+            }
         }
-        if (full == "leave party" && *result == Result::ok) channel_wheel_at_.reset();
         return *result;
     }
     if (full == "show compass") return dispatch("compass on");
+    if (full == "start a party timer") return dispatch("start ten-minute party timer");
+    if (full == "leave private") {
+        if (peer_.empty()) return Result::unavailable;
+        if (channel_ == Channel::direct) {
+            const auto result = select_channel(Channel::party, {}, true);
+            if (result != Result::ok) return result;
+        } else cue(Cue::channel, "Left private channel.");
+        peer_.clear();
+        channel_wheel_at_.reset();
+        return Result::ok;
+    }
     if (full == "demo.stop") {
         stop_demo();
         return Result::ok;
@@ -431,7 +464,7 @@ Result App::dispatch(std::string_view command) {
         cue(Cue::channel, "Left squad.");
         return Result::ok;
     }
-    std::string_view input = normalized;
+    auto input = full;
     const auto verb = take_word(input);
     const auto argument = take_word(input);
     const auto target = take_word(input);
@@ -500,18 +533,22 @@ Result App::dispatch(std::string_view command) {
         return select_channel(*channel, destination);
     }
     if (!target.empty()) return Result::invalid;
-    if (verb == "brightness") {
+    if (verb == "brightness" || verb == "volume") {
         const auto level = parse_unsigned(argument);
         if (!level || *level > 100) return Result::invalid;
-        brightness_ = *level;
-        request_animation(LedEffect::brightness, 1400);
+        if (verb == "brightness") {
+            brightness_ = *level;
+            request_animation(LedEffect::brightness, 1400);
+        } else {
+            volume_ = *level;
+        }
         return Result::ok;
     }
     if (verb == "accessory" && argument == "scan") {
         request_animation(LedEffect::accessory_scan, 1700);
         return Result::ok;
     }
-    if (verb == "compass" && target.empty()) {
+    if (verb == "compass") {
         if (argument == "off") {
             compass_on_ = false;
             return Result::ok;
@@ -539,15 +576,9 @@ Result App::dispatch(std::string_view command) {
         }
         return Result::invalid;
     }
-    if (verb == "volume") {
-        const auto level = parse_unsigned(argument);
-        if (!level || *level > 100) return Result::invalid;
-        volume_ = *level;
-        return Result::ok;
-    }
     if (!argument.empty()) return Result::invalid;
     if (verb == "status") {
-        cue(Cue::ready, "ISAC online.");
+        cue(Cue::ready, "ISAC online.", VoicePhrase::online());
     } else if (verb == "pulse") {
         request_animation(LedEffect::pulse);
         cue(Cue::pulse, "Pulse activated.");
@@ -597,7 +628,20 @@ std::string App::channel_id(Channel channel) const {
     return format_channel_id(channel, joined_destination(channel));
 }
 
-Result App::select_channel(Channel channel, std::string_view target, bool use_joined_party) {
+void App::activate_party_route() {
+    // An admission can arrive while talking. Finish the old route's transmission first.
+    // Creation and admission already have a spoken confirmation.
+    party_route_pending_ = select_channel(Channel::party, {}, true, false) == Result::busy;
+}
+
+bool App::receive(const PartyMessage& message) {
+    const bool was_independent = coordination_.state().instance.empty();
+    if (!coordination_.receive(message)) return false;
+    if (was_independent && !coordination_.state().instance.empty()) activate_party_route();
+    return true;
+}
+
+Result App::select_channel(Channel channel, std::string_view target, bool use_joined_party, bool announce) {
     if (tx_) return Result::busy;
     if (!target.empty() && (!valid_id(target) || (channel == Channel::direct && target == agent_))) {
         return Result::invalid;
@@ -630,7 +674,8 @@ Result App::select_channel(Channel channel, std::string_view target, bool use_jo
         }
     }
     cue(Cue::channel, "Channel set to " + std::string(channel_name(channel_)) + " " +
-        std::string(active_channel_name()) + ".");
+        std::string(active_channel_name()) + ".",
+        announce ? VoicePhrase::radio_selected(channel_, active_channel_name()) : VoicePhrase{});
     return Result::ok;
 }
 
@@ -666,6 +711,10 @@ void App::stop_demo() {
 std::string App::menu_text() const {
     switch (menu_) {
         case Menu::home: return "Home";
+        case Menu::join_party: {
+            const auto& option = party_options_[party_index_];
+            return (option.instance == coordination_.state().instance ? "Current P" : "Join P") + option.code;
+        }
         case Menu::actions: return std::string(menu_page(menu_group_, demo_page_).actions[menu_index_].label);
         case Menu::channels: return "Channel " + std::string(channel_name(channel_)) + " " +
             std::string(active_channel_name());
@@ -693,6 +742,7 @@ std::string_view App::ready_choice() const {
 }
 
 void App::click() {
+    input_prompt_ = {};
     if (coordination_.ready_check_active()) {
         const auto choice = ready_choice();
         if (!choice.empty() && dispatch(choice == "Ready" ? "ready" : "not ready") == Result::ok) {
@@ -726,18 +776,51 @@ void App::click() {
                     break;
                 case MenuAction::open:
                     menu_ = selected.screen;
+                    if (menu_ == Menu::join_party) {
+                        // Freeze the order while scrolling, then validate the selection on click.
+                        party_options_ = coordination_.nearby_parties();
+                        party_index_ = 0;
+                        if (party_options_.empty()) {
+                            menu_ = Menu::home;
+                            cue(Cue::menu, "No nearby parties detected. Try again after discovery.");
+                        } else if (!isac_held_) cue(Cue::menu, menu_text());
+                    }
                     break;
                 case MenuAction::prompt:
                     menu_ = Menu::home;
+                    input_prompt_ = selected.prompt;
                     cue(Cue::menu, std::string(selected.command));
                     if (ports_.speech) ports_.speech->listen();
                     break;
+                case MenuAction::list:
+                    dispatch(selected.command);
+                    return;
                 case MenuAction::run: {
                     menu_ = Menu::home;
                     const auto result = dispatch(selected.command);
-                    if (result != Result::ok) cue(Cue::unavailable, result == Result::busy ? "Busy." : "Unavailable.");
+                    if (result != Result::ok && selected.command != "initiate ready check")
+                        cue(Cue::unavailable, result == Result::busy ? "Busy." : "Unavailable.");
                     break;
                 }
+            }
+            break;
+        }
+        case Menu::join_party: {
+            const auto& option = party_options_[party_index_];
+            menu_ = Menu::home;
+            const auto candidates = coordination_.nearby_parties();
+            if (std::none_of(candidates.begin(), candidates.end(), [&](const auto& candidate) {
+                    return candidate.instance == option.instance && candidate.code == option.code;
+                })) {
+                cue(Cue::unavailable, "Party no longer available.");
+            } else if (option.instance == coordination_.state().instance) {
+                if (dispatch("switch to party channel") != Result::ok) cue(Cue::unavailable, "Busy.");
+            } else if (!coordination_.state().instance.empty()) {
+                cue(Cue::unavailable, "Leave your current party before joining another.");
+            } else {
+                const auto result = dispatch("join party channel " + option.code);
+                if (result == Result::ok) cue(Cue::menu, "Joining P" + option.code + ".");
+                else if (result != Result::busy) cue(Cue::unavailable, "Party unavailable.");
             }
             break;
         }
@@ -754,6 +837,7 @@ void App::click() {
 }
 
 void App::back() {
+    input_prompt_ = {};
     if (coordination_.ready_check_active()) return;
     menu_at_ = now_;
     menu_direction_ = 0;
@@ -790,6 +874,7 @@ void App::menu_button(bool pressed) {
 
 void App::rotate(int direction) {
     if (direction == 0) return;
+    input_prompt_ = {};
     if (coordination_.ready_check_active()) {
         const auto choice = ready_choice();
         if (!choice.empty()) {
@@ -805,14 +890,16 @@ void App::rotate(int direction) {
         const int count = static_cast<int>(menu_page(menu_group_, demo_page_).count);
         menu_index_ = (static_cast<int>(menu_index_) + step + count) % count;
         menu_direction_ = step;
-    } else if (menu_ == Menu::demo) {
-        exit_demo();
-        rotate_channel(step);
-    } else if (menu_ == Menu::volume) {
-        volume_ = static_cast<unsigned>(std::clamp(static_cast<int>(volume_) + 5 * step, 0, 100));
-    } else if (menu_ == Menu::brightness) {
-        brightness_ = static_cast<unsigned>(std::clamp(static_cast<int>(brightness_) + 5 * step, 0, 100));
+    } else if (menu_ == Menu::join_party) {
+        const int count = static_cast<int>(party_options_.size());
+        party_index_ = (static_cast<int>(party_index_) + step + count) % count;
+        menu_direction_ = step;
+        if (!isac_held_) cue(Cue::menu, menu_text());
+    } else if (menu_ == Menu::volume || menu_ == Menu::brightness) {
+        auto& level = menu_ == Menu::volume ? volume_ : brightness_;
+        level = static_cast<unsigned>(std::clamp(static_cast<int>(level) + 5 * step, 0, 100));
     } else {
+        if (menu_ == Menu::demo) exit_demo();
         rotate_channel(step);
     }
     if (isac_held_ && menu_ != Menu::home) cue(Cue::menu, menu_text());
@@ -854,6 +941,7 @@ void App::rotate_channel(int step) {
 }
 
 Result App::ptt(bool pressed) {
+    if (pressed) input_prompt_ = {};
     if (!ports_.radio) return Result::unavailable;
     if (pressed) {
         if (tx_) return Result::ok;

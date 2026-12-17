@@ -1,6 +1,6 @@
 #pragma once
 
-#include "driver/i2c_master.h"
+#include "sim_registers.hpp"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 
@@ -21,10 +21,9 @@ private:
 
     static void worker(void* context);
     void handle(Request request);
-    bool write(uint8_t reg, uint8_t value);
     bool play(const uint8_t* sequence, size_t size);
 
-    i2c_master_dev_handle_t device_{};
+    SimRegisters device_{10};
     QueueHandle_t queue_{};
 };
 

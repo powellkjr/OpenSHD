@@ -1,0 +1,9 @@
+/build/
+/openshd-backups/
+/faceplate-backups/
+/_autosave*
+/fp-info-cache
+*.kicad_prl
+*.lck
+~*
+__pycache__/

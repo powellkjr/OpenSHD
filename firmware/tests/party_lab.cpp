@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace openshd::lab {
 
@@ -16,7 +17,9 @@ struct Simulation::Agent : Audio, Speech, Haptics, Transport, Battery, Accessory
     Agent(Simulation& sim, size_t i)
         : lab(sim), index(i), core(std::string(ids[i]), {this, this, this, this, this, this}) {}
     uint32_t clock() const { return lab.now_ + 100000 * static_cast<uint32_t>(index); }
-    void play(const Playback& cue) override { lab.record("speech", index, index, cue.message); }
+    void play(const Playback& cue) override {
+        lab.record("speech", index, index, cue.message, {}, cue.phrase, cue.priority);
+    }
     void listen() override { lab.record("speech", index, index, "Listening."); }
     void pulse() override { lab.record("haptic", index, index, "pulse"); }
     bool send(const Packet& packet) override { return lab.route(index, encode_packet(packet)); }
@@ -38,11 +41,20 @@ bool Simulation::command(size_t i, std::string_view text) {
            result == Result::busy ? "busy" : result == Result::invalid ? "invalid" : "unavailable");
     return result == Result::ok;
 }
+bool Simulation::online(size_t i) const { return agents_.at(i)->online; }
+unsigned Simulation::group(size_t i) const { return agents_.at(i)->group; }
 void Simulation::connected(size_t i, bool on) { agents_.at(i)->online = on; }
 void Simulation::partition(size_t i, unsigned group) { agents_.at(i)->group = group; }
 void Simulation::reboot(size_t i) {
-    agents_.at(i) = std::make_unique<Agent>(*this, i);
-    agents_[i]->core.tick(agents_[i]->clock());
+    // Network conditions belong to the lab and survive a device reboot.
+    auto& current = agents_.at(i);
+    auto replacement = std::make_unique<Agent>(*this, i);
+    if (current) {
+        replacement->online = current->online;
+        replacement->group = current->group;
+    }
+    current = std::move(replacement);
+    current->core.tick(current->clock());
 }
 void Simulation::battery(size_t i, unsigned percent) {
     agents_.at(i)->level = std::min(percent, 100U);
@@ -63,10 +75,11 @@ void Simulation::heading(size_t i, unsigned degrees) {
     agent.core.submit_motion(*agent.motion);
 }
 
-void Simulation::record(std::string kind, size_t from, size_t to, std::string detail, std::string result) {
+void Simulation::record(std::string kind, size_t from, size_t to, std::string detail, std::string result,
+                        VoicePhrase phrase, Priority priority) {
     if (events_.size() == 20000) events_.erase(events_.begin(), events_.begin() + 1000);
     events_.push_back({now_, std::move(kind), std::string(ids[from]), std::string(ids[to]),
-                       std::move(detail), std::move(result)});
+                       std::move(detail), std::move(result), ++event_count_, std::move(phrase), priority});
 }
 bool Simulation::reachable(size_t from, size_t to) const {
     return agents_[to] && agents_[from]->online && agents_[to]->online &&

@@ -22,6 +22,7 @@ const char* menu_name(Menu menu) {
         case Menu::volume: return "volume";
         case Menu::brightness: return "brightness";
         case Menu::demo: return "demo";
+        case Menu::join_party: return "join-party";
     }
     return "home";
 }

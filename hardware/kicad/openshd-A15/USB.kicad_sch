@@ -1,0 +1,385 @@
+(kicad_sch (version 20250114)(generator "eeschema")(uuid "2542e38b-daa2-53d9-b79a-a6090fc252cd")(paper "A3" )
+(lib_symbols
+(symbol "OpenSHD:TYPE-C-31-M-12" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "J" (at 0 12.7 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "USB-C 2.0" (at 0 15.24 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "OpenSHD:HRO_TYPE-C-31-M-12" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (symbol "TYPE-C-31-M-12_0_1" (rectangle (start -13.97 10.16) (end 13.97 -10.16) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "TYPE-C-31-M-12_1_1" (pin passive line (at -17.78 7.62 0) (length 3.81) (name "A1_B12" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 5.08 0) (length 3.81) (name "A4_B9" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 2.54 0) (length 3.81) (name "B8_SBU2" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 0.0 0) (length 3.81) (name "A5_CC1" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -2.54 0) (length 3.81) (name "B7_DM" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -5.08 0) (length 3.81) (name "A6_DP" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -7.62 0) (length 3.81) (name "A7_DM" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 -5.08 180) (length 3.81) (name "B6_DP" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 -2.54 180) (length 3.81) (name "A8_SBU1" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 0.0 180) (length 3.81) (name "B5_CC2" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 2.54 180) (length 3.81) (name "A9_B4" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 5.08 180) (length 3.81) (name "A12_B1" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 7.62 180) (length 3.81) (name "SHIELD" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1)))))
+))(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "OpenSHD:USBLC6-2SC6" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "D" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "USBLC6-2SC6" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (symbol "USBLC6-2SC6_0_1" (rectangle (start -13.97 5.08) (end 13.97 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "USBLC6-2SC6_1_1" (pin passive line (at -17.78 2.54 0) (length 3.81) (name "IO1" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+ (pin power_in line (at -17.78 0.0 0) (length 3.81) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+ (pin passive line (at -17.78 -2.54 0) (length 3.81) (name "IO2" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 -2.54 180) (length 3.81) (name "IO2" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 0.0 180) (length 3.81) (name "VBUS" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+ (pin passive line (at 17.78 2.54 180) (length 3.81) (name "IO1" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+))(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(text "12    /    USB-C  /  USB 2.0 device" (exclude_from_sim no)(at 18 14 0)(effects (font (size 2.4 2.4)) (justify left)))
+(text "J2 uses numeric land IDs. Paired contacts share copper. Shield bonded to GND for review. SBU pins open." (exclude_from_sim no)(at 18 23 0)(effects (font (size 1.4 1.4)) (justify left)))
+(text "Separate 5k1 Rd resistors identify a sink. Verify available input current, VBUS protection and backfeed before powering." (exclude_from_sim no)(at 18 29 0)(effects (font (size 1.4 1.4)) (justify left)))
+(text "Hold data routing until the actual ESP32 board, GPIO19/20 access and onboard USB stubs are checked. No host drive." (exclude_from_sim no)(at 18 35 0)(effects (font (size 1.4 1.4)) (justify left)))
+(hierarchical_label "GND" (shape bidirectional)(at 309.88 55.88 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 309.88 55.88)(xy 320.04 55.88))(stroke(width 0)(type default)))
+(label "GND" (at 320.04 55.88 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "OpenSHD:TYPE-C-31-M-12")(at 69.85 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "7646c019-56e7-5f16-bc6b-f11b541b413e")
+(property "Reference" "J2" (at 77.85 69.55 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "USB-C 2.0" (at 77.85 72.09 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "OpenSHD:HRO_TYPE-C-31-M-12" (at 69.85 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "TYPE-C-31-M-12" (at 69.85 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C165948" (at 69.85 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "3f2894b5-5b10-5914-a7db-b3651edea3cc"))(pin "2" (uuid "01bb7bc6-6ead-528e-85d9-90e893e19ab2"))(pin "3" (uuid "9955c9f9-8201-5f19-b0ad-63e1a7e40af0"))(pin "4" (uuid "60c22abf-b4db-5e56-9be4-ea787f267ea0"))(pin "5" (uuid "9d21e032-819c-52b1-8e2c-7a1a76bea27a"))(pin "6" (uuid "ca9dbaf5-03e5-504a-853a-ebd11870eb33"))(pin "7" (uuid "303766f4-e439-5281-a2c8-f35f862261bd"))(pin "8" (uuid "5e72ce5c-c03b-511a-90c4-753906ffddb5"))(pin "9" (uuid "ab462c86-0d65-50b6-a1b3-fd0b898a517c"))(pin "10" (uuid "dba35581-74de-5d5b-b422-f14200289e2b"))(pin "11" (uuid "f4fa6d7b-1fb0-5f5f-8851-5e01bde00763"))(pin "12" (uuid "65b8f681-3bf0-52de-bf9e-2cccc5b258c0"))(pin "13" (uuid "f05db062-00fc-5b67-ab61-4510b5041367"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/e602def2-5971-5794-accd-c8458739a151"(reference "J2")(unit 1)))))
+(wire (pts(xy 52.07 82.55)(xy 46.99 82.55))(stroke(width 0)(type default)))
+(label "GND" (at 46.99 82.55 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 85.09)(xy 46.99 85.09))(stroke(width 0)(type default)))
+(label "VBUS_IN" (at 46.99 85.09 180)(effects (font (size 1 1)) (justify right)))
+(no_connect(at 52.07 87.63))
+(wire (pts(xy 52.07 90.17)(xy 46.99 90.17))(stroke(width 0)(type default)))
+(label "USB_CC1" (at 46.99 90.17 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 92.71)(xy 46.99 92.71))(stroke(width 0)(type default)))
+(label "USB_DM19" (at 46.99 92.71 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 95.25)(xy 46.99 95.25))(stroke(width 0)(type default)))
+(label "USB_DP20" (at 46.99 95.25 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 97.79)(xy 46.99 97.79))(stroke(width 0)(type default)))
+(label "USB_DM19" (at 46.99 97.79 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 87.63 95.25)(xy 92.71 95.25))(stroke(width 0)(type default)))
+(label "USB_DP20" (at 92.71 95.25 0)(effects (font (size 1 1)) (justify left)))
+(no_connect(at 87.63 92.71))
+(wire (pts(xy 87.63 90.17)(xy 92.71 90.17))(stroke(width 0)(type default)))
+(label "USB_CC2" (at 92.71 90.17 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 87.63 87.63)(xy 92.71 87.63))(stroke(width 0)(type default)))
+(label "VBUS_IN" (at 92.71 87.63 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 87.63 85.09)(xy 92.71 85.09))(stroke(width 0)(type default)))
+(label "GND" (at 92.71 85.09 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 87.63 82.55)(xy 92.71 82.55))(stroke(width 0)(type default)))
+(label "GND" (at 92.71 82.55 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:R")(at 160.02 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "4f8d3aef-5d5f-5295-800f-e6fbc68fed95")
+(property "Reference" "R22" (at 168.02 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "5k1" (at 168.02 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 160.02 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "0603WAF5101T5E" (at 160.02 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C23186" (at 160.02 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "06b49a57-981f-5911-b30d-f2fcb1e538ca"))(pin "2" (uuid "b71d91c3-d3a5-5ae9-a6f7-75cb664dd0b2"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/e602def2-5971-5794-accd-c8458739a151"(reference "R22")(unit 1)))))
+(wire (pts(xy 160.02 86.36)(xy 160.02 81.28))(stroke(width 0)(type default)))
+(label "USB_CC1" (at 160.02 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 160.02 93.98)(xy 160.02 99.06))(stroke(width 0)(type default)))
+(label "GND" (at 160.02 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:R")(at 214.63 90.17 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "46a72781-4c29-5d23-9da1-c815f45fdee4")
+(property "Reference" "R23" (at 222.63 73.36 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "5k1" (at 222.63 75.9 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 214.63 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "0603WAF5101T5E" (at 214.63 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C23186" (at 214.63 90.17 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "2bccf680-85f8-5898-865c-069b9b1b70bf"))(pin "2" (uuid "0c6bc77c-867b-54c1-9f16-e77b53fcc652"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/e602def2-5971-5794-accd-c8458739a151"(reference "R23")(unit 1)))))
+(wire (pts(xy 214.63 86.36)(xy 214.63 81.28))(stroke(width 0)(type default)))
+(label "USB_CC2" (at 214.63 81.28 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 214.63 93.98)(xy 214.63 99.06))(stroke(width 0)(type default)))
+(label "GND" (at 214.63 99.06 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "OpenSHD:USBLC6-2SC6")(at 69.85 165.1 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "841d1ee1-2774-5c8d-87c0-5131cb391a7e")
+(property "Reference" "D1" (at 77.85 149.56 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "USBLC6-2SC6" (at 77.85 152.1 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 69.85 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "USBLC6-2SC6" (at 69.85 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C7519" (at 69.85 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "efcfe8e7-fcc1-5311-a60a-f72ac4a0ef2e"))(pin "2" (uuid "f1bd4e1c-150f-5fd7-8e1d-1c08c8678689"))(pin "3" (uuid "c8c3ea48-35ad-5fbd-a4a1-035e410d5395"))(pin "4" (uuid "2b9d6632-a331-54bc-86c1-58a83aa32b88"))(pin "5" (uuid "605e4ec3-5382-54ee-9e2f-91e0a2cbe35e"))(pin "6" (uuid "b8b17e8f-27fb-5dd1-a7f9-f725930e9585"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/e602def2-5971-5794-accd-c8458739a151"(reference "D1")(unit 1)))))
+(wire (pts(xy 52.07 162.56)(xy 46.99 162.56))(stroke(width 0)(type default)))
+(label "USB_DM19" (at 46.99 162.56 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 165.1)(xy 46.99 165.1))(stroke(width 0)(type default)))
+(label "GND" (at 46.99 165.1 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 52.07 167.64)(xy 46.99 167.64))(stroke(width 0)(type default)))
+(label "USB_DP20" (at 46.99 167.64 180)(effects (font (size 1 1)) (justify right)))
+(wire (pts(xy 87.63 167.64)(xy 92.71 167.64))(stroke(width 0)(type default)))
+(label "USB_DP20" (at 92.71 167.64 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 87.63 165.1)(xy 92.71 165.1))(stroke(width 0)(type default)))
+(label "VBUS_IN" (at 92.71 165.1 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 87.63 162.56)(xy 92.71 162.56))(stroke(width 0)(type default)))
+(label "USB_DM19" (at 92.71 162.56 0)(effects (font (size 1 1)) (justify left)))
+(symbol(lib_id "Device:C")(at 160.02 165.1 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "f95c3183-0c19-5462-8e9b-8dafcd05b04c")
+(property "Reference" "C44" (at 168.02 148.29 0)(effects (font (size 1.1 1.1)) ))
+(property "Value" "100n" (at 168.02 150.83 0)(effects (font (size 1.1 1.1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 160.02 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "Candidate MPN" "CC0603KRX7R9BB104" (at 160.02 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(property "JLCPCB Candidate" "C14663" (at 160.02 165.1 0)(effects (font (size 1.1 1.1)) (hide yes)))
+(pin "1" (uuid "ee78ca04-9c6e-5fa6-a6c2-c47b646c0553"))(pin "2" (uuid "160fcc4a-4c43-5c98-bfd1-a3a2866b0a9b"))(instances(project "openshd"(path "/288e216d-195f-5597-a196-ef419f5b1b87/e602def2-5971-5794-accd-c8458739a151"(reference "C44")(unit 1)))))
+(wire (pts(xy 160.02 161.29)(xy 160.02 156.21))(stroke(width 0)(type default)))
+(label "VBUS_IN" (at 160.02 156.21 0)(effects (font (size 1 1)) (justify left)))
+(wire (pts(xy 160.02 168.91)(xy 160.02 173.99))(stroke(width 0)(type default)))
+(label "GND" (at 160.02 173.99 0)(effects (font (size 1 1)) (justify left)))
+
+)

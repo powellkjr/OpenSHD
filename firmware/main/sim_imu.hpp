@@ -1,7 +1,11 @@
 #pragma once
 
 #include "openshd/orientation.hpp"
-#include "driver/i2c_master.h"
+#include "sdkconfig.h"
+#ifdef CONFIG_OPENSHD_SIM_MPU6050
+#include "mpu6050.hpp"
+#endif
+#include "sim_registers.hpp"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 
@@ -16,10 +20,15 @@ private:
     static void worker(void* context);
     motion::Sample read(uint32_t now);
 
-    i2c_master_dev_handle_t inertial_{}, compass_{};
     QueueHandle_t samples_{};
+    SimRegisters inertial_{8};
+#ifdef CONFIG_OPENSHD_SIM_MPU6050
+    motion::Mpu6050 mpu_;
+#else
+    SimRegisters compass_{8};
     bool inertial_ready_{}, compass_ready_{};
     uint32_t last_inertial_probe_{}, last_compass_probe_{};
+#endif
 };
 
 }  // namespace openshd

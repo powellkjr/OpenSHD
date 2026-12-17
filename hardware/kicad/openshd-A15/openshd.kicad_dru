@@ -1,0 +1,4 @@
+(version 1)
+(rule "U7 LGA fixed pad pairs only"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U7') && B.memberOfFootprint('U7')")
+ (constraint clearance (min 0.15mm)))

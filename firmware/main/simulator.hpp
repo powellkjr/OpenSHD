@@ -20,6 +20,8 @@ private:
     void pulse() override;
     bool present() const override { return accessory_; }
     void command(App& app, bool sd_mounted, std::string_view line, uint32_t now);
+    void imu_command(App& app, std::string_view line);
+    void haptic_command(std::string_view line);
     void advance_audio(App& app, uint32_t now);
     bool send_to_bravo(std::string_view line);
     void poll_bravo();

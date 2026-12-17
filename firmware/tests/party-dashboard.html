@@ -29,6 +29,12 @@
   .actions,details,.device,.summary form{margin:10px 0}#status{min-height:1.4em;color:var(--orange)}#clock{font:18px ui-monospace,monospace}
   .table-scroll{max-height:350px;overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font:12px ui-monospace,monospace}
   th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--panel)}
+  [hidden]{display:none!important}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;text-align:center}
+  dialog::backdrop{background:#000b}dialog img{width:min(310px,75vw);display:block;margin:16px auto}
+  #join-url{display:block;color:#ffbb8c;max-width:360px;overflow-wrap:anywhere;margin:12px auto;font:14px/1.5 monospace}
+  dialog form{justify-content:center;margin-top:16px}
+  .phone{margin-top:10px}.phone button{font-size:14px}
 </style>
 </head>
 <body><main>
@@ -50,8 +56,14 @@
 <section><div class="row spread"><h2>Recent network and device events</h2><button id="export">Export visible log</button></div>
 <div class="table-scroll"><table><thead><tr><th>Time</th><th>Event</th><th>From</th><th>To</th><th>Detail</th><th>Result</th></tr></thead><tbody id="events"></tbody></table></div></section>
 </main>
+<dialog id="pairing"><h2></h2><p class="muted">Scan on Wi-Fi or open the link on this computer.</p>
+<img alt="One-time OpenSHD pairing code">
+<a id="join-url" target="_blank" rel="noopener noreferrer"></a>
+<p class="signal"></p>
+<form method="dialog"><button type="button" id="copy-url">Copy link</button><button>Close</button></form></dialog>
 <template id="agent-card"><article tabindex="0">
   <div class="agent-title"><h3></h3><span class="role muted"></span><p class="routes muted"></p></div>
+  <div class="phone row" hidden><small class="phone-status signal"></small><button class="pair">Add agent</button><button class="revoke" hidden>Disconnect</button></div>
   <div class="ring"><strong></strong></div>
   <p class="muted destination"></p><p class="signal motor"></p>
   <div class="row actions"><button type="button" class="ptt">Hold PTT</button><button type="button" data-control="isac">ISAC</button></div>
@@ -84,10 +96,76 @@ function invoke(command, quiet = false) {
   }).catch(error => { $('#status').textContent = error.message; }).finally(() => pending--);
   return requests;
 }
+// Pointer release, lost capture and blur can all fire for the same press.
+function bindHold(button, send, activate) {
+  let held = false;
+  function setHeld(next) {
+    if (held === next) return;
+    held = next;
+    send(held ? 'down' : 'up');
+  }
+  const down = () => setHeld(true);
+  const up = () => setHeld(false);
+  button.onpointerdown = event => {
+    if (event.button !== 0 || held) return;
+    button.setPointerCapture(event.pointerId);
+    down();
+  };
+  button.onpointerup = button.onpointercancel = button.onlostpointercapture = button.onblur = up;
+  button.onkeydown = button.onkeyup = event => {
+    if (event.code !== 'Space' && !(activate && event.code === 'Enter')) return;
+    event.preventDefault();
+    setHeld(event.type === 'keydown');
+  };
+  if (activate) button.onclick = event => { if (event.detail === 0 && !held) activate(); };
+  return {down, up, get held() { return held; }};
+}
+const dialog = $('#pairing');
+let countdown;
+dialog.onclose = () => {
+  clearInterval(countdown);
+  $('#join-url').removeAttribute('href');
+  $('#join-url').textContent = '';
+  dialog.querySelector('img').removeAttribute('src');
+};
+$('#copy-url').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('#join-url').href);
+    $('#copy-url').textContent = 'Copied';
+  } catch {
+    window.getSelection().selectAllChildren($('#join-url'));
+    $('#copy-url').textContent = 'Press Ctrl+C';
+  }
+};
+async function pairing(index, revoke) {
+  try {
+    const response = await fetch(revoke ? '/revoke' : '/invite', {method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({index})});
+    if (!response.ok) throw Error('Could not update phone pairing.');
+    if (revoke) return;
+    const invite = await response.json();
+    dialog.querySelector('h2').textContent = 'Add agent ' + invite.id;
+    $('#join-url').href = $('#join-url').textContent = invite.url;
+    $('#copy-url').textContent = 'Copy link';
+    dialog.querySelector('img').src = 'data:image/png;base64,' + invite.qr;
+    const expires = Date.now() + 120000;
+    const previous = latest.phones[index]?.number;
+    const update = () => {
+      const remaining = Math.ceil((expires - Date.now()) / 1000);
+      dialog.querySelector('.signal').textContent = 'Single use · expires in ' + remaining + 's';
+      if (remaining <= 0 || latest.phones[index]?.number !== previous) dialog.close();
+    };
+    dialog.showModal();
+    countdown = setInterval(update, 500);
+    update();
+  } catch (error) { $('#status').textContent = error.message; }
+}
 function makeCard(index) {
   const node = $('#agent-card').content.firstElementChild.cloneNode(true);
   const find = selector => node.querySelector(selector);
   const send = (action, value = '') => invoke([action,index,value].join(' ').trim());
+  find('.pair').onclick = () => pairing(index, false);
+  find('.revoke').onclick = () => pairing(index, true);
   find('.command').addEventListener('submit', event => {
     event.preventDefault();
     const text = find('.command input').value.trim();
@@ -96,41 +174,13 @@ function makeCard(index) {
   node.querySelectorAll('[data-control="left"], [data-control="right"]').forEach(button => {
     button.onclick = () => send('control',button.dataset.control);
   });
-  const menu = find('[data-control="menu"]');
-  let menuHeld = false;
-  const menuDown = () => { if (!menuHeld) { menuHeld = true; send('control','menu-down'); } };
-  const menuUp = () => { if (menuHeld) { menuHeld = false; send('control','menu-up'); } };
-  menu.onpointerdown = event => {
-    if (event.button !== 0) return;
-    menu.setPointerCapture(event.pointerId);
-    menuDown();
-  };
-  menu.onpointerup = menu.onpointercancel = menu.onlostpointercapture = menuUp;
-  menu.onkeydown = event => {
-    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); menuDown(); }
-  };
-  menu.onkeyup = event => {
-    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); menuUp(); }
-  };
-  menu.onclick = event => { if (event.detail === 0) send('control','menu'); };
-  const isac = find('[data-control="isac"]');
-  let isacHeld = false;
-  const isacDown = () => { if (!isacHeld) { isacHeld = true; send('control','isac-down'); } };
-  const isacUp = () => {
-    if (!isacHeld) return;
-    isacHeld = false;
-    send('control','isac-up');
-    if (latest?.agents[index]?.menu === 'Home') find('.command input').focus();
-  };
-  isac.onpointerdown = event => { isac.setPointerCapture(event.pointerId); isacDown(); };
-  isac.onpointerup = isac.onpointercancel = isac.onlostpointercapture = isac.onblur = isacUp;
-  isac.onkeydown = event => {
-    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); isacDown(); }
-  };
-  isac.onkeyup = event => {
-    if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); isacUp(); }
-  };
-  isac.onclick = event => { if (event.detail === 0 && !isacHeld) { isacDown(); isacUp(); } };
+  const menu = bindHold(find('[data-control="menu"]'),
+    state => send('control', 'menu-' + state), () => send('control', 'menu'));
+  const isac = bindHold(find('[data-control="isac"]'), state => {
+    send('control', 'isac-' + state);
+    if (state === 'up' && latest?.agents[index]?.menu === 'Home') find('.command input').focus();
+  }, () => { isac.down(); isac.up(); });
+  bindHold(find('.ptt'), state => send('ptt', state));
   const navigationKeys = {ArrowLeft:'left', ArrowRight:'right'};
   node.addEventListener('keydown', event => {
     if (event.target instanceof HTMLInputElement) return;
@@ -140,36 +190,28 @@ function makeCard(index) {
       send('control',action);
     } else if (event.code === 'ArrowDown') {
       event.preventDefault();
-      menuDown();
+      menu.down();
     } else if (event.code === 'ArrowUp') {
       event.preventDefault();
-      isacDown();
+      isac.down();
     }
   });
   node.addEventListener('keyup', event => {
-    if (event.code === 'ArrowDown' && menuHeld) {
+    if (event.code === 'ArrowDown' && menu.held) {
       event.preventDefault();
-      menuUp();
+      menu.up();
     }
-    if (event.code === 'ArrowUp' && isacHeld) {
+    if (event.code === 'ArrowUp' && isac.held) {
       event.preventDefault();
-      isacUp();
+      isac.up();
     }
   });
   node.addEventListener('focusout', event => {
     if (!node.contains(event.relatedTarget)) {
-      if (isacHeld) isacUp();
-      if (menuHeld) menuUp();
+      isac.up();
+      menu.up();
     }
   });
-  const ptt = find('.ptt');
-  let held = false;
-  const start = () => { if (!held) { held = true; send('ptt','down'); } };
-  const stop = () => { if (held) { held = false; send('ptt','up'); } };
-  ptt.onpointerdown = event => { ptt.setPointerCapture(event.pointerId); start(); };
-  ptt.onpointerup = ptt.onpointercancel = ptt.onlostpointercapture = ptt.onblur = stop;
-  ptt.onkeydown = event => { if (event.code === 'Space') { event.preventDefault(); start(); } };
-  ptt.onkeyup = event => { if (event.code === 'Space') { event.preventDefault(); stop(); } };
   for (const [selector, action] of [['.online','connect'], ['.accessory','accessory'], ['.battery','battery'],
     ['.partition','partition'], ['.heading','heading']]) {
     find(selector).onchange = event => send(action, event.target.type === 'checkbox' ? +event.target.checked : event.target.value);
@@ -184,6 +226,10 @@ function minutes(ms) {
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
 function render(state) {
+  if (state.paired) {
+    playing = state.playing;
+    $('#play').textContent = playing ? 'Pause' : 'Play';
+  }
   $('#clock').textContent = minutes(state.time);
   const leader = state.agents.find(agent => agent.role === 'Leader');
   const readyCount = leader?.members.filter(m => m.ready === 1).length;
@@ -191,6 +237,11 @@ function render(state) {
     leader.checking ? readyCount + ' ready' : '', minutes(leader.timer) + ' remaining'].filter(Boolean).join(' · ') : 'No active party';
   state.agents.forEach((agent,i) => {
     const {find} = cards[i] ?? (cards[i] = makeCard(i));
+    find('.phone').hidden = !state.paired;
+    const phone = state.phones?.[i];
+    find('.phone-status').textContent = phone ? (phone.active ? 'Connected' : 'Idle') : '';
+    find('.pair').textContent = phone ? 'Replace device' : 'Add agent';
+    find('.revoke').hidden = !state.paired?.includes(i);
     find('h3').textContent = 'Agent ' + agent.id;
     const self = agent.members.find(member => member.id === agent.radioId);
     const ready = agent.checking && self ? ['Pending','Ready','Not ready','Outside check'][self.ready] : '';
@@ -240,8 +291,16 @@ function render(state) {
 $('#navigation').onclick = () => invoke('navigation ' + $('#seed').value);
 $('#scenario').onclick = () => invoke('scenario ' + $('#seed').value);
 $('#reset').onclick = () => invoke('reset ' + $('#seed').value);
-$('#play').onclick = () => { playing = !playing; $('#play').textContent = playing ? 'Pause' : 'Play'; };
+$('#play').onclick = () => {
+  if (latest?.paired) return invoke(playing ? 'pause' : 'play');
+  playing = !playing;
+  $('#play').textContent = playing ? 'Pause' : 'Play';
+};
 setInterval(() => {
+  if (latest?.paired) {
+    if (!pending && !document.hidden) invoke('state', true);
+    return;
+  }
   const navigating = latest?.agents.some(agent => agent.menuHeld || agent.menuRemaining || agent.demoPlaying || agent.checking ||
     (agent.effect === 'channel-preview' && !agent.demoSelected));
   if (!pending && (playing || navigating)) invoke('advance 50', true);
