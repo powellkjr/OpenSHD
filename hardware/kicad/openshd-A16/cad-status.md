@@ -85,4 +85,4 @@ Both final KiCad exports import into FreeCAD as valid geometry. KiCad reported s
 | A16-panel.step | `c709816c898acd1c8370b0aa9b897c045fee29dbbbcc6e320a512c8c5c10b864` |
 | A16-assembly.step | `0e7b4fb973ecb7b9972539c61ce51529a53dc0ef315375ca223a04d9d719a1f2` |
 
-The CAD exports above predate the B.Cu PN7160 placement. Main PCB DRC finds no placement conflicts involving the NFC footprints. Confirm the underside component clearance in the next case fit export. Coil geometry and ferrite are deferred to routing.
+The CAD exports above predate the B.Cu PN7160 and TCA9534 placements. Main PCB DRC finds no placement conflicts involving the NFC footprints. Confirm the underside component clearance in the next case fit export. Coil geometry and ferrite are deferred to routing.

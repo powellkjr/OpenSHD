@@ -268,7 +268,9 @@ main,C238,,,,HOLD,NFC,,DNP pending NFC validation: XTAL2 load HOLD,SMT
 main,R230,,,,HOLD,NFC,,DNP pending NFC validation: 100k VEN pulldown,SMT
 main,R231,,,,HOLD,NFC,,DNP pending NFC validation: 10k DWL pulldown,SMT
 main,TP230,,,,HOLD,NFC,,DNP pending NFC validation: DWL_REQ,SMT
-main,TP231,,,,HOLD,NFC,,DNP pending NFC validation: VEN host HOLD,SMT
+main,TP231,,,,HOLD,NFC,,DNP pending NFC validation: VEN test pad,SMT
+main,U22,,TCA9534PWR,C783615,HOLD,NFC,,DNP pending I2C startup and recovery validation,SMT
+main,C239,,,,HOLD,NFC,,DNP pending NFC validation: 100n expander bypass,SMT
 main,TP232,,,,HOLD,NFC,,DNP pending NFC validation: IRQ host HOLD,SMT
 main,L230,,,,HOLD,NFC,,DNP pending NFC validation: L0+ HOLD,SMT
 main,L231,,,,HOLD,NFC,,DNP pending NFC validation: L0- HOLD,SMT
