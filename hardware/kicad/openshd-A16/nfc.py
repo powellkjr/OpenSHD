@@ -1,11 +1,15 @@
 """Generate the A16 PN7160 schematic and apply its unrouted PCB study."""
 from pathlib import Path
+from textwrap import indent
 import os
 import re
+from tempfile import TemporaryDirectory
 from uuid import NAMESPACE_URL, uuid5
 
 ROOT = Path(__file__).resolve().parent
 PART = 'PN7160A1HN/C100E'
+HOST_PINS = {10: ('AUX38', 'NFC_VEN'), 16: ('AUX48', 'NFC_IRQ')}
+FOOTPRINT_BLOCK = re.compile(r'\n\t\(footprint (?:(?!\n\t\(footprint ).)*?\n\t\)', re.S)
 QFN = 'Package_DFN_QFN:HVQFN-40-1EP_6x6mm_P0.5mm_EP4.1x4.1mm'
 # PN7160 product data sheet, table 7, HVQFN40 column and exposed pad.
 PINS = '''
@@ -58,37 +62,37 @@ L = 'Inductor_SMD:L_0603_1608Metric'
 TP = 'TestPoint:TestPoint_Pad_D1.0mm'
 # ref, value, footprint, PCB X/Y, nets in pad order. RF values are deliberately open.
 ROWS = [
-    ('C230', '4.7u', 'Capacitor_SMD:C_0603_1608Metric', 144, 114, '3V3 GND'),
-    ('C231', '100n VBAT', C, 146, 114, '3V3 GND'),
-    ('C232', '100n VDD_PAD', C, 145, 118, '3V3 GND'),
-    ('C233', '100n VDD_UP', C, 145, 122, '3V3 GND'),
-    ('C234', 'TVDD bypass HOLD', C, 149, 124, 'TVDD GND'),
-    ('C235', 'VMID bypass HOLD', C, 151, 124, 'VMID GND'),
-    ('C236', 'VDD bypass HOLD', C, 155, 118, 'VDD_INT GND'),
-    ('Y1', '27.12MHz / load HOLD', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', 158, 119, 'XTAL1 GND XTAL2 GND'),
-    ('C237', 'XTAL1 load HOLD', C, 157, 116, 'XTAL1 GND'),
-    ('C238', 'XTAL2 load HOLD', C, 159, 116, 'XTAL2 GND'),
-    ('R230', '100k VEN pulldown', R, 143, 118, 'NFC_VEN GND'),
-    ('R231', '10k DWL pulldown', R, 143, 120, 'NFC_DWL GND'),
-    ('TP230', 'DWL_REQ', TP, 143, 122, 'NFC_DWL'),
-    ('TP231', 'VEN host HOLD', TP, 141, 118, 'NFC_VEN'),
-    ('TP232', 'IRQ host HOLD', TP, 141, 120, 'NFC_IRQ'),
-    ('L230', 'L0+ HOLD', L, 155, 122, 'TX1 EMC_P'),
-    ('L231', 'L0- HOLD', L, 153, 124, 'TX2 EMC_N'),
-    ('C240', 'C0+ HOLD', C, 157, 122, 'EMC_P GND'),
-    ('C241', 'C0- HOLD', C, 155, 124, 'EMC_N GND'),
-    ('C242', 'C1+ HOLD', C, 159, 122, 'EMC_P MATCH_P'),
-    ('C243', 'C1- HOLD', C, 157, 124, 'EMC_N MATCH_N'),
-    ('C244', 'C2+ HOLD', C, 161, 122, 'MATCH_P GND'),
-    ('C245', 'C2- HOLD', C, 159, 124, 'MATCH_N GND'),
-    ('R232', 'Rs+ HOLD', R, 163, 122, 'MATCH_P COIL_P'),
-    ('R233', 'Rs- HOLD', R, 161, 124, 'MATCH_N COIL_N'),
-    ('C246', 'CRX+ HOLD', C, 163, 118, 'MATCH_P RX_TAP_P'),
-    ('C247', 'CRX- HOLD', C, 161, 120, 'MATCH_N RX_TAP_N'),
-    ('R234', 'RRX+ HOLD', R, 161, 118, 'RX_TAP_P RXP'),
-    ('R235', 'RRX- HOLD', R, 163, 120, 'RX_TAP_N RXN'),
-    ('TP233', 'Coil + / VNA', TP, 165, 122, 'COIL_P'),
-    ('TP234', 'Coil - / VNA', TP, 165, 124, 'COIL_N'),
+    ('C230', '4.7u', 'Capacitor_SMD:C_0603_1608Metric', 144, 113, '3V3 GND'),
+    ('C231', '100n VBAT', C, 141.25, 113.25, '3V3 GND'),
+    ('C232', '100n VDD_PAD', C, 144, 118.5, '3V3 GND'),
+    ('C233', '100n VDD_UP', C, 144, 122, '3V3 GND'),
+    ('C234', 'TVDD bypass HOLD', C, 144, 124.5, 'TVDD GND'),
+    ('C235', 'VMID bypass HOLD', C, 154, 123, 'VMID GND'),
+    ('C236', 'VDD bypass HOLD', C, 154.5, 118.5, 'VDD_INT GND'),
+    ('Y1', '27.12MHz / load HOLD', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', 149, 112, 'XTAL1 GND XTAL2 GND'),
+    ('C237', 'XTAL1 load HOLD', C, 144, 119.75, 'XTAL1 GND'),
+    ('C238', 'XTAL2 load HOLD', C, 144, 123.25, 'XTAL2 GND'),
+    ('R230', '100k VEN pulldown', R, 139, 113.25, 'NFC_VEN GND'),
+    ('R231', '10k DWL pulldown', R, 141.75, 125, 'NFC_DWL GND'),
+    ('TP230', 'DWL_REQ', TP, 152.5, 112.5, 'NFC_DWL'),
+    ('TP231', 'VEN host HOLD', TP, 152.5, 110, 'NFC_VEN'),
+    ('TP232', 'IRQ host HOLD', TP, 154.75, 112.5, 'NFC_IRQ'),
+    ('L230', 'L0+ HOLD', L, 154.5, 120.25, 'TX1 EMC_P'),
+    ('L231', 'L0- HOLD', L, 162.75, 120.25, 'TX2 EMC_N'),
+    ('C240', 'C0+ HOLD', C, 154, 121.75, 'EMC_P GND'),
+    ('C241', 'C0- HOLD', C, 156.75, 118.75, 'EMC_N GND'),
+    ('C242', 'C1+ HOLD', C, 159, 118.5, 'EMC_P MATCH_P'),
+    ('C243', 'C1- HOLD', C, 161.25, 118.5, 'EMC_N MATCH_N'),
+    ('C244', 'C2+ HOLD', C, 157, 113.25, 'MATCH_P GND'),
+    ('C245', 'C2- HOLD', C, 163.5, 118.75, 'MATCH_N GND'),
+    ('R232', 'Rs+ HOLD', R, 159.25, 113.25, 'MATCH_P COIL_P'),
+    ('R233', 'Rs- HOLD', R, 161.5, 113.25, 'MATCH_N COIL_N'),
+    ('C246', 'CRX+ HOLD', C, 163.75, 113.25, 'MATCH_P RX_TAP_P'),
+    ('C247', 'CRX- HOLD', C, 161, 112, 'MATCH_N RX_TAP_N'),
+    ('R234', 'RRX+ HOLD', R, 158.75, 112, 'RX_TAP_P RXP'),
+    ('R235', 'RRX- HOLD', R, 163.25, 112, 'RX_TAP_N RXN'),
+    ('TP233', 'Coil + / VNA', TP, 155, 124.75, 'COIL_P'),
+    ('TP234', 'Coil - / VNA', TP, 156.25, 122.25, 'COIL_N'),
 ]
 
 
@@ -97,9 +101,6 @@ def uid(key):
 
 
 def place_nfc(board):
-    library = Path(os.environ.get('KICAD9_FOOTPRINT_DIR',
-                                  'C:/Program Files/KiCad/9.0/share/kicad/footprints'))
-    legacy = re.compile(r'\n\t\(footprint .*?\n\t\)', re.S)
     removed = set()
 
     def remove_old(match):
@@ -110,10 +111,16 @@ def place_nfc(board):
             return ''
         return footprint
 
-    board = legacy.sub(remove_old, board)
+    board = FOOTPRINT_BLOCK.sub(remove_old, board)
     assert removed == {'U9', 'R19', 'Y1', 'C33', 'C34', 'C35', 'C36', 'C37',
                        'C38', 'C39', 'C40', 'C41', 'C92', 'C93'}
     board = re.sub(r'\n\t\(net \d+ "/(?:NFC/[^"]*|NFC_CS)"\)', '', board)
+    return append_nfc(board)
+
+
+def append_nfc(board):
+    library = Path(os.environ.get('KICAD9_FOOTPRINT_DIR',
+                                  'C:/Program Files/KiCad/9.0/share/kicad/footprints'))
     nets = {name: int(number) for number, name in re.findall(r'\(net (\d+) "([^"]+)"\)', board)}
     added = []
 
@@ -144,14 +151,85 @@ def place_nfc(board):
 
         pad_matches = list(re.finditer(r'\(pad "(\d+)"[^\n]*.*?\n\t\)', source, re.S))
         assert {int(pad[1]) for pad in pad_matches} == set(range(1, len(signals) + 1)), ref
-        return '\t' + re.sub(r'\(pad "(\d+)"[^\n]*.*?\n\t\)', assign, source, flags=re.S).strip()
+        return indent(re.sub(r'\(pad "(\d+)"[^\n]*.*?\n\t\)', assign, source, flags=re.S).strip(), '\t')
 
-    output = [footprint('U9', PART, QFN, 150, 119.5, [pin.split()[1] for pin in PINS])]
+    output = [footprint('U9', PART, QFN, 149, 121.5, [pin.split()[1] for pin in PINS])]
     output.extend(footprint(ref, value, ident, x, y, signals.split())
                   for ref, value, ident, x, y, signals in ROWS)
     pos = board.index('\n\t(footprint')
     board = board[:pos] + '\n' + '\n'.join(added) + board[pos:]
-    return board.rstrip()[:-1] + '\n' + '\n'.join(output) + '\n)\n'
+    board = board.rstrip()[:-1] + '\n' + '\n'.join(output) + '\n)\n'
+    return place_on_underside(board)
+
+
+
+def footprint_ref(block):
+    return re.search(r'\(property "Reference" "([^"]+)"', block)[1]
+
+
+def place_on_underside(board):
+    """Flip in KiCad so pad numbering, model transforms and layers agree."""
+    import pcbnew
+
+    refs = {'U9', *(row[0] for row in ROWS)}
+    nets = {name: index for index, name in
+            re.findall(r'^\t\(net (\d+) "([^"]+)"\)', board, re.M)}
+    build = ROOT / 'build'
+    build.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=build) as work:
+        path = Path(work) / 'placement.kicad_pcb'
+        path.write_text(board, encoding='utf-8')
+        layout = pcbnew.LoadBoard(str(path))
+        selected = [fp for fp in layout.GetFootprints() if fp.GetReference() in refs]
+        assert len(selected) == len(refs)
+        for fp in selected:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        if not pcbnew.SaveBoard(str(path), layout):
+            raise RuntimeError('KiCad could not save the underside placement')
+        library = path.read_text(encoding='utf-8')
+
+    placed = {footprint_ref(block): block for block in FOOTPRINT_BLOCK.findall(library)
+              if footprint_ref(block) in refs}
+    assert placed.keys() == refs
+
+    def replace(match):
+        ref = footprint_ref(match[0])
+        if ref not in placed:
+            return match[0]
+        uuids = iter(range(1000))
+        block = re.sub(r'\(uuid "[^"]+"\)',
+                       lambda _: f'(uuid "{uid(f"PCB/{ref}/{next(uuids)}")}")', placed[ref])
+        return re.sub(r'\(net \d+ "([^"]+)"\)',
+                      lambda m: f'(net {nets[m[1]]} "{m[1]}")', block)
+
+    return assign_host(FOOTPRINT_BLOCK.sub(replace, board))
+
+
+def assign_host(board):
+    """Use J3 lands 10 and 16 for NFC and open the old Flipper aux paths."""
+    def token(name):
+        return re.search(r'^\t\(net \d+ "/'+ name + r'"\)', board, re.M)[0].strip()
+
+    old = {signal: token(signal) for signal in ('AUX38', 'AUX48', 'F_AUX38', 'F_AUX48')}
+    new = {source: token(target) for source, target in HOST_PINS.values()}
+
+    def update(match):
+        block = match[0]
+        ref = footprint_ref(block)
+        if ref == 'J3':
+            for source, replacement in new.items():
+                assert block.count(old[source]) == 1
+                block = block.replace(old[source], replacement)
+        elif ref in {'U14', 'J5', 'D10'}:
+            for original in old.values():
+                block = block.replace(original, '')
+        return block
+
+    board = FOOTPRINT_BLOCK.sub(update, board)
+    for original in old.values():
+        assert board.count(original) == 1
+        board = board.replace('\n\t' + original, '')
+    return re.sub(r'[ \t]+(?=\n)', '', board)
 
 
 def write_schematic():
@@ -164,8 +242,9 @@ def write_schematic():
         height = count * 2.54
         width = 16.51 if ref == 'U9' else 6.35
         symbols, instances = [], []
-        for i, (name, signal) in enumerate(pins):
-            number = i + 1
+        for i, pin in enumerate(pins):
+            name, signal = pin[:2]
+            number = pin[2] if len(pin) == 3 else i + 1
             side = -1 if i < count else 1
             dx = side * (width + 3.81)
             dy = (i % count) * 5.08 - height + 2.54
@@ -202,6 +281,8 @@ def write_schematic():
     for i, (ref, value, footprint, _, _, signals) in enumerate(ROWS):
         part(ref, value, footprint, 137.16 + 66.04 * (i // 10), 45.72 + 17.78 * (i % 10),
              [('~', signal) for signal in signals.split()])
+    part('J3', 'Hosyond host / NFC lands', '', 335.28, 76.2,
+         [('GPIO38', 'NFC_VEN', 10), ('GPIO48', 'NFC_IRQ', 16)])
     note = 'A16 PN7160 I2C | HOLD / DNP | Coil and RF values pending impedance measurement'
     items.append(f'(text "{note}" (at 17.78 17.78 0) (effects (font (size 2 2)) (justify left)) '
                  f'(uuid "{uid("heading")}"))')
