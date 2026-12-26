@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bb4d1d"/></marker>
+<pattern id="pins" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#fff"/></pattern>
+<style>text{font-family:Segoe UI,Arial;fill:#183348;font-size:17px}.title{font-size:28px;font-weight:bold}.head{font-weight:bold;font-size:20px}.board{fill:#c6e9e1;stroke:#147567;stroke-width:2}.socket{fill:#234564}.card{fill:#ffd994;stroke:#b26909;stroke-width:2}.move{stroke:#bb4d1d;stroke-width:3;fill:none;marker-end:url(#arrow)}.axis{stroke:#526d80;stroke-dasharray:6 5;stroke-width:1.5}.small{font-size:15px}.white{fill:white}</style>
+</defs>
+<rect width="1100" height="700" fill="#f8fafc"/>
+<text x="35" y="44" class="title">OpenSHD A16   /   Breakaway junction card</text>
+<text x="840" y="42" class="head" style="fill:#b24b1b">CONCEPT · HOLD</text>
+<path d="M35 65H1065M500 90V615" stroke="#c6d4dc"/>
+<text x="35" y="110" class="head">1   Daughterboard panel · top view</text>
+<rect x="150" y="190" width="240" height="105" rx="2" class="card"/>
+<text x="270" y="142" text-anchor="middle">24 × 16.8 mm trial card</text>
+<g class="socket"><rect x="159" y="190" width="222" height="32"/><rect x="159" y="263" width="222" height="32"/></g>
+<path d="M195 190H345V210H195Z M195 270H345V290H195Z" fill="url(#pins)"/>
+<text x="270" y="238" text-anchor="middle">Two right-angle headers</text>
+<text x="270" y="258" text-anchor="middle">2 × 15 pins each</text>
+<path class="board" d="M130 339H410V438H423V490H467V552H73V490H117V438H130Z"/>
+<path d="M150 295V339H170V295Z M370 295V339H390V295Z" class="card"/>
+<path d="M150 295H170M370 295H390M150 338H170M370 338H390" stroke="#b24b1b" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="36" y="323" class="small">Break tabs</text><path d="M111 320L150 329" stroke="#b24b1b"/>
+<rect x="150" y="340" width="240" height="82" fill="#dae2ef" stroke="#234564" stroke-dasharray="5 3" stroke-width="2"/>
+<text x="270" y="376" text-anchor="middle">J21 underneath</text><text x="270" y="400" text-anchor="middle">vertical socket facing down</text>
+<path d="M270 425V496" class="axis"/>
+<text x="270" y="518" text-anchor="middle" class="head">Daughterboard</text>
+<text x="35" y="590">Separate the card before mating.</text>
+<text x="35" y="613" class="small">Both J21 sockets share the same X and Y center.</text>
+
+<text x="533" y="110" class="head">2   Vertical assembly · exploded side view</text>
+<text x="533" y="141" class="small">Both headers mount on the same face of the upright card.</text>
+<path class="axis" d="M780 154V575"/>
+<rect x="588" y="182" width="384" height="18" class="board"/>
+<text x="600" y="175">Daughterboard</text>
+<rect x="752" y="200" width="56" height="36" class="socket"/>
+<path d="M771 236V211M789 236V211M771 525V550M789 525V550" stroke="white" stroke-width="5"/>
+<text x="820" y="225" class="small">Socket faces down</text>
+<rect x="823" y="300" width="16" height="161" class="card"/>
+<path d="M754 300H823V338H754Z M754 423H823V461H754Z" fill="#db9834"/>
+<path d="M771 267V312H823M789 267V326H823M771 494V449H823M789 494V435H823" stroke="#905416" stroke-width="5" fill="none"/>
+<text x="852" y="318" class="small">Pins point up</text>
+<text x="852" y="379" class="head">Junction card</text>
+<text x="852" y="401" class="small">Right-angle headers</text>
+<text x="852" y="450" class="small">Pins point down</text>
+<rect x="588" y="561" width="384" height="18" class="board"/>
+<rect x="752" y="525" width="56" height="36" class="socket"/>
+<path d="M771 525V550M789 525V550" stroke="white" stroke-width="5"/>
+<text x="820" y="550" class="small">Socket faces up</text>
+<text x="600" y="606">Main board</text>
+<path class="move" d="M723 211V282M723 443V519"/>
+<text x="533" y="237">2   Lower the</text><text x="556" y="260">daughterboard</text>
+<text x="533" y="471">1   Insert the</text><text x="556" y="494">junction card</text>
+<path d="M35 636H1065" stroke="#c6d4dc"/>
+<text x="35" y="670" class="small">Vertical installation only   /   Schematic view, not to scale. See riser.svg for dimensions.</text>
+</svg>

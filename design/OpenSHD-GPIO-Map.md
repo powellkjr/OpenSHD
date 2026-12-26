@@ -32,7 +32,9 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Flipper pin 10 | 17 | Production proposal |
 | Flipper pin 12 | 18 | Production proposal |
 | Flipper pin 17 | TBD | Unassigned |
-| NFC SPI SCK / MOSI / MISO | 39 / 40 / 41 | Share with SD and Flipper, subject to bus tests |
+| A15 NFC SPI SCK / MOSI / MISO | 39 / 40 / 41 | Historical A15 assignment |
+| A16 PN7160 I²C SDA / SCL | 5 / 6 | Shared host I²C bus |
+| A16 PN7160 VEN / IRQ | TBD | Dedicated host output / interrupt input. Study PCB provides breakout pads. |
 | NFC chip select | TBD | Dedicated output |
 | NFC IRQ | TBD | Dedicated interrupt input |
 | DRV2605L haptics | Shared I2C | In bench sketch · 0x5A · pending hardware check |

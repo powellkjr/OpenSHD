@@ -1,0 +1,6 @@
+/build/
+__pycache__/
+*.rpt
+*.net
+*.kicad_prl
+*-backups/

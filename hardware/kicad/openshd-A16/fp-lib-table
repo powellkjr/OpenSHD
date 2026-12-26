@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "A16")(type "KiCad")(uri "${KIPRJMOD}/A16.pretty")(options "")(descr "A16 study footprints"))
+)

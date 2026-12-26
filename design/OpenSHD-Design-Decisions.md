@@ -1,5 +1,7 @@
 # OpenSHD design decisions
 
+[A16 development](../hardware/kicad/openshd-A16/README.md) uses a vertical breakaway junction card, G-Switch PJ-393-8P headset jack with revised detection, a separate USB-C PD and 2S power study, and a PN7160 NFC study. A15 remains the reference for unaffected circuits. Fabrication and power-up remain on HOLD.
+
 OpenSHD is a standalone wearable for push-to-talk and local ISAC. A shared ESP32-S3 platform runs the core features with optional microSD storage, NFC, Flipper expansion and phone integration. Development uses both an independent bench setup and the A15 main board and faceplate study. [A15 handoff](../hardware/kicad/openshd-A15/HANDOFF.md)
 
 | Area | Decision and reference |
