@@ -85,12 +85,15 @@ STATUS_PARTS = [
 CHARGE_PARTS = [
     ('U24', 'TLV76033DBZR', 'Package_TO_SOT_SMD:SOT-23', 122, 18,
      'CHG_LED_3V3 VBUS_SAFE GND'),
-    ('D14', 'LTST-C190KFKT-TH amber', 'LED_SMD:LED_0603_1608Metric', 123, 11.5,
-     'CHG_STAT CHG_LED_A'),
+    ('D14', 'KPA-3010SECK-J3 amber', 'LED_SMD:LED_Kingbright_KPA-3010_3x2x1mm', 134.8, 11.4,
+     'CHG_STAT CHG_LED_A -'),
     ('R242', '1k', 'Resistor_SMD:R_0603_1608Metric', 123, 14,
      'CHG_LED_3V3 CHG_LED_A'),
     ('C252', '1u/25V', 'Capacitor_SMD:C_0603_1608Metric', 125.5, 18, 'VBUS_SAFE GND'),
     ('C253', '1u/10V', 'Capacitor_SMD:C_0603_1608Metric', 118.5, 18, 'CHG_LED_3V3 GND'),
+    ('U25', 'TMUX1511PWR', 'Package_SO:TSSOP-14_4.4x5mm_P0.65mm', 120, 58,
+     '3V3 SDA5 CHG_SDA 3V3 SCL6 CHG_SCL GND - - GND - - GND 3V3'),
+    ('C254', '100n/16V', 'Capacitor_SMD:C_0402_1005Metric', 116.9, 53.9, '3V3 GND'),
 ]
 TP = 'TestPoint:TestPoint_Pad_D1.0mm'
 # ref, value, footprint, PCB X/Y, nets in pad order. RF values are deliberately open.
@@ -172,7 +175,7 @@ def append_nfc(board):
             return ''
         if signal == 'F_1WIRE':
             name = '/Flipper/F_1WIRE'
-        elif signal in {'CHG_LED_3V3', 'CHG_LED_A', 'CHG_STAT', 'VBUS_SAFE'}:
+        elif signal in {'CHG_LED_3V3', 'CHG_LED_A', 'CHG_STAT', 'VBUS_SAFE', 'CHG_SDA', 'CHG_SCL'}:
             name = '/Power/' + signal
         else:
             name = '/' + signal if signal in {'3V3', 'GND', 'SDA5', 'SCL6', 'NFC_IRQ', 'NFC_VEN', 'NFC_DWL', 'SYS_5V', 'F3V3', 'STATUS_LED15', 'STATUS_LED_5V', 'STATUS_LED_IN', *BUTTON_NETS.values()} else '/NFC/' + signal

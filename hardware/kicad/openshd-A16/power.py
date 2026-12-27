@@ -18,7 +18,9 @@ def block(ref,value,x,y,names,nets):
     w=17.78 if n>1 else 5.08
     h=n*2.54
     ident='A16:'+ref
-    footprint = {'U21':'A16:TI_RPW0010A','U20':'A16:HUSB238_DFN10_EP','U4':'A16:TI_RQM0029A','U24':'Package_TO_SOT_SMD:SOT-23','D14':'LED_SMD:LED_0603_1608Metric'}.get(ref,'')
+    footprint = {'U21':'A16:TI_RPW0010A','U20':'A16:HUSB238_DFN10_EP','U4':'A16:TI_RQM0029A','U24':'Package_TO_SOT_SMD:SOT-23','D14':'LED_SMD:LED_Kingbright_KPA-3010_3x2x1mm'}.get(ref,'')
+    footprint = {'U25':'Package_SO:TSSOP-14_4.4x5mm_P0.65mm',
+                 'C254':'Capacitor_SMD:C_0402_1005Metric'}.get(ref, footprint)
     fields=lambda a,b: f'''(property "Reference" "{ref}" (at {a} {b} 0) {font})
 (property "Value" "{value}" (at {a} {b-2.54} 0) {font})'''
     if footprint:
@@ -43,7 +45,7 @@ def block(ref,value,x,y,names,nets):
             elif pin in ('SCL','EN','FB','VSET','ISET','CE_N','TS','PROG','ILIM_HIZ','BATP'):
                 kind='input'
         pins.append(f'(pin {kind} line (at {dx} {-dy} {angle}) (length 5.08) (name "{pin}" {font}) (number "{i+1}" {font}))')
-        if (ref=='U21' and net=='-') or (ref=='U20' and pin=='GATE'):
+        if (ref in ('U21','U25','D14') and net=='-') or (ref=='U20' and pin=='GATE'):
             items.append(f'(no_connect (at {x+dx:.3f} {y+dy:.3f}) (uuid "{uid(ref+str(i))}"))')
         if net!='-':
             align='right' if side<0 else 'left'
@@ -78,12 +80,15 @@ bank_parts = [
     ('C252','1u/25V','~ ~','VBUS_SAFE GND'),
     ('C253','1u/10V','~ ~','CHG_LED_3V3 GND'),
     ('R242','1k','~ ~','CHG_LED_3V3 CHG_LED_A'),
-    ('D14','LTST-C190KFKT-TH amber','K A','CHG_STAT CHG_LED_A'),
+    ('D14','KPA-3010SECK-J3 amber','K A NC','CHG_STAT CHG_LED_A -'),
 ]
 for i,(ref,value,names,signals) in enumerate(bank_parts):
     block(ref,value,480.06,292.1+i*15.24,names,signals)
 block('X4','Protected 2S interface / HOLD',228.6,154.94,'P+ P- NTC NTC_RET','PACK_P GND TS GND')
-block('X5','I2C isolation / HOLD',228.6,182.88,'SCL SDA HOST_SCL HOST_SDA','CHG_SCL CHG_SDA SCL6 SDA5')
+block('U25','TMUX1511PWR',480.06,369.57,
+      'SEL1 S1 D1 SEL2 S2 D2 GND D3 S3 SEL3 D4 S4 SEL4 VDD',
+      '3V3 SDA5 CHG_SDA 3V3 SCL6 CHG_SCL GND - - GND - - GND 3V3')
+block('C254','100n/16V',480.06,397.51,'~ ~','3V3 GND')
 block('U5','AP63301WU-7',381,66.04,'FB EN VIN GND SW BST','BUCK_FB BUCK_EN BUCK_IN GND BUCK_SW BUCK_BST')
 block('SW4','SPDT / verify terminals',381,106.68,'OFF COM ON','GND BUCK_EN BUCK_IN')
 block('X6','Load interface',381,142.24,'5V GND','SYS_5V GND')

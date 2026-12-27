@@ -12,6 +12,7 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Audio/shared I2C SCL | 6 | In bench sketch |
 | Audio BCLK | 7 | In bench sketch |
 | Audio LRCLK | 8 | In bench sketch |
+| ES8311 clock source | 7 (BCLK) | No dedicated MCLK GPIO in the A16 design. |
 | ESP TX to codec | 9 | In bench sketch |
 | ESP RX from codec | 10 | In bench sketch |
 | PTT | U22 P1 | A16 via J21.23. Bench GPIO4. |
@@ -41,17 +42,18 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | A16 PN7160 VEN | TCA9534 P0 | Expander at 0x20 on GPIO5/6. VEN pulldown holds reset at cold startup. |
 | A16 PN7160 IRQ | 48 | J3.16, dedicated interrupt input |
 | DRV2605L haptics | Shared I2C | In bench sketch · 0x5A · pending hardware check |
-| Standard inertial sensor | Shared I2C | LSM6DS3TR-C candidate at 0x6A or 0x6B · polled |
+| Standard inertial sensor | Shared I2C | LSM6DS3TR-C at 0x6A on A16 with SA0 low · polled |
+| A16 charger telemetry | Shared I2C | BQ25798 at 0x6B through TMUX1511 on GPIO5/6 · polled |
 | Standard magnetometer | Shared I2C | QMC6310U candidate at 0x1C · polled |
 | MAX17048 fuel gauge, if retained | Shared I2C | Optional · pending power tests |
 
 ## Routing blockers
 
-A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. GPIO4 and GPIO14 now serve Flipper contacts 7 and 17. Verify the carrier pin markings. Revisions of the ESP32-S3 DevKitC reference put the RGB LED on GPIO48 or GPIO38. If the installed Hosyond connects its RGB LED to GPIO38 or GPIO48, isolate the LED data connection and disable its firmware driver before accessory and NFC bring-up. [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. GPIO4 and GPIO14 now serve Flipper contacts 7 and 17. The actual Hosyond RGB net remains unverified. The H076-A listing has a buyer report of an RGB jumper but does not identify the GPIO. Espressif reference boards use GPIO48 or GPIO38 depending on revision. With the carrier unpowered and removed, trace the on-board RGB DIN or its jumper to the header. Isolate the RGB data connection if it shares either assigned pin, and leave the carrier RGB driver disabled. A16 uses its own GPIO15 status pixel. [Hosyond H076-A listing](https://nicaragua.yaxa.co/products/hosyond-paquete-de-3-placas-de-desarrollo-esp32-s3-n16r8-mcu-con-modo-dual-wi-fi-bluetooth-tipo-c-compatible-con-arduino-iot-esp32-s3-wroom-1) [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 
 Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Check the actual 44-pin carrier against the [Espressif reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html). The [board constants](../firmware/main/board.hpp) retain direct GPIO buttons for the bench. A16 builds select the expander profile. The [simulator shortcuts](../firmware/main/board.cpp) on 1, 2 and 16 conflict with expansion if enabled on physical hardware.
 
-Before routing, confirm codec MCLK and charger interrupt requirements. A16 has U22 P0–P3 assigned. P4–P7 and INT are unconnected.
+A16 configures the ES8311 as an I²S clock target, with its internal master clock sourced from BCLK (register 0x01 bit 7). Use GPIO7 BCLK and GPIO8 LRCLK from the ESP32. Keep the legacy MCLK junction position reserved and undriven. Bench-check clock coefficients, ADC and DAC at the chosen audio rates. [Everest ES8311 user guide](https://files.waveshare.com/wiki/common/ES8311.user.Guide.pdf#page=14) A16 polls the charger with its interrupt unconnected. U22 P0–P3 are assigned. P4–P7 and U22 INT are unconnected.
 
 ## A16 I/O placement review
 
@@ -61,7 +63,7 @@ Keep the TCA9534 on the main PCB. Its outputs fit static control signals, and it
 | --- | --- | --- |
 | NFC VEN and IRQ | VEN on U22 P0, IRQ on ESP32 GPIO48 | VEN changes at startup and reset. Native IRQ lets the ESP32 see data-ready without polling the expander. |
 | Flipper rail and isolation enable (GPIO47), LED ring power enable (GPIO21) | Candidates for spare U22 ports | Frees up to two native pins. Verify hardware default-off pull resistors, accessory power sequencing, and a recovery path that can disable a stuck accessory without using its I²C bus. A powered expander can retain its state through a host-only reset. |
-| Daughter LED ring data, audio BCLK/LRCLK/TX/RX and MCLK if needed | ESP32 timed peripherals | WS2812-style data and I²S require hardware timing. |
+| Daughter LED ring data, audio BCLK/LRCLK/TX/RX | ESP32 timed peripherals | WS2812-style data and I²S require hardware timing. |
 | Daughter PTT, ISAC and encoder push | U22 P1, P2 and P3 | Active-low inputs, one polled port read. PTT releases on stale input. Existing junction contacts remain in use. |
 | Daughter encoder A/B | GPIO12/13 | Preserve native quadrature edge capture during I²C contention. |
 | Jack detect and AMP_CTRL | Preserve local hardware mute. Optional expander input for digital status. | The existing detect-to-mute path must respond during host resets and bus faults. |
@@ -70,7 +72,7 @@ Keep the TCA9534 on the main PCB. Its outputs fit static control signals, and it
 | Flipper contacts 6 and 7 | GPIO38 and GPIO4 through U14 | GPIO4 supports ADC input. Verify signal range and loading through the bus switch and ESD clamp. |
 | Charger status and other slow digital status | Possible expander inputs | Check whether monitoring by polling is sufficient. An interrupt-driven requirement needs an assigned interrupt path. |
 
-The three pins released by the A16 button move now serve Flipper AUX/analog, Flipper 1-Wire and the status pixel. Dedicated codec MCLK, if required, still needs a GPIO allocation. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
+The three pins released by the A16 button move now serve Flipper AUX/analog, Flipper 1-Wire and the status pixel. The ES8311 uses BCLK as its internal master clock. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
 
 
 | Bus | Acceptance test |

@@ -75,7 +75,88 @@ uint32_t last_sample{};
 bool have_sample{};
 bool ptt_needs_release{};
 
-void start_button_expander() {
+struct ChargerBattery {
+    i2c_master_dev_handle_t device{};
+    enum class Phase { idle, trigger, status, voltage };
+    Phase phase{Phase::idle};
+    uint32_t cycle_started{};
+    uint32_t conversion_started{};
+    uint32_t last_valid{};
+    unsigned low_samples{};
+    bool charging{};
+    bool low{};
+
+    bool read(uint8_t reg, uint8_t* data, size_t size) const {
+        return i2c_master_transmit_receive(device, &reg, 1, data, size, 5) == ESP_OK;
+    }
+
+    bool poll(uint32_t now) {
+        if (!device) return false;
+        switch (phase) {
+        case Phase::idle: {
+            if (now - cycle_started < 1000) break;
+            cycle_started = now;
+            uint8_t part{};
+            if (read(0x48, &part, 1) && ((part >> 3) & 7) == 3)
+                phase = Phase::trigger;
+            else
+                low_samples = 0;
+            break;
+        }
+        case Phase::trigger: {
+            // ADC enable and one-shot mode. Leave all charge controls alone.
+            const uint8_t command[] = {0x2e, 0xc0};
+            if (i2c_master_transmit(device, command, sizeof(command), 5) == ESP_OK) {
+                conversion_started = now;
+                phase = Phase::status;
+            } else {
+                low_samples = 0;
+                phase = Phase::idle;
+            }
+            break;
+        }
+        case Phase::status: {
+            if (now - conversion_started < 400) break;
+            uint8_t status[3]{};
+            if (!read(0x1c, status, sizeof(status)) || !(status[2] & (1 << 5))) {
+                low_samples = 0;
+                phase = Phase::idle;
+                break;
+            }
+            const auto charge_state = status[0] >> 5;
+            charging = (charge_state >= 1 && charge_state <= 4) || charge_state == 6;
+            phase = Phase::voltage;
+            break;
+        }
+        case Phase::voltage: {
+            phase = Phase::idle;
+            uint8_t bytes[2]{};
+            if (!read(0x3b, bytes, sizeof(bytes))) {
+                low_samples = 0;
+                break;
+            }
+            const int millivolts = (bytes[0] << 8) | bytes[1];
+            if (millivolts < 4000 || millivolts > 9000) {
+                low_samples = 0;
+                break;
+            }
+            last_valid = now;
+            if (charging || millivolts >= 6900) low = false;
+            if (charging || millivolts > 6600) low_samples = 0;
+            else if (low_samples < 3 && ++low_samples == 3) low = true;
+            break;
+        }
+        }
+        if (now - last_valid >= 3000) {
+            low = false;
+        }
+        return low;
+    }
+};
+
+ChargerBattery charger_battery;
+
+void start_a16_i2c() {
     i2c_master_bus_config_t bus_config{};
     bus_config.i2c_port = I2C_NUM_0;
     bus_config.sda_io_num = GPIO_NUM_5;
@@ -83,16 +164,23 @@ void start_button_expander() {
     bus_config.clk_source = I2C_CLK_SRC_DEFAULT;
     bus_config.glitch_ignore_cnt = 7;
     i2c_master_bus_handle_t bus{};
-    auto status = i2c_new_master_bus(&bus_config, &bus);
-    if (status == ESP_OK) {
-        i2c_device_config_t device{};
-        device.dev_addr_length = I2C_ADDR_BIT_LEN_7;
-        device.device_address = 0x20;
-        device.scl_speed_hz = 400000;
-        status = i2c_master_bus_add_device(bus, &device, &button_expander);
-        if (status != ESP_OK) i2c_del_master_bus(bus);
+    const auto status = i2c_new_master_bus(&bus_config, &bus);
+    if (status != ESP_OK) {
+        ESP_LOGW(tag, "A16 I2C bus unavailable (%s)", esp_err_to_name(status));
+        return;
     }
-    if (status != ESP_OK) ESP_LOGW(tag, "A16 button expander unavailable (%s)", esp_err_to_name(status));
+    const auto add_device = [bus](uint16_t address, uint32_t speed,
+                                  i2c_master_dev_handle_t* handle, const char* name) {
+        i2c_device_config_t config{};
+        config.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+        config.device_address = address;
+        config.scl_speed_hz = speed;
+        const auto result = i2c_master_bus_add_device(bus, &config, handle);
+        if (result != ESP_OK) ESP_LOGW(tag, "A16 %s unavailable (%s)", name, esp_err_to_name(result));
+    };
+    add_device(0x20, 400000, &button_expander, "button expander");
+    add_device(0x6b, 100000, &charger_battery.device, "charger");
+    if (!button_expander && !charger_battery.device) i2c_del_master_bus(bus);
 }
 
 void expire_buttons(App& app, uint32_t now) {
@@ -161,7 +249,7 @@ void start_controls() {
     gpio_config_t input{};
     input.pin_bit_mask = (1ULL << encoder_clk) | (1ULL << encoder_dt);
 #ifdef CONFIG_OPENSHD_A16_CONTROLS
-    start_button_expander();
+    start_a16_i2c();
 #else
     input.pin_bit_mask |= (1ULL << ptt) | (1ULL << isac) | (1ULL << encoder_click);
 #endif
@@ -311,11 +399,17 @@ void StatusPixel::start() {
 }
 
 void StatusPixel::draw(const App& app, uint32_t now) {
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+    const bool charger_low = charger_battery.poll(now);
+#endif
     if (!ready_ || now - last_draw_ < 20) return;
     if (now - last_battery_check_ >= 250) {
         last_battery_check_ = now;
         const auto battery = app.battery();
-        const bool low = battery && battery->low();
+        bool low = battery && battery->low();
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+        low = low || charger_low;
+#endif
         if (low && !low_) low_since_ = now;
         low_ = low;
     }

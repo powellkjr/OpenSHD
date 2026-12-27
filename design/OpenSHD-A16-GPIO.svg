@@ -66,7 +66,7 @@
   <text x="56" y="662" class="pin">35–37</text>
   <text x="188" y="662" class="">Octal PSRAM</text>
   <text x="56" y="689" class="pin">MCLK</text>
-  <text x="188" y="689" class="pending">Open pending codec check</text>
+  <text x="188" y="689" class="pending">ES8311 uses BCLK on GPIO7</text>
   <rect x="48" y="699" width="491" height="26" rx="4" fill="#22364a"/>
   <text x="56" y="716" class="pin">J5.7 / J5.17</text>
   <text x="188" y="716" class="pending">GPIO4 analog / GPIO14 1-Wire</text>
@@ -114,7 +114,7 @@
   <text x="723" y="688" class="">LED data / power enable</text>
   <rect x="583" y="701" width="509" height="29" rx="4" fill="#22364a"/>
   <text x="591" y="718" class="pin">11 / 13–16</text>
-  <text x="723" y="718" class="">I²S clocks and data · MCLK open</text>
+  <text x="723" y="718" class="">I²S clocks and data · MCLK undriven</text>
   <text x="36" y="814" class="subtitle">PTT releases after 50 ms without a fresh sample. A fresh released state rearms it.</text>
   <text x="36" y="844" class="subtitle">Confirm Hosyond RGB wiring on GPIO38/48 before using Flipper contact 6 or NFC IRQ.</text>
 </svg>

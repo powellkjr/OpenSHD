@@ -245,7 +245,7 @@ riser,JR1,A16,M50-3901542,MPN:M50-3901542,DNP HOLD,Base,MPN:M50-3901542,CAD retr
 riser,JR2,A16,M50-3901542,MPN:M50-3901542,DNP HOLD,Base,MPN:M50-3901542,CAD retrieval only; identity and fit pending,Unverified
 candidate,J21,A16,MPN unverified,C22436135,DNP HOLD,Base,C22436135,CAD retrieval only; identity and fit pending,Unverified
 candidate,JR1/JR2,A16,MPN unverified,C2689745,DNP HOLD,Base,C2689745,CAD retrieval only; identity and fit pending,Unverified
-main,U21,A16,TPS259470ARPWR,,DNP HOLD,Base,,PD input gate and current limit,SMT
+main,U21,A16,TPS259470ARPWR,C3662799,DNP HOLD,Base,,PD input gate and current limit,SMT
 main,R108,A16,,,DNP HOLD,Base,,56.2k 0.1% 0603 USB power provisional,SMT
 main,R109,A16,,,DNP HOLD,Base,,10k 0.1% 0603 USB power provisional,SMT
 main,R110,A16,,,DNP HOLD,Base,,82k 0.1% 0603 USB power provisional,SMT
@@ -254,7 +254,7 @@ main,R112,A16,,,DNP HOLD,Base,,1.65k 0.1% 0603 USB power provisional,SMT
 main,C201,A16,,,DNP HOLD,Base,,10n 16V 0603 USB power provisional,SMT
 main,R113,A16,,,DNP HOLD,Base,,15.4k 0.1% 0603 USB power provisional,SMT
 main,R114,A16,,,DNP HOLD,Base,,10k 0.1% 0603 USB power provisional,SMT
-main,U9,OSH014,PN7160A1HN/C100E,,HOLD,NFC,,DNP pending validation and sourcing,SMT
+main,U9,OSH014,PN7160A1HN/C100E,C3303788,HOLD,NFC,,DNP pending validation and sourcing,SMT
 main,C230,,,,HOLD,NFC,,DNP pending NFC validation: 4.7u,SMT
 main,C231,,,,HOLD,NFC,,DNP pending NFC validation: 100n VBAT,SMT
 main,C232,,,,HOLD,NFC,,DNP pending NFC validation: 100n VDD_PAD,SMT
@@ -298,9 +298,11 @@ main,C251,,,,HOLD,Status,,100n buffer bypass,SMT
 main,R239,,,,HOLD,Status,,33R data series,SMT
 main,R240,,,,HOLD,Status,,100k data pulldown,SMT
 main,R241,,,,HOLD,Flipper,,4.7k switched 1-Wire pullup,SMT
-main,D13,,PESD3V3L1BA,,HOLD,Flipper,,1-Wire ESD clamp,SMT
-main,D14,,LTST-C190KFKT-TH,C284899,HOLD,Charge indicator,,DNP pending optical and off-state validation,SMT
-main,U24,,TLV76033DBZR,,HOLD,Charge indicator,,Input-powered indicator supply,SMT
+main,D13,,"PESD3V3L1BA,115",C51450,HOLD,Flipper,,1-Wire ESD clamp,SMT
+main,D14,,KPA-3010SECK-J3,C373621,HOLD,Charge indicator,,DNP pending optical and off-state validation,SMT
+main,U24,,TLV76033DBZR,C2683368,HOLD,Charge indicator,,Input-powered indicator supply,SMT
 main,R242,,,,HOLD,Charge indicator,,1k charge LED current limit,SMT
 main,C252,,,,HOLD,Charge indicator,,1u/25V LDO input bypass,SMT
 main,C253,,,,HOLD,Charge indicator,,1u/10V LDO output bypass,SMT
+main,U25,,TMUX1511PWR,C2866750,HOLD,Power telemetry,,Powered-off I2C isolation,SMT
+main,C254,,CL05B104KO5NNNC,C1525,HOLD,Power telemetry,,100n/16V X7R U25 bypass,SMT

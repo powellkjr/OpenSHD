@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="594" viewBox="0 0 1000 594" role="img" aria-labelledby="title desc">
   <title id="title">OpenSHD A16 charge and status indicators</title>
-  <desc id="desc">Conceptual enclosure front view and dimensioned PCB section. The SK6812 pixel is mounted under the PCB with its lens facing the proposed front window below SW4. A separate amber charge window sits beside USB-C.</desc>
+  <desc id="desc">Conceptual enclosure front view and PCB section. The RGB and amber side-emitting LEDs sit beneath the PCB and face adjacent front windows below SW4.</desc>
   <defs>
     <linearGradient id="shell" x2="0" y2="1">
       <stop stop-color="#334658"/><stop offset="1" stop-color="#182633"/>
@@ -38,10 +38,10 @@
   <rect x="266" y="283" width="38" height="26" rx="4" fill="#a2adb3"/>
   <path d="M273 289v14m6-14v14m6-14v14m6-14v14m6-14v14" stroke="#687882"/>
   <circle cx="417" cy="302" r="23" fill="#0a1119" stroke="#a4b7c3" stroke-width="4"/>
-  <ellipse cx="91" cy="335" rx="27" ry="19" fill="url(#amber)"/>
-  <circle cx="91" cy="335" r="5" fill="#ffb74c" stroke="#ffdc9c"/>
-  <path d="M91 341v86h26" stroke="#ffb74c" stroke-dasharray="4 5" fill="none"/>
-  <text x="119" y="432" fill="#ffda9b">Charge window</text>
+  <ellipse cx="235" cy="350" rx="35" ry="25" fill="url(#amber)"/>
+  <rect x="213" y="344" width="44" height="12" rx="5" fill="#ffb74c" stroke="#ffdc9c"/>
+  <path d="M235 358v68h-31" stroke="#ffb74c" stroke-dasharray="4 5" fill="none"/>
+  <text x="76" y="432" fill="#ffda9b">Charge window</text>
   <ellipse cx="294" cy="350" rx="55" ry="31" fill="url(#glow)"/>
   <rect x="272" y="344" width="44" height="12" rx="5" fill="#8ffff2" stroke="#cbfffa"/>
   <text x="135" y="380" class="sub">USB-C</text>
@@ -69,5 +69,5 @@
   <text x="751" y="420" class="dim">≈0.86 mm to nominal floor</text>
   <text x="591" y="476" class="sub">Shell opening and light-pipe fit pending.</text>
 
-  <text x="35" y="558" class="sub">Proposed windows. D14 amber beside USB-C · D12 RGB directly below SW4.</text>
+  <text x="35" y="558" class="sub">Proposed windows. D14 amber toward USB-C · D12 RGB below SW4 · 5.4 mm between LED centers.</text>
 </svg>

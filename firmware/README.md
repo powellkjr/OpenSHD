@@ -42,7 +42,7 @@ idf_build -B build-a16 -D SDKCONFIG=sdkconfig.a16 \
   -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.a16' build
 ```
 
-The A16 GPIO15 pixel uses orange for active PTT transmit and cyan for incoming radio. A reported low battery (15% or less while discharging) overlays a red double pulse every five seconds. The physical battery telemetry provider remains an integration point. USB and Flipper traffic indicators can be driven by their future application data adapters. The amber USB-C charge light is driven by the charger and needs no firmware.
+The A16 GPIO15 pixel uses orange for active PTT transmit and cyan for incoming radio. It overlays a red double pulse every five seconds after three consecutive BQ25798 readings at or below 6.60 V while the charger is inactive. The warning clears at 6.90 V, during active charging, or after three seconds without a valid reading. These are provisional 2S pack-voltage thresholds for the status LED. Spoken battery percentage still needs a fuel gauge. USB and Flipper traffic indicators can be driven by their future application data adapters. The amber USB-C charge light is driven by the charger and needs no firmware.
 
 ## Run the simulator
 
