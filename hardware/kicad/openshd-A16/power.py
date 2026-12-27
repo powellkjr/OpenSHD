@@ -18,7 +18,7 @@ def block(ref,value,x,y,names,nets):
     w=17.78 if n>1 else 5.08
     h=n*2.54
     ident='A16:'+ref
-    footprint = {'U21':'A16:TI_RPW0010A','U20':'A16:HUSB238_DFN10_EP','U4':'A16:TI_RQM0029A'}.get(ref,'')
+    footprint = {'U21':'A16:TI_RPW0010A','U20':'A16:HUSB238_DFN10_EP','U4':'A16:TI_RQM0029A','U24':'Package_TO_SOT_SMD:SOT-23','D14':'LED_SMD:LED_0603_1608Metric'}.get(ref,'')
     fields=lambda a,b: f'''(property "Reference" "{ref}" (at {a} {b} 0) {font})
 (property "Value" "{value}" (at {a} {b-2.54} 0) {font})'''
     if footprint:
@@ -71,7 +71,17 @@ for i,(ref,value,_,_,a,b) in enumerate(usb.NETWORK):
 block('X3','USB isolation / ESP32-S3',76.2,182.88,'DP DM IO19 IO20','USB_DP USB_DM ESP_DM_HOLD ESP_DP_HOLD')
 block('U4','BQ25798RQMR',228.6,91.44,
 'STAT VBUS VBUS BTST1 REGN D+ D- VAC2 VAC1 ACDRV2 ACDRV1 QON CE_N SCL SDA TS ILIM_HIZ BATP BTST2 PROG INT BAT BAT SDRV SYS SW2 GND SW1 PMID',
-'- VBUS_SAFE VBUS_SAFE BTST1 REGN - - VBUS_SAFE VBUS_SAFE GND GND - GND CHG_SCL CHG_SDA TS CHG_ILIM BATP BTST2 PROG - PACK_P PACK_P SDRV BUCK_IN SW2_CH GND SW1_CH PMID')
+'CHG_STAT VBUS_SAFE VBUS_SAFE BTST1 REGN - - VBUS_SAFE VBUS_SAFE GND GND - GND CHG_SCL CHG_SDA TS CHG_ILIM BATP BTST2 PROG - PACK_P PACK_P SDRV BUCK_IN SW2_CH GND SW1_CH PMID')
+note(425,245,'05    Input-powered charging indicator',2)
+block('U24','TLV76033DBZR',480.06,270.51,'OUT IN GND','CHG_LED_3V3 VBUS_SAFE GND')
+bank_parts = [
+    ('C252','1u/25V','~ ~','VBUS_SAFE GND'),
+    ('C253','1u/10V','~ ~','CHG_LED_3V3 GND'),
+    ('R242','1k','~ ~','CHG_LED_3V3 CHG_LED_A'),
+    ('D14','LTST-C190KFKT-TH amber','K A','CHG_STAT CHG_LED_A'),
+]
+for i,(ref,value,names,signals) in enumerate(bank_parts):
+    block(ref,value,480.06,292.1+i*15.24,names,signals)
 block('X4','Protected 2S interface / HOLD',228.6,154.94,'P+ P- NTC NTC_RET','PACK_P GND TS GND')
 block('X5','I2C isolation / HOLD',228.6,182.88,'SCL SDA HOST_SCL HOST_SDA','CHG_SCL CHG_SDA SCL6 SDA5')
 block('U5','AP63301WU-7',381,66.04,'FB EN VIN GND SW BST','BUCK_FB BUCK_EN BUCK_IN GND BUCK_SW BUCK_BST')

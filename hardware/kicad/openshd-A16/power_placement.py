@@ -171,4 +171,32 @@ def place_power(s):
                           '${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/'+name+'.step',net))
     pos=s.find('\n\t(footprint')
     s=s[:pos]+'\n'+'\n'.join(new)+s[pos:]
-    return s.rstrip()[:-1]+'\n'+'\n'.join(output)+'\n)\n'
+    return connect_charge_stat(s.rstrip()[:-1]+'\n'+'\n'.join(output)+'\n)\n')
+
+def connect_charge_stat(board):
+    """Expose both lands of the BQ25798 STAT pin to the indicator circuit."""
+    nets = {name: int(index) for index, name in
+            re.findall(r'\(net (\d+) "([^"]+)"\)', board)}
+    added = []
+
+    def net(signal):
+        name = '/GND' if signal == 'GND' else '/Power/' + signal
+        if name not in nets:
+            nets[name] = max(nets.values()) + 1
+            added.append(f'\t(net {nets[name]} "{name}")')
+        return f'(net {nets[name]} "{name}")'
+
+    def charger(match):
+        block = match[0]
+        updated, count = re.subn(
+            r'(\(pad "1" smd rect [^\n]+) \)',
+            lambda pad: f'{pad[1]} {net("CHG_STAT")})', block,
+        )
+        assert count == 2, count
+        return updated
+
+    board, count = re.subn(r'\(footprint "A16:TI_RQM0029A".*?\n(?=\(footprint|\))',
+                          charger, board, flags=re.S)
+    assert count == 1
+    pos = board.index('\n\t(footprint')
+    return board[:pos] + '\n' + '\n'.join(added) + board[pos:]

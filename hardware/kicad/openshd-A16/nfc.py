@@ -1,4 +1,4 @@
-"""Generate the A16 PN7160 schematic and apply its unrouted PCB study."""
+"""Generate the A16 NFC and host peripheral fit study."""
 from pathlib import Path
 from textwrap import indent
 import os
@@ -76,6 +76,22 @@ EXPANDER_PINS = [
 C = 'Capacitor_SMD:C_0402_1005Metric'
 R = 'Resistor_SMD:R_0402_1005Metric'
 L = 'Inductor_SMD:L_0603_1608Metric'
+STATUS_PARTS = [
+    ('D12', 'SK6812SIDE-A-S', 'A16:SK6812SIDE-A-S', 140.2, 11,
+     [('DIN', 'STATUS_LED_IN'), ('VDD', 'SYS_5V'), ('DOUT', '-'), ('GND', 'GND')]),
+    ('U23', 'SN74AHCT1G125DBVR', 'Package_TO_SOT_SMD:SOT-23-5', 140.2, 20.3,
+     [('OE_N', 'GND'), ('A', 'STATUS_LED15'), ('GND', 'GND'), ('Y', 'STATUS_LED_5V'), ('VCC', 'SYS_5V')]),
+]
+CHARGE_PARTS = [
+    ('U24', 'TLV76033DBZR', 'Package_TO_SOT_SMD:SOT-23', 122, 18,
+     'CHG_LED_3V3 VBUS_SAFE GND'),
+    ('D14', 'LTST-C190KFKT-TH amber', 'LED_SMD:LED_0603_1608Metric', 123, 11.5,
+     'CHG_STAT CHG_LED_A'),
+    ('R242', '1k', 'Resistor_SMD:R_0603_1608Metric', 123, 14,
+     'CHG_LED_3V3 CHG_LED_A'),
+    ('C252', '1u/25V', 'Capacitor_SMD:C_0603_1608Metric', 125.5, 18, 'VBUS_SAFE GND'),
+    ('C253', '1u/10V', 'Capacitor_SMD:C_0603_1608Metric', 118.5, 18, 'CHG_LED_3V3 GND'),
+]
 TP = 'TestPoint:TestPoint_Pad_D1.0mm'
 # ref, value, footprint, PCB X/Y, nets in pad order. RF values are deliberately open.
 ROWS = [
@@ -113,6 +129,12 @@ ROWS = [
     ('R236', '10k PTT pullup', R, 157.2, 99, '3V3 PTT_BTN'),
     ('R237', '10k ISAC pullup', R, 157.2, 101, '3V3 ISAC_BTN'),
     ('R238', '10k encoder push pullup', R, 157.2, 103, '3V3 ENC_PUSH'),
+    ('C250', '100n LED bypass', C, 144.2, 11.5, 'SYS_5V GND'),
+    ('C251', '100n buffer bypass', C, 143.8, 20.3, 'SYS_5V GND'),
+    ('R239', '33R LED data', R, 140.2, 13.2, 'STATUS_LED_5V STATUS_LED_IN'),
+    ('R240', '100k LED data pulldown', R, 136.7, 20.3, 'STATUS_LED15 GND'),
+    ('R241', '4.7k 1-Wire pullup', R, 171, 150.5, 'F3V3 F_1WIRE'),
+    ('D13', 'PESD3V3L1BA', 'Diode_SMD:D_SOD-323', 170.8, 153, 'F_1WIRE GND'),
     ('C239', '100n expander bypass', C, 157.2, 97, '3V3 GND'),
 ]
 
@@ -136,7 +158,7 @@ def place_nfc(board):
     assert removed == {'U9', 'R19', 'Y1', 'C33', 'C34', 'C35', 'C36', 'C37',
                        'C38', 'C39', 'C40', 'C41', 'C92', 'C93'}
     board = re.sub(r'\n\t\(net \d+ "/(?:NFC/[^"]*|NFC_CS)"\)', '', board)
-    return assign_host(append_nfc(rename_buttons(board)))
+    return assign_accessories(assign_host(append_nfc(rename_buttons(board))))
 
 
 def append_nfc(board):
@@ -148,7 +170,12 @@ def append_nfc(board):
     def net(signal):
         if signal == '-':
             return ''
-        name = '/' + signal if signal in {'3V3', 'GND', 'SDA5', 'SCL6', 'NFC_IRQ', 'NFC_VEN', 'NFC_DWL', *BUTTON_NETS.values()} else '/NFC/' + signal
+        if signal == 'F_1WIRE':
+            name = '/Flipper/F_1WIRE'
+        elif signal in {'CHG_LED_3V3', 'CHG_LED_A', 'CHG_STAT', 'VBUS_SAFE'}:
+            name = '/Power/' + signal
+        else:
+            name = '/' + signal if signal in {'3V3', 'GND', 'SDA5', 'SCL6', 'NFC_IRQ', 'NFC_VEN', 'NFC_DWL', 'SYS_5V', 'F3V3', 'STATUS_LED15', 'STATUS_LED_5V', 'STATUS_LED_IN', *BUTTON_NETS.values()} else '/NFC/' + signal
         if name not in nets:
             nets[name] = max(nets.values()) + 1
             added.append(f'\t(net {nets[name]} "{name}")')
@@ -156,7 +183,8 @@ def append_nfc(board):
 
     def footprint(ref, value, ident, x, y, signals):
         group, name = ident.split(':')
-        source = (library / (group + '.pretty') / (name + '.kicad_mod')).read_text(encoding='utf-8')
+        folder = ROOT / 'A16.pretty' if group == 'A16' else library / (group + '.pretty')
+        source = (folder / (name + '.kicad_mod')).read_text(encoding='utf-8')
         source = re.sub(r'^\(footprint "[^"]+"', f'(footprint "{ident}"', source)
         source = source.replace('(layer "F.Cu")', f'(layer "F.Cu") (at {x} {y})', 1)
         source = source.replace('(property "Reference" "REF**"', f'(property "Reference" "{ref}"', 1)
@@ -180,7 +208,9 @@ def append_nfc(board):
                   [signal for _, signal in EXPANDER_PINS]),
     ]
     output.extend(footprint(ref, value, ident, x, y, signals.split())
-                  for ref, value, ident, x, y, signals in ROWS)
+                  for ref, value, ident, x, y, signals in ROWS + CHARGE_PARTS)
+    output.extend(footprint(ref, value, ident, x, y, [signal for _, signal in pins])
+                  for ref, value, ident, x, y, pins in STATUS_PARTS)
     pos = board.index('\n\t(footprint')
     board = board[:pos] + '\n' + '\n'.join(added) + board[pos:]
     board = board.rstrip()[:-1] + '\n' + '\n'.join(output) + '\n)\n'
@@ -196,9 +226,9 @@ def place_on_underside(board):
     """Flip in KiCad so pad numbering, model transforms and layers agree."""
     import pcbnew
 
-    refs = {'U9', 'U22', *(row[0] for row in ROWS)}
+    refs = {'U9', 'U22', *(row[0] for row in ROWS + STATUS_PARTS + CHARGE_PARTS)}
     nets = {name: index for index, name in
-            re.findall(r'^\t\(net (\d+) "([^"]+)"\)', board, re.M)}
+            re.findall(r'^\t?\(net (\d+) "([^"]+)"\)', board, re.M)}
     build = ROOT / 'build'
     build.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=build) as work:
@@ -209,6 +239,8 @@ def place_on_underside(board):
         assert len(selected) == len(refs)
         for fp in selected:
             fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            if fp.GetReference() == 'D12':
+                fp.SetOrientationDegrees(fp.GetOrientationDegrees() + 180)
         if not pcbnew.SaveBoard(str(path), layout):
             raise RuntimeError('KiCad could not save the underside placement')
         library = path.read_text(encoding='utf-8')
@@ -269,6 +301,39 @@ def assign_host(board):
     return re.sub(r'[ \t]+(?=\n)', '', board)
 
 
+def assign_accessories(board):
+    connections = {
+        'J1': {4: 'FLIP_AUX4', 8: 'STATUS_LED15', 20: 'FLIP_1WIRE14'},
+        'J5': {7: 'F_AUX4'},
+        'U14': {7: 'F_AUX4', 13: 'FLIP_AUX4'},
+        'D10': {3: 'F_AUX4'},
+        'U15': {5: 'F_1WIRE', 15: 'FLIP_1WIRE14'},
+    }
+    names = {'F_1WIRE': '/Flipper/F_1WIRE'}
+    nets = {name: int(index) for index, name in
+            re.findall(r'^\t?\(net (\d+) "([^"]+)"\)', board, re.M)}
+    added = []
+    for signal in ('FLIP_AUX4', 'F_AUX4', 'FLIP_1WIRE14'):
+        name = '/' + signal
+        if name not in nets:
+            nets[name] = max(nets.values()) + 1
+            added.append(f'\t(net {nets[name]} "{name}")')
+
+    def update(match):
+        block = match[0]
+        for pin, signal in connections.get(footprint_ref(block), {}).items():
+            name = names.get(signal, '/' + signal)
+            def connect(pad):
+                original = re.sub(r'\s*\(net \d+ "[^"]+"\)', '', pad[0])
+                return original[:-1].rstrip() + f'\n\t\t\t(net {nets[name]} "{name}")\n\t\t)'
+            block, count = re.subn(r'\(pad "' + str(pin) + r'" .*?\n\t\t\)', connect, block, flags=re.S)
+            assert count == 1, (footprint_ref(block), pin)
+        return block
+
+    pos = board.index('\n\t(footprint')
+    return FOOTPRINT_BLOCK.sub(update, board[:pos] + '\n' + '\n'.join(added) + board[pos:])
+
+
 def write_schematic():
     font = '(effects (font (size 1.27 1.27)))'
     hidden = '(effects (font (size 1 1)) (hide yes))'
@@ -292,7 +357,7 @@ def write_schematic():
             identity = uid(f'{ref}/label/{number}')
             if signal == '-':
                 items.append(f'(no_connect (at {at}) (uuid "{identity}"))')
-            elif signal in {'SDA5', 'SCL6'}:
+            elif signal in {'SDA5', 'SCL6', 'F3V3'}:
                 items.append(f'(global_label "{signal}" (shape bidirectional) (at {at} {180-angle}) '
                              f'(effects (font (size 1 1)) (justify right)) (uuid "{identity}"))')
             else:
@@ -321,10 +386,22 @@ def write_schematic():
         y = 45.72 + 17.78 * (i % 10)
         if i > 31:
             x, y = 335.28, 165.1 + 17.78 * (i - 32)
+        if ref in {'C250','C251','R239','R240','R241','D13'}:
+            x, y = 474.98, 43.18 + 17.78 * ['C250','C251','R239','R240','R241','D13'].index(ref)
         part(ref, value, footprint, x, y,
              [('~', signal) for signal in signals.split()])
     part('J3', 'Hosyond host / NFC lands', '', 335.28, 76.2,
          [('GPIO48', 'NFC_IRQ', 16)])
+    for index, (ref, value, footprint, _, _, pins) in enumerate(STATUS_PARTS):
+        part(ref, value, footprint, 403.86, 53.34 + 30.48 * index, pins)
+    part('J1', 'Hosyond wiring', '', 403.86, 116.84,
+         [('GPIO4', 'FLIP_AUX4', 4), ('GPIO15', 'STATUS_LED15', 8), ('GPIO14', 'FLIP_1WIRE14', 20)])
+    part('U14', 'Flipper analog switch channel', '', 403.86, 147.32,
+         [('1A3', 'FLIP_AUX4', 13), ('1B3', 'F_AUX4', 7)])
+    part('U15', 'Flipper 1-Wire switch channel', '', 403.86, 172.72,
+         [('2A3', 'FLIP_1WIRE14', 15), ('2B3', 'F_1WIRE', 5)])
+    part('J5', 'Flipper contact 7', '', 403.86, 198.12, [('PC3', 'F_AUX4', 7)])
+    part('J6', 'Flipper contact 17', '', 474.98, 198.12, [('PB14', 'F_1WIRE', 9)])
     note = 'A16 PN7160 I2C | HOLD / DNP | Coil and RF values pending impedance measurement'
     items.append(f'(text "{note}" (at 17.78 17.78 0) (effects (font (size 2 2)) (justify left)) '
                  f'(uuid "{uid("heading")}"))')
@@ -333,7 +410,7 @@ def write_schematic():
         + '\n'.join(symbol.replace('symbol "A16_NFC:', 'symbol "', 1) for symbol in libraries)
         + '\n)\n', encoding='utf-8')
     (ROOT / 'NFC.kicad_sch').write_text(
-        f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid("root")}") (paper "A3")\n'
+        f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid("root")}") (paper "A2")\n'
         + '(lib_symbols\n' + '\n'.join(libraries) + '\n)\n' + '\n'.join(items)
         + '\n(sheet_instances (path "/" (page "1")))\n)\n', encoding='utf-8')
 

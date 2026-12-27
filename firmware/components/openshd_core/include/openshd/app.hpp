@@ -32,6 +32,7 @@ struct Speech {
 struct BatteryState {
     unsigned percent;
     bool charging;
+    bool low() const { return percent <= 15 && !charging; }
 };
 
 struct Battery {

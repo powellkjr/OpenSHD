@@ -5,6 +5,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "openshd/app.hpp"
+#include "sdkconfig.h"
 
 namespace openshd::board {
 
@@ -23,6 +24,24 @@ constexpr gpio_num_t sd_cs = GPIO_NUM_42;
 void start_controls();
 void poll_controls(App& app, uint32_t now);
 bool mount_voice_pack(App& app);
+
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+class StatusPixel {
+public:
+    void start();
+    void draw(const App& app, uint32_t now);
+
+private:
+    rmt_channel_handle_t channel_{};
+    rmt_encoder_handle_t encoder_{};
+    std::optional<std::array<uint8_t, 3>> frame_;
+    uint32_t last_draw_{};
+    uint32_t last_battery_check_{};
+    uint32_t low_since_{};
+    bool low_{};
+    bool ready_{};
+};
+#endif
 
 class Ring {
 public:

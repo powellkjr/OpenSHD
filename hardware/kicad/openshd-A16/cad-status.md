@@ -86,3 +86,11 @@ Both final KiCad exports import into FreeCAD as valid geometry. KiCad reported s
 | A16-assembly.step | `0e7b4fb973ecb7b9972539c61ce51529a53dc0ef315375ca223a04d9d719a1f2` |
 
 The CAD exports above predate the B.Cu PN7160 and TCA9534 placements. Main PCB DRC finds no placement conflicts involving the NFC footprints. Confirm the underside component clearance in the next case fit export. Coil geometry and ferrite are deferred to routing.
+
+## SW4 status LED fit
+
+[![Proposed status LED beneath SW4 with front and section views](status-led.svg)](status-led.svg)
+
+D12 is centered at PCB X140.20, Y11.00 mm. Its lens faces the Y9.50 mm board edge, with 0.65 mm nominal setback using the maximum 1.70 mm body depth. The [OPSCO dimension and land drawings](https://datasheet.lcsc.com/datasheet/pdf/138728e42f83d0a5f7461ae6eb415d7f.pdf?productCode=C5378737#page=4) give a maximum 4.10 × 1.70 × 2.05 mm body. A FreeCAD envelope check against the local A16 assembly STEP found zero intersection and 2.54 mm to the nearest local non-substrate solid. The 2.05 mm height plus the modeled 0.085 mm seat offset leaves about 0.86 mm against the documented 3 mm nominal floor gap. The available STEP covers the assembly without the shell. Confirm the actual shell floor, wall, window, tolerances and switch travel before release.
+
+D14, the amber charge LED, is on B.Cu at X123.00, Y11.50 mm beside USB-C. The updated mockup shows a proposed separate light-pipe window. KiCad checks the footprint fit. The final shell, light path, and visibility with the USB plug installed still need validation.

@@ -358,7 +358,7 @@ bool App::accessory_present() const {
 
 void App::battery_changed() {
     const auto state = battery();
-    const bool low = state && state->percent <= 15 && !state->charging;
+    const bool low = state && state->low();
     if (low && !battery_low_) {
         cue(Cue::low_battery, "Battery low. " + std::to_string(state->percent) + " percent remaining.",
             VoicePhrase::battery_low(state->percent), Priority::alert);

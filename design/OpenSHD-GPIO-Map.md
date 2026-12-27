@@ -19,7 +19,8 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Encoder CLK | 12 | In bench sketch |
 | Encoder DT | 13 | In bench sketch |
 | Encoder click | U22 P3 | A16 via J21.28. Bench GPIO14. |
-| A16 available native GPIOs | 4 / 14 / 15 | Released by the three button moves. |
+| A16 board status RGB data | 15 | Main PCB D12 through U23 level shifter. |
+| A16 amber charge indicator | — | D14 uses BQ25798 STAT with input-derived power. |
 | LED ring data | 11 | In bench sketch |
 | LED power enable | 21 | Production proposal |
 | Shared SD/Flipper SPI SCK | 39 | SD in bench sketch · Flipper share proposed |
@@ -31,10 +32,10 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Flipper UART RX | 2 | Production proposal |
 | Flipper power enable | 47 | Production proposal |
 | Flipper pin 6 | 38 | Restored through U14. Verify onboard RGB wiring. |
-| Flipper pin 7 | — | A16 contact disconnected. GPIO48 goes to NFC IRQ. |
+| Flipper pin 7 | 4 | ADC-capable input via U14 and D10. Verify usable analog range. |
 | Flipper pin 10 | 17 | Production proposal |
 | Flipper pin 12 | 18 | Production proposal |
-| Flipper pin 17 | TBD | Unassigned |
+| Flipper pin 17 | 14 | 3.3 V 1-Wire through U15, with switched pull-up and ESD protection. |
 | A15 NFC SPI SCK / MOSI / MISO | 39 / 40 / 41 | Historical A15 assignment |
 | A16 PN7160 I²C SDA / SCL | 5 / 6 | Shared host I²C bus |
 | A16 PN7160 VEN | TCA9534 P0 | Expander at 0x20 on GPIO5/6. VEN pulldown holds reset at cold startup. |
@@ -46,7 +47,7 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 
 ## Routing blockers
 
-A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. Flipper contacts 7 and 17 are unassigned. Verify the carrier pin markings. Revisions of the ESP32-S3 DevKitC reference put the RGB LED on GPIO48 or GPIO38. If the installed Hosyond connects its RGB LED to GPIO38 or GPIO48, isolate the LED data connection and disable its firmware driver before accessory and NFC bring-up. [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. GPIO4 and GPIO14 now serve Flipper contacts 7 and 17. Verify the carrier pin markings. Revisions of the ESP32-S3 DevKitC reference put the RGB LED on GPIO48 or GPIO38. If the installed Hosyond connects its RGB LED to GPIO38 or GPIO48, isolate the LED data connection and disable its firmware driver before accessory and NFC bring-up. [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 
 Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Check the actual 44-pin carrier against the [Espressif reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html). The [board constants](../firmware/main/board.hpp) retain direct GPIO buttons for the bench. A16 builds select the expander profile. The [simulator shortcuts](../firmware/main/board.cpp) on 1, 2 and 16 conflict with expansion if enabled on physical hardware.
 
@@ -66,10 +67,10 @@ Keep the TCA9534 on the main PCB. Its outputs fit static control signals, and it
 | Jack detect and AMP_CTRL | Preserve local hardware mute. Optional expander input for digital status. | The existing detect-to-mute path must respond during host resets and bus faults. |
 | Daughter I²C, headset analog, power and ground | Dedicated existing connections | The expander shares SDA/SCL. It handles digital I/O only. |
 | Flipper SPI, chip select, UART, SWCLK/SWDIO and 1-Wire | Native if supported | Clocked protocols, transaction timing and direction control rely on ESP32 peripherals or native pins. |
-| Flipper contacts 6 and 7 | 6 on GPIO38 through U14. 7 remains open. | An expander can support a deliberately limited digital-only auxiliary mode. It cannot provide the analog function of contact 7. GPIO21/47 freed by enable moves would also be digital-only candidates. Preserve isolation for externally driven signals. |
+| Flipper contacts 6 and 7 | GPIO38 and GPIO4 through U14 | GPIO4 supports ADC input. Verify signal range and loading through the bus switch and ESD clamp. |
 | Charger status and other slow digital status | Possible expander inputs | Check whether monitoring by polling is sufficient. An interrupt-driven requirement needs an assigned interrupt path. |
 
-GPIO4, GPIO14 and GPIO15 are available after the button move. Allocate them against the codec MCLK and Flipper accessory requirements. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
+The three pins released by the A16 button move now serve Flipper AUX/analog, Flipper 1-Wire and the status pixel. Dedicated codec MCLK, if required, still needs a GPIO allocation. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
 
 
 | Bus | Acceptance test |
@@ -91,7 +92,7 @@ Use the exact 8+10-pin mating geometry and original external pin numbering. Fit 
 | 4 | PA4 / SPI CS | GPIO16 |
 | 5 | PB3 / SCK | GPIO39 |
 | 6 | PB2 auxiliary | GPIO38 through U14 |
-| 7 | PC3 auxiliary/analog | Disconnected on A16 |
+| 7 | PC3 auxiliary/analog | GPIO4 through U14 |
 | 8 | GND | GND |
 | 9 | 3.3 V supply | Protected switched 3.3 V |
 | 10 | PA14 / SWCLK | GPIO17 |
@@ -101,7 +102,7 @@ Use the exact 8+10-pin mating geometry and original external pin numbering. Fit 
 | 14 | PB7 / UART RX | GPIO2 |
 | 15 | PC1 / I2C SDA | GPIO5 |
 | 16 | PC0 / I2C SCL | GPIO6 |
-| 17 | PB14 / 1-Wire | TBD |
+| 17 | PB14 / 1-Wire | GPIO14 through U15 |
 | 18 | GND | GND |
 
-A16 leaves contacts 7 and 17 open. Use a distinct chip select for SD and Flipper SPI. Verify that deselected devices release MISO and that SD starts in SPI mode. Include default-off current-limited accessory supplies, signal protection, and isolation where needed to contain external bus faults and backfeed. Fit checks still need to resolve fully seated interference at the nose.
+A16 assigns all Flipper contacts. Qualify accessory protocols, including 1-Wire timing and open-drain behavior. Use a distinct chip select for SD and Flipper SPI. Verify that deselected devices release MISO and that SD starts in SPI mode. Include default-off current-limited accessory supplies, signal protection, and isolation where needed to contain external bus faults and backfeed. Fit checks still need to resolve fully seated interference at the nose.

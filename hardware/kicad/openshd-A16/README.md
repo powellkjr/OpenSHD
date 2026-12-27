@@ -14,6 +14,14 @@ The 58.5 × 30.75 mm all-layer keepout reserves the B.Cu etched coil area. The m
 
 J21 contacts 23, 25 and 28 carry active-low PTT, ISAC and encoder push to U22 P1, P2 and P3. Each input has a 10 kΩ pull-up to 3.3 V on the main PCB. The panel and breakaway card retain the same contact assignments. Encoder A/B still use GPIO12/13. GPIO4, GPIO15 and GPIO14 are free on A16. [GPIO map](../../../design/OpenSHD-GPIO-Map.md) · [A16 firmware profile](../../../firmware/README.md#install-and-build)
 
+## Board status LED and Flipper
+
+D12 is an OPSCO SK6812SIDE-A-S (C5378737) on B.Cu below SW4. GPIO15 drives the pixel through U23, a 5 V AHCT buffer. The LED uses switched system 5 V independently of the ring enable. A16 firmware shows steady orange during PTT transmit, cyan during receive, and a red double blink every five seconds while reported battery is low. The low-battery indicator needs a physical battery telemetry provider. [Switch and LED fit mockup](status-led.svg)
+
+Flipper contact 7 reaches GPIO4 via U14, with D10 protection restored. Contact 17 reaches GPIO14 via U15 and has a pull-up to switched F3V3 and local ESD protection. Test the analog transfer range and open-drain 1-Wire operation through the switch before release. Dedicated MCLK still needs a GPIO if the codec configuration requires one.
+
+D14 is a [Lite-On LTST-C190KFKT-TH](https://jlcpcb.com/partdetail/LiteOn-LTST_C190KFKTTH/C284899) amber 0603 beside USB-C. A TLV76033 derives a separate 3.3 V indicator rail from protected charger input VBUS_SAFE. U4 STAT sinks the LED current, so charge indication works with SW4 off and consumes no ESP32 pin. Solid indicates charging, 1 Hz blink indicates charge suspension, and dark can mean complete, disabled or no source. The LED faces a proposed light pipe in the shell. [TI charge status](https://www.ti.com/lit/ds/symlink/bq25798.pdf#page=48)
+
 ## Headset detection
 
 J8 is G-Switch PJ-393-8P (C5155561), with CTIA pins 1=MIC_BIAS, 2=GND, 3=HP_R, 4=HP_L. The normally closed 2–6 pair grounds JACK_SENSE when empty. R39 pulls it to 3.3 V when the plug opens the pair. The pin-compatible TI SN74LVC1G14DBVR (C7835) replaces U19 and inverts JACK_SENSE for AMP_CTRL. Both parts remain DNP HOLD until continuity on an actual CTIA plug and amplifier muting are verified. Check the revised port and battery positions in the shell. [Main study](Headset-main.kicad_sch) · [Panel study](Headset-panel.kicad_sch) · [Generator](headset.py)
@@ -48,7 +56,7 @@ Use [assemble.py](assemble.py) and [CAD status](cad-status.md) for the later A16
 
 | Study | DRC results | Unconnected |
 |---|---|---:|
-| Main | 30 socket hole clearance errors, 8 hole spacing warnings, 11 inherited copper clearances, 92 library warnings | 407 |
+| Main | 30 socket hole clearance errors, 8 hole spacing warnings, 11 inherited copper clearances, 93 library warnings | 439 |
 | Daughter and card | 30 socket hole clearance errors, 8 hole spacing warnings, 55 library warnings | 408 |
 
 The card has its own JR_ nets. All four 30-position patterns match the [logical map](../openshd-A15/stack.csv) after folding the headers. Physical continuity, polarity, MCLK_TBD, voltage drop and simultaneous load remain open. Each contact is rated 1 A. Three parallel 5 V contacts leave no derating at 3 A even with perfect sharing.

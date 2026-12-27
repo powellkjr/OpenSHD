@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="594" viewBox="0 0 1000 594" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSHD A16 charge and status indicators</title>
+  <desc id="desc">Conceptual enclosure front view and dimensioned PCB section. The SK6812 pixel is mounted under the PCB with its lens facing the proposed front window below SW4. A separate amber charge window sits beside USB-C.</desc>
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#334658"/><stop offset="1" stop-color="#182633"/>
+    </linearGradient>
+    <radialGradient id="amber">
+      <stop stop-color="#ffb74c" stop-opacity=".7"/><stop offset="1" stop-color="#ffb74c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#66fff1" stop-opacity=".58"/><stop offset="1" stop-color="#55fff1" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#91d9ff"/>
+    </marker>
+    <style>
+      text {font:16px system-ui,sans-serif;fill:#edf4f9}
+      .title {font-size:32px;font-weight:700}
+      .head {font-size:21px;font-weight:650}
+      .sub {fill:#acbfd1}
+      .dim {fill:#91d9ff;font-size:14px}
+      .wire {stroke:#91d9ff;stroke-width:1.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1000" height="594" fill="#101a27"/>
+  <text x="34" y="53" class="title">Charge and status indicators</text>
+  <text x="35" y="81" class="sub">OpenSHD A16 · proposed case window and nominal PCB fit</text>
+
+  <rect x="34" y="111" width="514" height="407" rx="15" fill="#1b2b3d" stroke="#38516b"/>
+  <text x="57" y="148" class="head">Front view</text>
+  <text x="57" y="175" class="sub">View toward the switch and connector edge</text>
+  <rect x="65" y="218" width="452" height="195" rx="24" fill="url(#shell)" stroke="#627e92" stroke-width="2"/>
+  <path d="M83 244 H500" stroke="#7a91a5" opacity=".6"/>
+  <rect x="116" y="284" width="99" height="34" rx="13" fill="#101923" stroke="#a4b7c3" stroke-width="3"/>
+  <rect x="133" y="296" width="65" height="10" rx="4" fill="#657f97"/>
+  <rect x="249" y="278" width="89" height="36" rx="7" fill="#0b1320" stroke="#819aaf"/>
+  <rect x="266" y="283" width="38" height="26" rx="4" fill="#a2adb3"/>
+  <path d="M273 289v14m6-14v14m6-14v14m6-14v14m6-14v14" stroke="#687882"/>
+  <circle cx="417" cy="302" r="23" fill="#0a1119" stroke="#a4b7c3" stroke-width="4"/>
+  <ellipse cx="91" cy="335" rx="27" ry="19" fill="url(#amber)"/>
+  <circle cx="91" cy="335" r="5" fill="#ffb74c" stroke="#ffdc9c"/>
+  <path d="M91 341v86h26" stroke="#ffb74c" stroke-dasharray="4 5" fill="none"/>
+  <text x="119" y="432" fill="#ffda9b">Charge window</text>
+  <ellipse cx="294" cy="350" rx="55" ry="31" fill="url(#glow)"/>
+  <rect x="272" y="344" width="44" height="12" rx="5" fill="#8ffff2" stroke="#cbfffa"/>
+  <text x="135" y="380" class="sub">USB-C</text>
+  <text x="390" y="380" class="sub">TRRS</text>
+  <path d="M294 314v19 M294 358v77" stroke="#91d9ff" stroke-dasharray="4 5"/>
+  <text x="197" y="462">Proposed status window</text>
+
+  <rect x="569" y="111" width="398" height="407" rx="15" fill="#1b2b3d" stroke="#38516b"/>
+  <text x="591" y="148" class="head">Section at SW4 center</text>
+  <text x="591" y="175" class="sub">PCB stack and maximum LED body</text>
+  <path d="M644 206v99m0 40v71" stroke="#74889b" stroke-width="10" stroke-dasharray="5 5"/>
+  <text x="656" y="216" class="dim">Proposed shell wall</text>
+  <rect x="684" y="277" width="245" height="39" rx="1" fill="#428371" stroke="#9ae1c4"/>
+  <text x="852" y="302">PCB</text>
+  <rect x="726" y="230" width="101" height="46" rx="5" fill="#74889b" stroke="#b1c8da"/>
+  <rect x="681" y="243" width="52" height="18" rx="4" fill="#b5c2cc"/>
+  <text x="748" y="258">SW4</text>
+  <rect x="701" y="318" width="43" height="53" rx="3" fill="#e9f0dc"/>
+  <path d="M702 326v37" stroke="#68f9e4" stroke-width="5"/>
+  <path d="M695 340h-41" class="wire" marker-end="url(#arrow)"/>
+  <text x="758" y="340">D12 side-emitting LED</text>
+  <text x="758" y="366" class="dim">2.05 mm max body height</text>
+  <path d="M684 396h244" stroke="#74889b" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M721 373v21" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="751" y="420" class="dim">≈0.86 mm to nominal floor</text>
+  <text x="591" y="476" class="sub">Shell opening and light-pipe fit pending.</text>
+
+  <text x="35" y="558" class="sub">Proposed windows. D14 amber beside USB-C · D12 RGB directly below SW4.</text>
+</svg>

@@ -139,6 +139,15 @@ void step_encoder(App& app, int step) {
     log_control(app, "encoder", step > 0 ? "cw" : "ccw");
 }
 
+rmt_bytes_encoder_config_t pixel_encoder_config() {
+    rmt_bytes_encoder_config_t encoder{};
+    // At 10 MHz each tick is 100 ns. WS2812 bytes are transmitted GRB, MSB first.
+    encoder.bit0 = {.duration0 = 4, .level0 = 1, .duration1 = 8, .level1 = 0};
+    encoder.bit1 = {.duration0 = 8, .level0 = 1, .duration1 = 4, .level1 = 0};
+    encoder.flags.msb_first = 1;
+    return encoder;
+}
+
 bool sd_clip_readable(std::string_view filename) {
     const auto path = pack_dir + std::string(filename);
     struct stat file {};
@@ -279,6 +288,61 @@ bool mount_voice_pack(App& app) {
     return true;
 }
 
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+void StatusPixel::start() {
+    rmt_tx_channel_config_t channel{};
+    channel.gpio_num = GPIO_NUM_15;
+    channel.clk_src = RMT_CLK_SRC_DEFAULT;
+    channel.resolution_hz = 10000000;
+    channel.mem_block_symbols = 48;
+    channel.trans_queue_depth = 1;
+    auto encoder = pixel_encoder_config();
+    // The side-view SK6812 specifies a 0.30 us typical zero high time.
+    encoder.bit0.duration0 = 3;
+    encoder.bit0.duration1 = 9;
+    ready_ = rmt_new_tx_channel(&channel, &channel_) == ESP_OK &&
+             rmt_new_bytes_encoder(&encoder, &encoder_) == ESP_OK &&
+             rmt_enable(channel_) == ESP_OK;
+    if (!ready_) {
+        if (encoder_) rmt_del_encoder(encoder_);
+        if (channel_) rmt_del_channel(channel_);
+        ESP_LOGW(tag, "A16 status pixel unavailable");
+    }
+}
+
+void StatusPixel::draw(const App& app, uint32_t now) {
+    if (!ready_ || now - last_draw_ < 20) return;
+    if (now - last_battery_check_ >= 250) {
+        last_battery_check_ = now;
+        const auto battery = app.battery();
+        const bool low = battery && battery->low();
+        if (low && !low_) low_since_ = now;
+        low_ = low;
+    }
+
+    // SK6812 wire order is GRB. Leave the data line low between updates.
+    std::array<uint8_t, 3> next{5, 0, 0};  // Dim green while idle.
+    if (app.transmitting()) next = {12, 40, 0};  // Orange.
+    else if (app.receiving()) next = {26, 0, 26};  // Cyan.
+    if (low_) {
+        constexpr uint32_t repeat_ms = 5000;
+        constexpr uint32_t pulse_ms = 120;
+        const auto phase = (now - low_since_) % repeat_ms;
+        if (phase < 4 * pulse_ms)
+            next = (phase / pulse_ms) % 2 == 0 ? std::array<uint8_t, 3>{0, 42, 0}
+                                               : std::array<uint8_t, 3>{};
+    }
+
+    if (frame_ == next || rmt_tx_wait_all_done(channel_, 0) != ESP_OK) return;
+    frame_ = next;
+    rmt_transmit_config_t tx{};
+    tx.flags.queue_nonblocking = 1;
+    if (rmt_transmit(channel_, encoder_, frame_->data(), frame_->size(), &tx) != ESP_OK)
+        frame_.reset();
+    last_draw_ = now;
+}
+#endif
+
 bool Ring::transmission_done(rmt_channel_handle_t, const rmt_tx_done_event_data_t*, void* context) {
     BaseType_t woken = pdFALSE;
     xSemaphoreGiveFromISR(static_cast<Ring*>(context)->available_, &woken);
@@ -307,11 +371,7 @@ void Ring::start() {
     channel.mem_block_symbols = 48;
     channel.trans_queue_depth = 1;
 
-    rmt_bytes_encoder_config_t encoder{};
-    // At 10 MHz each tick is 100 ns. WS2812 bytes are transmitted GRB, MSB first.
-    encoder.bit0 = {.duration0 = 4, .level0 = 1, .duration1 = 8, .level1 = 0};
-    encoder.bit1 = {.duration0 = 8, .level0 = 1, .duration1 = 4, .level1 = 0};
-    encoder.flags.msb_first = 1;
+    const auto encoder = pixel_encoder_config();
     rmt_tx_event_callbacks_t callbacks{};
     callbacks.on_trans_done = transmission_done;
     ready_ = rmt_new_tx_channel(&channel, &channel_) == ESP_OK &&

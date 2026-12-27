@@ -33,6 +33,10 @@ extern "C" void app_main() {
     board::start_controls();
     board::Ring ring;
     ring.start();
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+    board::StatusPixel status_pixel;
+    status_pixel.start();
+#endif
     const bool sd_mounted = board::mount_voice_pack(app);
     app.tick(static_cast<uint32_t>(esp_timer_get_time() / 1000));
     app.start();
@@ -59,6 +63,9 @@ extern "C" void app_main() {
         last_demo = demo;
         last_mode = mode;
         ring.draw(app, now);
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+        status_pixel.draw(app, now);
+#endif
         vTaskDelay(pdMS_TO_TICKS(1));
     }
 }

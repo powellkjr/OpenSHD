@@ -42,6 +42,8 @@ idf_build -B build-a16 -D SDKCONFIG=sdkconfig.a16 \
   -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.a16' build
 ```
 
+The A16 GPIO15 pixel uses orange for active PTT transmit and cyan for incoming radio. A reported low battery (15% or less while discharging) overlays a red double pulse every five seconds. The physical battery telemetry provider remains an integration point. USB and Flipper traffic indicators can be driven by their future application data adapters. The amber USB-C charge light is driven by the charger and needs no firmware.
+
 ## Run the simulator
 
 Open `firmware/` in VS Code and run **Wokwi: Start Simulator**. If prompted, select `wokwi.toml` in `firmware/`. Wait for `OpenSHD ready` in the serial monitor. The single-board circuit connects the following parts.

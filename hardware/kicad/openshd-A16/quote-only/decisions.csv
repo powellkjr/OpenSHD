@@ -291,3 +291,16 @@ main,R234,,,,HOLD,NFC,,DNP pending NFC validation: RRX+ HOLD,SMT
 main,R235,,,,HOLD,NFC,,DNP pending NFC validation: RRX- HOLD,SMT
 main,TP233,,,,HOLD,NFC,,DNP pending NFC validation: Coil + / VNA,SMT
 main,TP234,,,,HOLD,NFC,,DNP pending NFC validation: Coil - / VNA,SMT
+main,D12,,SK6812SIDE-A-S,C5378737,HOLD,Status,,DNP pending optical and shell validation,SMT
+main,U23,,SN74AHCT1G125DBVR,C7484,HOLD,Status,,DNP pending startup and data test,SMT
+main,C250,,,,HOLD,Status,,100n LED bypass,SMT
+main,C251,,,,HOLD,Status,,100n buffer bypass,SMT
+main,R239,,,,HOLD,Status,,33R data series,SMT
+main,R240,,,,HOLD,Status,,100k data pulldown,SMT
+main,R241,,,,HOLD,Flipper,,4.7k switched 1-Wire pullup,SMT
+main,D13,,PESD3V3L1BA,,HOLD,Flipper,,1-Wire ESD clamp,SMT
+main,D14,,LTST-C190KFKT-TH,C284899,HOLD,Charge indicator,,DNP pending optical and off-state validation,SMT
+main,U24,,TLV76033DBZR,,HOLD,Charge indicator,,Input-powered indicator supply,SMT
+main,R242,,,,HOLD,Charge indicator,,1k charge LED current limit,SMT
+main,C252,,,,HOLD,Charge indicator,,1u/25V LDO input bypass,SMT
+main,C253,,,,HOLD,Charge indicator,,1u/10V LDO output bypass,SMT
