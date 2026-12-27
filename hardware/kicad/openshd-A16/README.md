@@ -10,6 +10,10 @@ U9 is the I²C PN7160A1HN/C100E in HVQFN40. SDA5 and SCL6 use the existing 3.3 V
 
 The 58.5 × 30.75 mm all-layer keepout reserves the B.Cu etched coil area. The matching and receiver network and differential VNA pads are DNP HOLD. The study leaves the external-field wake detector unused. The NFC circuitry sits on B.Cu outside the coil keepout. KiCad reports no DRC violations involving these footprints. Check the populated underside against the case before freezing the fit. Select the 27.12 MHz crystal and bypass parts from the hardware reference. Synthesize the coil in the [NXP Antenna Design Hub](https://www.nxp.com/products/rfid-nfc/nfc-hf/nfc-readers/nfc-antenna-design-hub:NFC-ANTENNA-DESIGN-TOOL), then measure it with the enclosure, cells and candidate ferrite installed. Set matching values from the measured impedance and verify read/write performance. Coil geometry, routing and matching are deferred to the routing phase. Regenerate the fit PCB with KiCad 9’s bundled Python so the generator can flip the NFC footprints. See [OM27160A1HN / HW6635](https://www.nxp.com/design/design-center/development-boards-and-designs/PN7160-EVK).
 
+## Daughter controls
+
+J21 contacts 23, 25 and 28 carry active-low PTT, ISAC and encoder push to U22 P1, P2 and P3. Each input has a 10 kΩ pull-up to 3.3 V on the main PCB. The panel and breakaway card retain the same contact assignments. Encoder A/B still use GPIO12/13. GPIO4, GPIO15 and GPIO14 are free on A16. [GPIO map](../../../design/OpenSHD-GPIO-Map.md) · [A16 firmware profile](../../../firmware/README.md#install-and-build)
+
 ## Headset detection
 
 J8 is G-Switch PJ-393-8P (C5155561), with CTIA pins 1=MIC_BIAS, 2=GND, 3=HP_R, 4=HP_L. The normally closed 2–6 pair grounds JACK_SENSE when empty. R39 pulls it to 3.3 V when the plug opens the pair. The pin-compatible TI SN74LVC1G14DBVR (C7835) replaces U19 and inverts JACK_SENSE for AMP_CTRL. Both parts remain DNP HOLD until continuity on an actual CTIA plug and amplifier muting are verified. Check the revised port and battery positions in the shell. [Main study](Headset-main.kicad_sch) · [Panel study](Headset-panel.kicad_sch) · [Generator](headset.py)
@@ -44,7 +48,7 @@ Use [assemble.py](assemble.py) and [CAD status](cad-status.md) for the later A16
 
 | Study | DRC results | Unconnected |
 |---|---|---:|
-| Main | 30 socket hole clearance errors, 8 hole spacing warnings, 11 inherited copper clearances, 92 library warnings | 401 |
+| Main | 30 socket hole clearance errors, 8 hole spacing warnings, 11 inherited copper clearances, 92 library warnings | 407 |
 | Daughter and card | 30 socket hole clearance errors, 8 hole spacing warnings, 55 library warnings | 408 |
 
 The card has its own JR_ nets. All four 30-position patterns match the [logical map](../openshd-A15/stack.csv) after folding the headers. Physical continuity, polarity, MCLK_TBD, voltage drop and simultaneous load remain open. Each contact is rated 1 A. Three parallel 5 V contacts leave no derating at 3 A even with perfect sharing.

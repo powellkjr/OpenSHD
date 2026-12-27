@@ -3,6 +3,14 @@ menu "OpenSHD"
         bool "Enable Wokwi device adapters and UART event injection"
         default n
 
+    config OPENSHD_A16_CONTROLS
+        bool "Read A16 buttons from the TCA9534 I2C expander"
+        depends on !OPENSHD_SIMULATOR
+        default n
+        help
+            Use the A16 main PCB expander for PTT, ISAC and encoder push.
+            The A15 and physical bench default uses direct GPIO buttons.
+
     config OPENSHD_SIM_MPU6050
         bool "Use the six-axis MPU6050 bench sensor in Wokwi"
         depends on OPENSHD_SIMULATOR

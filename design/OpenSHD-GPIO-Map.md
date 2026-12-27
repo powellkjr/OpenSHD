@@ -2,6 +2,8 @@
 
 This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.md). “In bench sketch” indicates saved connections in the [dual-cell wiring reference](OpenSHD-Bench-Wiring-Checklist.md). Verify exposed pins, the onboard RGB LED, and power behavior on the purchased Hosyond N16R8 revision before wiring or layout.
 
+[![A16 ESP32 and TCA9534 pin assignment review](OpenSHD-A16-GPIO.svg)](OpenSHD-A16-GPIO.svg)
+
 ## Hosyond GPIO allocation
 
 | Function | GPIO | Status |
@@ -12,11 +14,12 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 | Audio LRCLK | 8 | In bench sketch |
 | ESP TX to codec | 9 | In bench sketch |
 | ESP RX from codec | 10 | In bench sketch |
-| PTT | 4 | In bench sketch |
-| ISAC | 15 | In bench sketch |
+| PTT | U22 P1 | A16 via J21.23. Bench GPIO4. |
+| ISAC | U22 P2 | A16 via J21.25. Bench GPIO15. |
 | Encoder CLK | 12 | In bench sketch |
 | Encoder DT | 13 | In bench sketch |
-| Encoder click | 14 | In bench sketch |
+| Encoder click | U22 P3 | A16 via J21.28. Bench GPIO14. |
+| A16 available native GPIOs | 4 / 14 / 15 | Released by the three button moves. |
 | LED ring data | 11 | In bench sketch |
 | LED power enable | 21 | Production proposal |
 | Shared SD/Flipper SPI SCK | 39 | SD in bench sketch · Flipper share proposed |
@@ -43,11 +46,11 @@ This is the allocation in [architecture v0.4](OpenSHD-Architecture-Update-v0.4.m
 
 ## Routing blockers
 
-The common board reserves 17 GPIOs for base functions and six more for expansion (1, 2, 16, 17, 18, 47). A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. Flipper contacts 7 and 17 are unassigned. Verify the carrier pin markings. Revisions of the ESP32-S3 DevKitC reference put the RGB LED on GPIO48 or GPIO38. If the installed Hosyond connects its RGB LED to GPIO38 or GPIO48, isolate the LED data connection and disable its firmware driver before accessory and NFC bring-up. [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+A16 uses GPIO38 for Flipper contact 6 and GPIO48 for NFC IRQ. Flipper contacts 7 and 17 are unassigned. Verify the carrier pin markings. Revisions of the ESP32-S3 DevKitC reference put the RGB LED on GPIO48 or GPIO38. If the installed Hosyond connects its RGB LED to GPIO38 or GPIO48, isolate the LED data connection and disable its firmware driver before accessory and NFC bring-up. [Espressif DevKitC v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html) · [v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 
-Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Check the actual 44-pin carrier against the [Espressif reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html). The [board constants](../firmware/main/board.hpp) agree with the controls, LED data and SD rows. The [simulator shortcuts](../firmware/main/board.cpp) on 1, 2 and 16 conflict with expansion if enabled on physical hardware.
+Keep GPIO35–37 reserved for octal PSRAM, GPIO0/3/45/46 for strapping, GPIO19/20 for native USB, and GPIO43/44 for programming and debug. Check the actual 44-pin carrier against the [Espressif reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html). The [board constants](../firmware/main/board.hpp) retain direct GPIO buttons for the bench. A16 builds select the expander profile. The [simulator shortcuts](../firmware/main/board.cpp) on 1, 2 and 16 conflict with expansion if enabled on physical hardware.
 
-Before routing, confirm codec MCLK and charger interrupt requirements. The current A16 implements only the VEN move and the GPIO38 restoration. U22 P1–P7 and INT are unconnected.
+Before routing, confirm codec MCLK and charger interrupt requirements. A16 has U22 P0–P3 assigned. P4–P7 and INT are unconnected.
 
 ## A16 I/O placement review
 
@@ -56,17 +59,17 @@ Keep the TCA9534 on the main PCB. Its outputs fit static control signals, and it
 | Signal group | Assignment or candidate | Reason |
 | --- | --- | --- |
 | NFC VEN and IRQ | VEN on U22 P0, IRQ on ESP32 GPIO48 | VEN changes at startup and reset. Native IRQ lets the ESP32 see data-ready without polling the expander. |
-| Flipper rail and isolation enable (GPIO47), LED ring power enable (GPIO21) | First candidates for U22 P1/P2 | Frees up to two native pins. Verify hardware default-off pull resistors, accessory power sequencing, and a recovery path that can disable a stuck accessory without using its I²C bus. A powered expander can retain its state through a host-only reset. |
+| Flipper rail and isolation enable (GPIO47), LED ring power enable (GPIO21) | Candidates for spare U22 ports | Frees up to two native pins. Verify hardware default-off pull resistors, accessory power sequencing, and a recovery path that can disable a stuck accessory without using its I²C bus. A powered expander can retain its state through a host-only reset. |
 | Daughter LED ring data, audio BCLK/LRCLK/TX/RX and MCLK if needed | ESP32 timed peripherals | WS2812-style data and I²S require hardware timing. |
-| Daughter PTT, ISAC and encoder A/B | ESP32 | Keep immediate press handling and quadrature edge capture independent of I²C contention. |
-| Daughter encoder push | Possible expander input | A debounced button tolerates polling if measured UI latency is acceptable. Moving this input to the main-board expander still consumes a junction contact. |
+| Daughter PTT, ISAC and encoder push | U22 P1, P2 and P3 | Active-low inputs, one polled port read. PTT releases on stale input. Existing junction contacts remain in use. |
+| Daughter encoder A/B | GPIO12/13 | Preserve native quadrature edge capture during I²C contention. |
 | Jack detect and AMP_CTRL | Preserve local hardware mute. Optional expander input for digital status. | The existing detect-to-mute path must respond during host resets and bus faults. |
 | Daughter I²C, headset analog, power and ground | Dedicated existing connections | The expander shares SDA/SCL. It handles digital I/O only. |
 | Flipper SPI, chip select, UART, SWCLK/SWDIO and 1-Wire | Native if supported | Clocked protocols, transaction timing and direction control rely on ESP32 peripherals or native pins. |
 | Flipper contacts 6 and 7 | 6 on GPIO38 through U14. 7 remains open. | An expander can support a deliberately limited digital-only auxiliary mode. It cannot provide the analog function of contact 7. GPIO21/47 freed by enable moves would also be digital-only candidates. Preserve isolation for externally driven signals. |
 | Charger status and other slow digital status | Possible expander inputs | Check whether monitoring by polling is sufficient. An interrupt-driven requirement needs an assigned interrupt path. |
 
-If both power enables move, prioritize a freed native pin for 1-Wire on Flipper contact 17 if the accessory matrix needs it. Allocate the other against the actual codec MCLK and accessory requirements. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
+GPIO4, GPIO14 and GPIO15 are available after the button move. Allocate them against the codec MCLK and Flipper accessory requirements. Keep the current 30-contact junction map until a separate layout or interconnect decision requires a change.
 
 
 | Bus | Acceptance test |

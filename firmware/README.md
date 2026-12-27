@@ -35,6 +35,13 @@ Build the physical profile from `firmware/` in the same ESP-IDF environment. It 
 idf_build -B build-physical -D SDKCONFIG=sdkconfig.physical build
 ```
 
+Build the A16 PCB profile from `firmware/`. The TCA9534 at 0x20 supplies the three active-low buttons in one read every 10 ms. The existing 20 ms debounce applies to fresh samples. After 50 ms without a successful sample, firmware releases PTT and requires an observed button release before rearming. Encoder A/B continue to use GPIO12/13.
+
+```bash
+idf_build -B build-a16 -D SDKCONFIG=sdkconfig.a16 \
+  -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.a16' build
+```
+
 ## Run the simulator
 
 Open `firmware/` in VS Code and run **Wokwi: Start Simulator**. If prompted, select `wokwi.toml` in `firmware/`. Wait for `OpenSHD ready` in the serial monitor. The single-board circuit connects the following parts.

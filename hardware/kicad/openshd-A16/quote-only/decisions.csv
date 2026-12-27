@@ -271,6 +271,9 @@ main,TP230,,,,HOLD,NFC,,DNP pending NFC validation: DWL_REQ,SMT
 main,TP231,,,,HOLD,NFC,,DNP pending NFC validation: VEN test pad,SMT
 main,U22,,TCA9534PWR,C783615,HOLD,NFC,,DNP pending I2C startup and recovery validation,SMT
 main,C239,,,,HOLD,NFC,,DNP pending NFC validation: 100n expander bypass,SMT
+main,R236,,,,HOLD,Controls,,DNP with expander: 10k PTT pullup,SMT
+main,R237,,,,HOLD,Controls,,DNP with expander: 10k ISAC pullup,SMT
+main,R238,,,,HOLD,Controls,,DNP with expander: 10k encoder push pullup,SMT
 main,TP232,,,,HOLD,NFC,,DNP pending NFC validation: IRQ host HOLD,SMT
 main,L230,,,,HOLD,NFC,,DNP pending NFC validation: L0+ HOLD,SMT
 main,L231,,,,HOLD,NFC,,DNP pending NFC validation: L0- HOLD,SMT

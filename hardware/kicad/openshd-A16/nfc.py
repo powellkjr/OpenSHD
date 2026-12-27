@@ -55,12 +55,20 @@ CLK_REQ -
 EP GND
 '''.strip().splitlines()
 
+BUTTON_NETS = {'PTT4': 'PTT_BTN', 'ISAC15': 'ISAC_BTN', 'SW14': 'ENC_PUSH'}
+
+def rename_buttons(board):
+    for old, new in BUTTON_NETS.items():
+        board = board.replace(f'/{old}"', f'/{new}"').replace(f'"JR_{old}"', f'"JR_{new}"')
+    return board
+
+
 EXPANDER = 'TCA9534PWR'
 EXPANDER_FOOTPRINT = 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm'
 # TI PW package pin table. All address straps low select 0x20.
 EXPANDER_PINS = [
     ('A0', 'GND'), ('A1', 'GND'), ('A2', 'GND'), ('P0', 'NFC_VEN'),
-    ('P1', '-'), ('P2', '-'), ('P3', '-'), ('GND', 'GND'),
+    ('P1', 'PTT_BTN'), ('P2', 'ISAC_BTN'), ('P3', 'ENC_PUSH'), ('GND', 'GND'),
     ('P4', '-'), ('P5', '-'), ('P6', '-'), ('P7', '-'),
     ('INT_N', '-'), ('SCL', 'SCL6'), ('SDA', 'SDA5'), ('VCC', '3V3'),
 ]
@@ -102,6 +110,9 @@ ROWS = [
     ('R235', 'RRX- HOLD', R, 163.25, 112, 'RX_TAP_N RXN'),
     ('TP233', 'Coil + / VNA', TP, 155, 124.75, 'COIL_P'),
     ('TP234', 'Coil - / VNA', TP, 156.25, 122.25, 'COIL_N'),
+    ('R236', '10k PTT pullup', R, 157.2, 99, '3V3 PTT_BTN'),
+    ('R237', '10k ISAC pullup', R, 157.2, 101, '3V3 ISAC_BTN'),
+    ('R238', '10k encoder push pullup', R, 157.2, 103, '3V3 ENC_PUSH'),
     ('C239', '100n expander bypass', C, 157.2, 97, '3V3 GND'),
 ]
 
@@ -125,7 +136,7 @@ def place_nfc(board):
     assert removed == {'U9', 'R19', 'Y1', 'C33', 'C34', 'C35', 'C36', 'C37',
                        'C38', 'C39', 'C40', 'C41', 'C92', 'C93'}
     board = re.sub(r'\n\t\(net \d+ "/(?:NFC/[^"]*|NFC_CS)"\)', '', board)
-    return append_nfc(board)
+    return assign_host(append_nfc(rename_buttons(board)))
 
 
 def append_nfc(board):
@@ -137,7 +148,7 @@ def append_nfc(board):
     def net(signal):
         if signal == '-':
             return ''
-        name = '/' + signal if signal in {'3V3', 'GND', 'SDA5', 'SCL6', 'NFC_IRQ', 'NFC_VEN', 'NFC_DWL'} else '/NFC/' + signal
+        name = '/' + signal if signal in {'3V3', 'GND', 'SDA5', 'SCL6', 'NFC_IRQ', 'NFC_VEN', 'NFC_DWL', *BUTTON_NETS.values()} else '/NFC/' + signal
         if name not in nets:
             nets[name] = max(nets.values()) + 1
             added.append(f'\t(net {nets[name]} "{name}")')
@@ -216,7 +227,20 @@ def place_on_underside(board):
         return re.sub(r'\(net \d+ "([^"]+)"\)',
                       lambda m: f'(net {nets[m[1]]} "{m[1]}")', block)
 
-    return assign_host(FOOTPRINT_BLOCK.sub(replace, board))
+    return disconnect_native_buttons(FOOTPRINT_BLOCK.sub(replace, board))
+
+
+def disconnect_native_buttons(board):
+    def update(match):
+        block = match[0]
+        if footprint_ref(block) == 'J1':
+            for name in BUTTON_NETS.values():
+                block, count = re.subn(r'\s*\(net \d+ "/' + name + r'"\)', '', block)
+                assert count == 1, name
+        return block
+
+    return FOOTPRINT_BLOCK.sub(update, board)
+
 
 
 def assign_host(board):
@@ -293,7 +317,11 @@ def write_schematic():
     part('U9', PART, QFN, 66.04, 106.68, [row.split() for row in PINS])
     part('U22', EXPANDER, EXPANDER_FOOTPRINT, 335.28, 121.92, EXPANDER_PINS)
     for i, (ref, value, footprint, _, _, signals) in enumerate(ROWS):
-        part(ref, value, footprint, 137.16 + 66.04 * (i // 10), 45.72 + 17.78 * (i % 10),
+        x = 137.16 + 66.04 * (i // 10)
+        y = 45.72 + 17.78 * (i % 10)
+        if i > 31:
+            x, y = 335.28, 165.1 + 17.78 * (i - 32)
+        part(ref, value, footprint, x, y,
              [('~', signal) for signal in signals.split()])
     part('J3', 'Hosyond host / NFC lands', '', 335.28, 76.2,
          [('GPIO48', 'NFC_IRQ', 16)])

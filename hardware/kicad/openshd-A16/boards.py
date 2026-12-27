@@ -4,10 +4,12 @@ import csv
 from pathlib import Path
 from geometry import *
 from power_placement import place_power
-from nfc import place_nfc
+from nfc import BUTTON_NETS, place_nfc, rename_buttons
 
 root = Path(__file__).resolve().parent
 pins = list(csv.DictReader((root.parent/'openshd-A15/stack.csv').read_text().splitlines()))
+for pin in pins:
+    pin['Net'] = BUTTON_NETS.get(pin['Net'], pin['Net'])
 assert [int(p['Main']) for p in pins] == list(range(1,31))
 assert all(p['Main']==p['RequiredFace'] for p in pins)
 
@@ -94,6 +96,8 @@ for board,src,side in [('main','openshd','F'),('panel','faceplate/faceplate','B'
         assert n == 1
         s = place_power(s)
         s = place_nfc(s)
+    if board == 'panel':
+        s = rename_buttons(s)
     s = re.sub(r'\(footprint "OpenSHD:IDC_Loop".*?\n\t\)','',s,flags=re.S)
     nets = {name.split('/')[-1]:net for net,name in re.findall(r'(\(net \d+ "([^"]+)"\))',s)}
     if board == 'main':

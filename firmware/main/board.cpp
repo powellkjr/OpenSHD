@@ -6,11 +6,16 @@
 
 #include "driver/spi_master.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "esp_vfs_fat.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "sdmmc_cmd.h"
 #include "sdkconfig.h"
+
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+#include "driver/i2c_master.h"
+#endif
 
 namespace openshd::board {
 namespace {
@@ -26,7 +31,17 @@ struct Button {
     uint32_t changed{};
 
     bool update(uint32_t now, bool enabled = true) {
-        const bool pressed = enabled && gpio_get_level(pin) == 0;
+        return sample(now, enabled && gpio_get_level(pin) == 0);
+    }
+
+    bool release() {
+        raw = false;
+        const bool was_pressed = stable;
+        stable = false;
+        return was_pressed;
+    }
+
+    bool sample(uint32_t now, bool pressed) {
         if (pressed != raw) {
             raw = pressed;
             changed = now;
@@ -40,6 +55,61 @@ struct Button {
 Button ptt_button{ptt};
 Button isac_button{isac};
 Button click_button{encoder_click};
+
+void publish_ptt(App& app) {
+    const auto result = app.ptt(ptt_button.stable);
+    log_control(app, "ptt", ptt_button.stable ? "down" : "up", result);
+}
+
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+constexpr uint32_t button_poll_ms = 10;
+constexpr uint32_t button_stale_ms = 50;
+constexpr int button_timeout_ms = 10;
+constexpr uint8_t input_port = 0x00;
+constexpr uint8_t ptt_mask = 1 << 1;
+constexpr uint8_t isac_mask = 1 << 2;
+constexpr uint8_t click_mask = 1 << 3;
+i2c_master_dev_handle_t button_expander{};
+uint32_t last_attempt{};
+uint32_t last_sample{};
+bool have_sample{};
+bool ptt_needs_release{};
+
+void start_button_expander() {
+    i2c_master_bus_config_t bus_config{};
+    bus_config.i2c_port = I2C_NUM_0;
+    bus_config.sda_io_num = GPIO_NUM_5;
+    bus_config.scl_io_num = GPIO_NUM_6;
+    bus_config.clk_source = I2C_CLK_SRC_DEFAULT;
+    bus_config.glitch_ignore_cnt = 7;
+    i2c_master_bus_handle_t bus{};
+    auto status = i2c_new_master_bus(&bus_config, &bus);
+    if (status == ESP_OK) {
+        i2c_device_config_t device{};
+        device.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+        device.device_address = 0x20;
+        device.scl_speed_hz = 400000;
+        status = i2c_master_bus_add_device(bus, &device, &button_expander);
+        if (status != ESP_OK) i2c_del_master_bus(bus);
+    }
+    if (status != ESP_OK) ESP_LOGW(tag, "A16 button expander unavailable (%s)", esp_err_to_name(status));
+}
+
+void expire_buttons(App& app, uint32_t now) {
+    if (!have_sample || now - last_sample < button_stale_ms) return;
+    have_sample = false;
+    ptt_needs_release = true;
+    if (ptt_button.release()) publish_ptt(app);
+    if (isac_button.release()) {
+        app.isac_button(false);
+        log_control(app, "isac", "up");
+    }
+    if (click_button.release() && app.menu_button_held()) {
+        app.menu_button(false);
+        log_control(app, "encoder-click", "up");
+    }
+}
+#endif
 
 #ifdef CONFIG_OPENSHD_SIMULATOR
 // Wokwi keyboard inputs use pins reserved for the unpopulated Flipper interface.
@@ -80,8 +150,12 @@ bool sd_clip_readable(std::string_view filename) {
 
 void start_controls() {
     gpio_config_t input{};
-    input.pin_bit_mask = (1ULL << ptt) | (1ULL << isac) | (1ULL << encoder_clk) |
-                         (1ULL << encoder_dt) | (1ULL << encoder_click);
+    input.pin_bit_mask = (1ULL << encoder_clk) | (1ULL << encoder_dt);
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+    start_button_expander();
+#else
+    input.pin_bit_mask |= (1ULL << ptt) | (1ULL << isac) | (1ULL << encoder_click);
+#endif
 #ifdef CONFIG_OPENSHD_SIMULATOR
     input.pin_bit_mask |= (1ULL << menu_previous.pin) | (1ULL << menu_next.pin) | (1ULL << menu_key.pin);
 #endif
@@ -99,15 +173,36 @@ void start_controls() {
 }
 
 void poll_controls(App& app, uint32_t now) {
-    if (ptt_button.update(now)) {
-        const auto result = app.ptt(ptt_button.stable);
-        log_control(app, "ptt", ptt_button.stable ? "down" : "up", result);
+#ifdef CONFIG_OPENSHD_A16_CONTROLS
+    expire_buttons(app, now);
+    bool fresh = false;
+    uint8_t levels = 0xff;
+    if (button_expander && now - last_attempt >= button_poll_ms) {
+        last_attempt = now;
+        fresh = i2c_master_transmit_receive(button_expander, &input_port, 1, &levels, 1,
+                                            button_timeout_ms) == ESP_OK;
+        now = static_cast<uint32_t>(esp_timer_get_time() / 1000);
+        expire_buttons(app, now);
+        if (fresh) {
+            have_sample = true;
+            last_sample = now;
+            if (levels & ptt_mask) ptt_needs_release = false;
+        }
     }
-    if (isac_button.update(now)) {
+    if (fresh && ptt_button.sample(now, !ptt_needs_release && !(levels & ptt_mask))) publish_ptt(app);
+    const bool isac_changed = fresh && isac_button.sample(now, !(levels & isac_mask));
+    const bool click_changed = fresh && click_button.sample(now, !(levels & click_mask));
+#else
+    if (ptt_button.update(now)) publish_ptt(app);
+    const bool isac_changed = isac_button.update(now);
+#endif
+    if (isac_changed) {
         app.isac_button(isac_button.stable);
         log_control(app, "isac", isac_button.stable ? "down" : "up");
     }
+#ifndef CONFIG_OPENSHD_A16_CONTROLS
     bool encoder_click_enabled = true;
+#endif
 #ifdef CONFIG_OPENSHD_SIMULATOR
     // Space can also press the focused KY-040. The PTT shortcut takes priority.
     encoder_click_enabled = gpio_get_level(ptt) != 0;
@@ -115,7 +210,9 @@ void poll_controls(App& app, uint32_t now) {
     if (menu_next.update(now) && menu_next.stable) step_encoder(app, 1);
     const bool key_changed = menu_key.update(now);
 #endif
+#ifndef CONFIG_OPENSHD_A16_CONTROLS
     const bool click_changed = click_button.update(now, encoder_click_enabled);
+#endif
     bool menu_pressed = click_button.stable;
     bool menu_changed = click_changed;
 #ifdef CONFIG_OPENSHD_SIMULATOR
