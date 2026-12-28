@@ -1,12 +1,15 @@
 """Check every physical A16 power-study endpoint against its KiCad netlist."""
 from pathlib import Path
 import re
+import sys
 
 root = Path(__file__).resolve().parent
 board = (root/'main-fit.kicad_pcb').read_text(encoding='utf8')
-study = (root/'Power.net').read_text(encoding='utf8')
+netlist = Path(sys.argv[1]) if len(sys.argv) > 1 else root/'Power.net'
+study = netlist.read_text(encoding='utf8')
 aliases = {'VBUS_RAW':'/USB/VBUS_IN','CC1':'/USB/USB_CC1','CC2':'/USB/USB_CC2',
-           'GND':'/GND','SYS_5V':'/SYS_5V'}
+           'GND':'/GND','SYS_5V':'/SYS_5V',
+           '3V3':'/3V3','SDA5':'/SDA5','SCL6':'/SCL6'}
 pcb = {}
 for footprint in re.split(r'\(footprint ',board)[1:]:
     ref = re.search(r'\(property "Reference" "([^"]+)"',footprint)

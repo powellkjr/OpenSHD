@@ -5,8 +5,19 @@ Start from `a16-development` at `1a1f296`. Prepare the main PCB, daughterboard a
 ## Inputs and first checks
 
 - Open [main-fit.kicad_pcb](main-fit.kicad_pcb) and [panel-fit.kicad_pcb](panel-fit.kicad_pcb) separately. Save a fresh DRC baseline for each. Work from the [parts decisions](quote-only/decisions.csv) and the [power](Power.kicad_sch), [NFC](NFC.kicad_sch) and [headset](Headset-main.kicad_sch) studies. Reconcile the netlist by block before routing. These sheets are standalone studies and a full board update from any of them can disconnect unrelated circuits.
+- Use the checked-in fit PCBs as the placement baseline. `boards.py` rebuilds the study from A15 and can overwrite hand-tuned placement or routing. Custom footprint geometry is embedded in the boards. If KiCad flags an inherited `OpenSHD` footprint during library comparison, its sources are in the tracked A15 [main library](../openshd-A15/OpenSHD.pretty) and [faceplate library](../openshd-A15/faceplate/OpenSHD.pretty). Compare against the placed geometry before applying any library update.
 - Resolve the Harwin socket pin-bore and SMT copper spacing on both boards with the footprint drawing and board house. The study reports 0.110 mm bore-to-SMT copper clearance. Confirm the riser orientation, all 30 contact mappings, insertion and current sharing. Agree on stackup, fabrication rules and any placement changes before detailed routing.
 - Freeze board outlines, holes, front ports, SW4, D12 and D14, and the J21 mechanical interface with the case work. Flag moves that affect the enclosure.
+
+From the A16 directory, regenerate the reports with KiCad 9. The baseline using CLI defaults reported 142 main violations and 451 unconnected items, and 93 panel violations and 408 unconnected items. The freshly exported power sheet matched 158 placed pad-to-net assignments, including the charger telemetry switch and charging LED.
+
+```bash
+mkdir -p build
+kicad-cli pcb drc --format json -o build/main-drc.json main-fit.kicad_pcb
+kicad-cli pcb drc --format json -o build/panel-drc.json panel-fit.kicad_pcb
+kicad-cli sch export netlist Power.kicad_sch -o build/Power.net
+python verify_power_placement.py build/Power.net
+```
 
 ## Electrical constraints
 
