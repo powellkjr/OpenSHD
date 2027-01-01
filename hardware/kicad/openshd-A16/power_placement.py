@@ -45,7 +45,7 @@ def pd_pads():
 
 
 def charger_pads():
-    signals = [None, 'VBUS_SAFE', 'VBUS_SAFE', 'BTST1', 'REGN', None, None,
+    signals = [None, 'VBUS_SAFE', 'VBUS_SAFE', 'BTST1', 'REGN', 'USB_DP', 'USB_DM',
                'VBUS_SAFE', 'VBUS_SAFE', 'GND', 'GND', None, 'GND',
                'CHG_SCL', 'CHG_SDA', 'TS', 'CHG_ILIM', 'BATP', 'BTST2', 'PROG',
                None, 'PACK_P', 'PACK_P', 'SDRV', 'BUCK_IN', 'SW2_CH',
@@ -77,6 +77,7 @@ def place_power(s):
     existing = dict((name, (int(index), name)) for index, name in
                     re.findall(r'\(net (\d+) "([^"]+)"\)', s))
     aliases = {'GND':'/GND', 'VBUS_RAW':'/USB/VBUS_IN', 'CC1':'/USB/USB_CC1',
+               'USB_DP':'/USB/USB_DP20', 'USB_DM':'/USB/USB_DM19',
                'CC2':'/USB/USB_CC2', 'SYS_5V':'/SYS_5V'}
     new = []
     def net(signal):
@@ -110,12 +111,12 @@ def place_power(s):
         shutil.copy2(CACHE/(code+'.step'), ROOT/'models'/(name+'.step'))
     models = '${KIPRJMOD}/models/'
     output = [package('HUSB238_DFN10_EP','U20','HUSB238_002DD',137.5,24,'F',(3,3),pd_pads(),models+'HUSB238_002DD-oriented.step',net,'C7471904'),
-              package('TI_RQM0029A','U4','BQ25798RQMR',127,47,'B',(4,4),charger_pads(),models+'BQ25798RQMR.step',net,'C2876593')]
+              package('TI_RQM0029A','U4','BQ25792RQMR',127,47,'B',(4,4),charger_pads(),models+'BQ25798RQMR.step',net,'C2862876')]
     output.append(package('TI_RPW0010A','U21',usb.PART,124,29,'B',(2,2),usb.efuse_pads(),'',net))
     for name,value,body,pads,model,code in [
             ('TI_RPW0010A',usb.PART,(2,2),usb.efuse_pads(),'',''),
             ('HUSB238_DFN10_EP','HUSB238_002DD',(3,3),pd_pads(),models+'HUSB238_002DD-oriented.step','C7471904'),
-            ('TI_RQM0029A','BQ25798RQMR',(4,4),charger_pads(),models+'BQ25798RQMR.step','C2876593')]:
+            ('TI_RQM0029A','BQ25792RQMR',(4,4),charger_pads(),models+'BQ25798RQMR.step','C2862876')]:
         library = package(name,'REF**',value,0,0,'F',body,pads,model,lambda _: '',code)
         library = library.replace(f'"A16:{name}" (layer "F.Cu") (at 0 0)',f'"{name}" (version 20241229) (generator "pcbnew") (layer "F.Cu")')
         library = library.replace('(attr smd dnp)', '(attr smd)')
@@ -126,7 +127,7 @@ def place_power(s):
     rows = [
         ('C101','1u/25V','0805',134,26.8,'F','VBUS_RAW','GND'),
         ('R101','6.04k','0603',142,24,'F','PD_VSET','GND'),
-        ('R102','22.6k','0603',142,26.5,'F','PD_ISET','GND'),
+        ('R102','4.53k','0603',142,26.5,'F','PD_ISET','GND'),
         ('R103','6.04k','0603',123.5,43.3,'B','PROG','GND'),
         ('R104','100R','0603',122.8,50.7,'B','PACK_P','BATP'),
         ('C102','1n/50V','0402',130.1,50.7,'B','SDRV','GND'),
@@ -166,7 +167,7 @@ def place_power(s):
         output.append(package(name,ref,value,x,y,side,(w,h),pads,model,net))
     # Reserve the low-profile 4 mm inductor package, pending ISAT/thermal choice.
     name='L_Bourns-SRN4018'
-    output.append(package(name,'L101','1uH / ISAT HOLD',127,55.3,'B',(4,4),
+    output.append(package(name,'L101','FXL0420-1R5-M',127,55.3,'B',(4,4),
                           [(1,-1.525,0,1.5,3.6,'SW1_CH'),(2,1.525,0,1.5,3.6,'SW2_CH')],
                           '${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/'+name+'.step',net))
     pos=s.find('\n\t(footprint')
@@ -174,7 +175,7 @@ def place_power(s):
     return connect_charge_stat(s.rstrip()[:-1]+'\n'+'\n'.join(output)+'\n)\n')
 
 def connect_charge_stat(board):
-    """Expose both lands of the BQ25798 STAT pin to the indicator circuit."""
+    """Expose both lands of the BQ25792 STAT pin to the indicator circuit."""
     nets = {name: int(index) for index, name in
             re.findall(r'\(net (\d+) "([^"]+)"\)', board)}
     added = []

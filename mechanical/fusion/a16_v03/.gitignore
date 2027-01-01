@@ -1,0 +1,10 @@
+input/
+*.f3d
+*.step
+__pycache__/
+failure.log
+twist-lock-failure.log
+mcmaster-install-failure.log
+cover-seats-failure.log
+rear-axis-failure.log
+rear-axis-finish-failure.log

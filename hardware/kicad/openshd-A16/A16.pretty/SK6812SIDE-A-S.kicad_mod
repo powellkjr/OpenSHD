@@ -47,4 +47,6 @@
 		(size 0.45 0.55)
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
+
+  (model "${KIPRJMOD}/models/SK6812SIDE-A-S.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

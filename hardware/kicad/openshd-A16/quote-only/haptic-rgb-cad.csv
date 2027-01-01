@@ -1,0 +1,7 @@
+Board,Ref,MPN,Code,Notes
+candidate,M1-next,LCM1030A3097F,C2839832,Exact 10 x 3 mm motor CAD including lead exit
+main,J29,2059-322/998-403,C3309547,Exact WAGO model including wire ports and solder terminals
+main,D12,SK6812SIDE-A-S,C5378737,Installed addressable status LED with cached CAD
+main,D14,LTST-S310F2KT,C284950,Installed discrete side-view RGB with cached CAD
+main,TH1,NCP15XH103F03RC,C77131,Installed 0402 cell thermistor
+main,TH2,NCP15XH103F03RC,C77131,Same part as TH1

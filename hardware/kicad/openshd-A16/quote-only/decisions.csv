@@ -1,6 +1,6 @@
 Board,Ref,ID,MPN,Code,Status,Option,Requested,Decision,Technology
-main,J1,OSH001,SLW-122-01-L-S,C22160621,Study,Base,C7499337,Deferred - retain previous,TH / mixed
-main,J3,OSH001,SLW-122-01-L-S,C22160621,Study,Base,C7499337,Deferred - retain previous,TH / mixed
+main,J1,OSH001,BF1-022-S500-55,MPN:BF1-022-S500-55,DNP HOLD,5 mm candidate,,E-tec drawing-based fit model; exact supply and seated sample pending,THT
+main,J3,OSH001,BF1-022-S500-55,MPN:BF1-022-S500-55,DNP HOLD,5 mm candidate,,E-tec drawing-based fit model; exact supply and seated sample pending,THT
 main,J4,OSH002,DM3AT-SF-PEJM5,C114218,Study,Base,C114218,Engineering only,SMT
 main,R6,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
 main,R7,OSH003,0603WAF1002T5E,C25804,Study,Base,C25804,Engineering only,SMT
@@ -60,7 +60,6 @@ main,BT2,OSH037,MY-18650-05-J,C19184124,DNP HOLD,Base,C19184124,Engineering only
 main,BT3,OSH036,MY-18650-04-J,C19184125,DNP HOLD,Base,C19184125,Engineering only,TH / mixed
 main,BT4,OSH037,MY-18650-05-J,C19184124,DNP HOLD,Base,C19184124,Engineering only,TH / mixed
 main,J8,OSH038,PJ-393-8P,C5155561,DNP HOLD,Base,C5155561,A16 selected - continuity and fit hold,SMT
-main,M1,OSH039,VZ43FC1B5640007L,C17392095,Study,Base,C2836756,Deferred - retain previous,SMT
 main,SW4,OSH041,SK12D07VG5,C3020419,HOLD,Base,C3020419,Engineering only,TH / mixed
 daughterboard,U1,OSH042,SN74AHCT1G125DBVR,C7484,Study,Base,C7484,Engineering only,SMT
 daughterboard,U3,OSH043,ES8311,C962342,Study,Base,C962342,Engineering only,SMT
@@ -208,17 +207,16 @@ daughterboard,C144,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering onl
 daughterboard,LED46,OSH058,WS2812B-2020-V6,C52917434,Study,Base,C52917434,Engineering only,SMT
 daughterboard,C145,OSH059,CL05B104KO5NNNC,C1525,Study,Base,C1525,Engineering only,SMT
 daughterboard,LS1,OSH061,CMS-131304-SMT-TR,C9900205221,DNP HOLD,Base,C50198761,Deferred - retain previous,SMT
-main,U20,A16,HUSB238_002DD,C7471904,DNP HOLD,Base,C7471904,Placed for fit; PD-only study pending validation,SMT
-main,U4,A16,BQ25798RQMR,C2876593,DNP HOLD,Base,C2876593,Placed for fit; PD-only study pending validation,SMT
+main,U20,A16,CH224A,C42459160,DNP HOLD,Extended,,9 V configuration; land pattern provisional,SMT
+main,U4,A16,BQ25792RQMR,C2862876,DNP HOLD,Base,C2862876,Placed for fit; PD-only study pending validation,SMT
 main,C101,A16,,,DNP HOLD,Base,,1u/25V 0805 provisional package,SMT
-main,R101,A16,,,DNP HOLD,Base,,6.04k 0603 provisional package,SMT
-main,R102,A16,,,DNP HOLD,Base,,22.6k 0603 provisional package,SMT
+main,R101,A16,,,DNP HOLD,Base,,6.8k 1% 0603 CH224A CFG1,SMT
 main,R103,A16,,,DNP HOLD,Base,,6.04k 0603 provisional package,SMT
 main,R104,A16,,,DNP HOLD,Base,,100R 0603 provisional package,SMT
 main,C102,A16,,,DNP HOLD,Base,,1n/50V 0402 provisional package,SMT
 main,C103,A16,,,DNP HOLD,Base,,4.7u/10V 0805 provisional package,SMT
-main,R105,A16,,,DNP HOLD,Base,,5.24k 0603 provisional package,SMT
-main,R106,A16,,,DNP HOLD,Base,,30.31k 0603 provisional package,SMT
+main,R105,A16,,,DNP HOLD,Thermal cutoff,,10k 1% 0603; fixed BQ25798 TS bias,SMT
+main,R106,A16,,,DNP HOLD,Thermal cutoff,,10k 1% 0603; fixed BQ25798 TS bias,SMT
 main,C104,A16,,,DNP HOLD,Base,,47n/16V 0603 provisional package,SMT
 main,C105,A16,,,DNP HOLD,Base,,47n/16V 0603 provisional package,SMT
 main,C106,A16,,,DNP HOLD,Base,,10u/25V 1206 provisional package,SMT
@@ -238,21 +236,20 @@ main,C119,A16,,,DNP HOLD,Base,,10u/16V 1206 provisional package,SMT
 main,C120,A16,,,DNP HOLD,Base,,100n/16V 0603 provisional package,SMT
 main,C121,A16,,,DNP HOLD,Base,,47p 0603 provisional package,SMT
 main,R107,A16,,,DNP HOLD,Base,,100k 0603 provisional package,SMT
-main,L101,A16,,,DNP HOLD,Base,,1uH 4x4x1.8 provisional package ISAT pending,SMT
-main,J21,A16,M50-3151542,MPN:M50-3151542,DNP HOLD,Base,MPN:M50-3151542,CAD retrieval only; identity and fit pending,Unverified
-daughterboard,J21,A16,M50-3151542,MPN:M50-3151542,DNP HOLD,Base,MPN:M50-3151542,CAD retrieval only; identity and fit pending,Unverified
-riser,JR1,A16,M50-3901542,MPN:M50-3901542,DNP HOLD,Base,MPN:M50-3901542,CAD retrieval only; identity and fit pending,Unverified
-riser,JR2,A16,M50-3901542,MPN:M50-3901542,DNP HOLD,Base,MPN:M50-3901542,CAD retrieval only; identity and fit pending,Unverified
-candidate,J21,A16,MPN unverified,C22436135,DNP HOLD,Base,C22436135,CAD retrieval only; identity and fit pending,Unverified
-candidate,JR1/JR2,A16,MPN unverified,C2689745,DNP HOLD,Base,C2689745,CAD retrieval only; identity and fit pending,Unverified
+main,L101,A16,FXL0420-1R5-M,C167205,DNP HOLD,Extended,,Locked 1.5uH part; verify land pattern and fit before release,SMT
+main,J21,A16,X1321FVS-2x15-C43D48,C2689674,DNP HOLD,Base,C2689674,Selected and modeled XKB socket; contact engagement qualification pending,SMT
+daughterboard,J21,A16,X1321FVS-2x15-C43D48,C2689674,DNP HOLD,Base,C2689674,Selected and modeled XKB socket; contact engagement qualification pending,SMT
+riser,JR1,A16,X1321WR-2x15J-C40D18,C2689745,DNP HOLD,Base,C2689745,Cataloged 4 mm mating post; the 3 mm fit design requires a qualified short-post version,THT
+riser,JR2,A16,X1321WR-2x15J-C40D18,C2689745,DNP HOLD,Base,C2689745,Cataloged 4 mm mating post; the 3 mm fit design requires a qualified short-post version,THT
+candidate,J21,A16,HC-PM127-4.3H-2x15PS,C22436135,DNP HOLD,Base,C22436135,CAD retrieval only; catalog identity confirmed; CAD fit pending,Unverified
 main,U21,A16,TPS259470ARPWR,C3662799,DNP HOLD,Base,,PD input gate and current limit,SMT
-main,R108,A16,,,DNP HOLD,Base,,56.2k 0.1% 0603 USB power provisional,SMT
+main,R108,A16,,,DNP HOLD,Base,,24.9k 0.1% 0603 USB power provisional,SMT
 main,R109,A16,,,DNP HOLD,Base,,10k 0.1% 0603 USB power provisional,SMT
 main,R110,A16,,,DNP HOLD,Base,,82k 0.1% 0603 USB power provisional,SMT
 main,R111,A16,,,DNP HOLD,Base,,10k 0.1% 0603 USB power provisional,SMT
-main,R112,A16,,,DNP HOLD,Base,,1.65k 0.1% 0603 USB power provisional,SMT
+main,R112,A16,,,DNP HOLD,Base,,1.30k 0.1% 0603 USB power provisional,SMT
 main,C201,A16,,,DNP HOLD,Base,,10n 16V 0603 USB power provisional,SMT
-main,R113,A16,,,DNP HOLD,Base,,15.4k 0.1% 0603 USB power provisional,SMT
+main,R113,A16,,,DNP HOLD,Base,,9.09k 0.1% 0603 USB power provisional,SMT
 main,R114,A16,,,DNP HOLD,Base,,10k 0.1% 0603 USB power provisional,SMT
 main,U9,OSH014,PN7160A1HN/C100E,C3303788,HOLD,NFC,,DNP pending validation and sourcing,SMT
 main,C230,,,,HOLD,NFC,,DNP pending NFC validation: 4.7u,SMT
@@ -299,10 +296,72 @@ main,R239,,,,HOLD,Status,,33R data series,SMT
 main,R240,,,,HOLD,Status,,100k data pulldown,SMT
 main,R241,,,,HOLD,Flipper,,4.7k switched 1-Wire pullup,SMT
 main,D13,,"PESD3V3L1BA,115",C51450,HOLD,Flipper,,1-Wire ESD clamp,SMT
-main,D14,,KPA-3010SECK-J3,C373621,HOLD,Charge indicator,,DNP pending optical and off-state validation,SMT
+main,D14,A16,LTST-S310F2KT,C284950,DNP HOLD,Charge indicator,,Side-view RGB placed; shell optics pending,SMT
 main,U24,,TLV76033DBZR,C2683368,HOLD,Charge indicator,,Input-powered indicator supply,SMT
-main,R242,,,,HOLD,Charge indicator,,1k charge LED current limit,SMT
+main,R242,,,,HOLD,Charge indicator,,10k charge STAT pull-up,SMT
 main,C252,,,,HOLD,Charge indicator,,1u/25V LDO input bypass,SMT
 main,C253,,,,HOLD,Charge indicator,,1u/10V LDO output bypass,SMT
 main,U25,,TMUX1511PWR,C2866750,HOLD,Power telemetry,,Powered-off I2C isolation,SMT
 main,C254,,CL05B104KO5NNNC,C1525,HOLD,Power telemetry,,100n/16V X7R U25 bypass,SMT
+main,TH1,A16,NCP15XH103F03RC,C77131,DNP HOLD,Thermal cutoff,,Locked 0402 cell NTC; placement study; circuit review pending,SMT
+main,TH2,A16,NCP15XH103F03RC,C77131,DNP HOLD,Thermal cutoff,,Locked 0402 cell NTC; placement study; circuit review pending,SMT
+main,U6,A16,LMV339IDR,C7978,DNP HOLD,Thermal cutoff,,Quad NTC window comparator; verify before release,SMT
+main,U27,A16,TLV809EA43DBZR,,DNP HOLD,Thermal cutoff,,4.38V supervisor with 200ms nominal release delay; verify before release,SMT
+main,Q1,A16,AO3400A,C20917,DNP HOLD,Thermal cutoff,C20917,AOS AO3400A; CE low-side NMOS; verify before release,SMT
+main,R255,A16,,,DNP HOLD,Thermal cutoff,,33k 1% 0603; verify before release,SMT
+main,R256,A16,,,DNP HOLD,Thermal cutoff,,33k 1% 0603; verify before release,SMT
+main,R257,A16,,,DNP HOLD,Thermal cutoff,,47.5k 1% 0603; verify before release,SMT
+main,R258,A16,,,DNP HOLD,Thermal cutoff,,9.53k 1% 0603; verify before release,SMT
+main,R259,A16,,,DNP HOLD,Thermal cutoff,,3.92k 1% 0603; verify before release,SMT
+main,R260,A16,,,DNP HOLD,Thermal cutoff,,10k 1% 0603; verify before release,SMT
+main,R261,A16,,,DNP HOLD,Thermal cutoff,,20k 1% 0603; verify before release,SMT
+main,R262,A16,,,DNP HOLD,Thermal cutoff,,10k 1% 0603; verify before release,SMT
+main,C255,A16,,,DNP HOLD,Thermal cutoff,,100n 16V X7R 0603; verify before release,SMT
+main,C256,A16,,,DNP HOLD,Thermal cutoff,,100n 16V X7R 0603; verify before release,SMT
+main,C257,A16,,,DNP HOLD,Thermal cutoff,,100n 16V X7R 0603; verify before release,SMT
+main,C258,A16,,,DNP HOLD,Thermal cutoff,,100n 16V X7R 0603; verify before release,SMT
+candidate,M1-next,A16,LCM1030A3097F,C2839832,DNP HOLD,Haptic upgrade,C2839832,LEADER drawing-based CAD; direct AWG32 lead fit modeled; physical strain relief and terminal retention on HOLD,Hand assembly
+main,J29,A16,2059-322/998-403,C3309547,DNP HOLD,Haptics,C3309547,Exact CAD installed; direct AWG32 is an accepted prototype deviation; retention check pending,SMT
+main,U28,A16,INA300AIDGSR,,DNP HOLD,Charge current sense,,PCB placed; routing pending,SMT
+main,R263,A16,WSLP1206R0200FEA,,DNP HOLD,Charge current sense,,20mOhm shunt; Kelvin layout pending,SMT
+main,R264,A16,CRCW0603600RFKEA,,DNP HOLD,Charge current sense,,600 ohm trip resistor,SMT
+main,R265,A16,,,DNP HOLD,Charge current sense,,10k ALERT pull-up,SMT
+main,C259,A16,100nF 50V 0402,C2888326,DNP HOLD,Charge current sense,,INA300 bypass,SMT
+main,R266,A16,,,DNP HOLD,Thermal cutoff,,100k 1% 0402,SMT
+main,R267,A16,,,DNP HOLD,Thermal cutoff,,100k 1% 0402,SMT
+main,R268,A16,,,DNP HOLD,Thermal cutoff,,100k 1% 0402,SMT
+main,R269,A16,,,DNP HOLD,Thermal cutoff,,100k 1% 0402,SMT
+main,R270,A16,,,DNP HOLD,Thermal cutoff,,4.7M 1% 0402,SMT
+main,R271,A16,,,DNP HOLD,Thermal cutoff,,4.7M 1% 0402,SMT
+main,R272,A16,,,DNP HOLD,Thermal cutoff,,1M 1% 0402,SMT
+main,F1,A16,1206L300SL16ARG,C28326707,DNP HOLD,Pack protection,,B+ PPTC; PCB placed; routing pending,SMT
+main,U32,A16,HY2120-CB,C116509,DNP HOLD,Pack protection,,PCB placed; routing pending,SMT
+main,Q3,A16,AO4406A,C3279852,DNP HOLD,Pack protection,,Discharge FET; PCB placed; routing pending,SMT
+main,Q4,A16,AO4406A,C3279852,DNP HOLD,Pack protection,,Charge FET; PCB placed; routing pending,SMT
+main,U33,A16,HY2213-BB3A,C113632,DNP HOLD,Cell balancing,,Cell A active-high output; PCB placed; routing pending,SMT
+main,U34,A16,HY2213-BB3A,C113632,DNP HOLD,Cell balancing,,Cell B active-high output; PCB placed; routing pending,SMT
+main,Q5,A16,AO3400A,C20917,DNP HOLD,Cell balancing,C20917,Cell A N-channel bleed switch; PCB placed; routing pending,SMT
+main,Q6,A16,AO3400A,C20917,DNP HOLD,Cell balancing,C20917,Cell B N-channel bleed switch; PCB placed; routing pending,SMT
+main,R282,A16,,,DNP HOLD,Cell balancing,,62 ohm 0.5 W 1206; PCB placed; routing pending,SMT
+main,R283,A16,,,DNP HOLD,Cell balancing,,62 ohm 0.5 W 1206; PCB placed; routing pending,SMT
+main,U29,A16,SN74LVC1G123DCUR,,DNP HOLD,Charge indicator,,STAT blink detector; placement provisional,SMT
+main,U30,A16,SN74HCS14PWR,,DNP HOLD,Charge indicator,,Schmitt inverters; placement provisional,SMT
+main,U31,A16,SN74HCS00PWR,,DNP HOLD,Charge indicator,,Priority NAND gates; placement provisional,SMT
+main,R273,A16,,,DNP HOLD,Charge indicator,,1M; PCB placed,SMT
+main,R274,A16,,,DNP HOLD,Charge indicator,,270k; PCB placed,SMT
+main,R275,A16,,,DNP HOLD,Charge indicator,,1k; PCB placed,SMT
+main,R276,A16,,,DNP HOLD,Charge indicator,,330R; PCB placed,SMT
+main,C260,A16,,,DNP HOLD,Charge indicator,,2.2u 10V; PCB placed,SMT
+main,C261,A16,,,DNP HOLD,Charge indicator,,10u 10V; PCB placed,SMT
+main,C262,A16,,,DNP HOLD,Charge indicator,,100n 50V; PCB placed,SMT
+main,C263,A16,,,DNP HOLD,Charge indicator,,100n 50V; PCB placed,SMT
+main,C264,A16,,,DNP HOLD,Charge indicator,,100n 50V; PCB placed,SMT
+main,R277,A16,,,DNP HOLD,Pack protection,,330R; PCB placed,SMT
+main,R278,A16,,,DNP HOLD,Pack protection,,330R; PCB placed,SMT
+main,R279,A16,,,DNP HOLD,Pack protection,,2k; PCB placed,SMT
+main,R280,A16,,,DNP HOLD,Cell balancing,,100R; PCB placed,SMT
+main,R281,A16,,,DNP HOLD,Cell balancing,,100R; PCB placed,SMT
+main,C265,A16,,,DNP HOLD,Pack protection,,100n 50V; PCB placed,SMT
+main,C266,A16,,,DNP HOLD,Pack protection,,100n 50V; PCB placed,SMT
+main,C267,A16,,,DNP HOLD,Cell balancing,,100n 50V; PCB placed,SMT
+main,C268,A16,,,DNP HOLD,Cell balancing,,100n 50V; PCB placed,SMT

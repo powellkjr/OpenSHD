@@ -1,3 +1,4 @@
 (sym_lib_table (version 7)
   (lib (name "A16_NFC")(type "KiCad")(uri "${KIPRJMOD}/NFC.kicad_sym")(options "")(descr "A16 PN7160 study"))
+  (lib (name "A16")(type "KiCad")(uri "${KIPRJMOD}/Interconnect.kicad_sym")(options "")(descr "A16 interconnect"))
 )

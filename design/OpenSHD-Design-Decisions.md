@@ -1,6 +1,6 @@
 # OpenSHD design decisions
 
-[A16 development](../hardware/kicad/openshd-A16/README.md) uses a Harwin breakaway junction card, G-Switch PJ-393-8P headset jack, and a USB-C PD and 2S power study. The shared I²C bus serves the PN7160 NFC controller, TCA9534 controls and BQ25798 battery telemetry. Adjacent side-emitting LEDs provide board status and charge indication. A15 remains the reference for unaffected circuits. Fabrication and power-up remain on HOLD.
+[A16 development](../hardware/kicad/openshd-A16/README.md) uses an XKB interconnect with a short-post riser fit study, G-Switch PJ-393-8P headset jack, and a USB-C PD and 2S power study. The shared I²C bus serves the PN7160 NFC controller, TCA9534 controls and BQ25792 battery telemetry. Adjacent side-emitting LEDs provide board status and charge indication. A15 remains the reference for unaffected circuits. The A16 [placement handoff](../hardware/kicad/openshd-A16/ROUTING-HANDOFF.md) and [BOM audit](../hardware/kicad/openshd-A16/quote-only/BOM-AUDIT.md) track the current unrouted design. Fabrication and power-up remain on HOLD.
 
 OpenSHD is a standalone wearable for push-to-talk and local ISAC. A shared ESP32-S3 platform runs the core features with optional microSD storage, NFC, Flipper expansion and phone integration. Development uses both an independent bench setup and the A15 main board and faceplate study. [A15 handoff](../hardware/kicad/openshd-A15/HANDOFF.md)
 

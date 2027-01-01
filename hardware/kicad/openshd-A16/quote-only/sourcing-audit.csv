@@ -1,0 +1,164 @@
+status,references,code,expected_mpn,catalog_mpn,per_set,needed,order_qty,immediate_stock,availability,usd_tier_qty,usd_each,extended_usd,source,checked_utc
+Study,main:J1 main:J3,C22160621,SLW-122-01-L-S,SLW-122-01-L-S,2,10,10,0,insufficient immediate stock,1,4.8254,48.2540,https://www.lcsc.com/product-detail/C22160621.html,2026-12-31T01:08:11.102923+00:00
+Study,main:J4,C114218,DM3AT-SF-PEJM5,DM3AT-SF-PEJM5,1,5,5,0,insufficient immediate stock,1,1.3999,6.9995,https://www.lcsc.com/product-detail/C114218.html,2026-12-31T01:08:11.102923+00:00
+Study,main:R6 main:R7 main:R8 main:R9 main:R10 daughterboard:R18 daughterboard:R39 daughterboard:R100 daughterboard:R101 daughterboard:R102 daughterboard:R103 daughterboard:R104,C25804,0603WAF1002T5E,0603WAF1002T5E,12,60,100,8864700,in stock,100,0.0014,0.1400,https://www.lcsc.com/product-detail/C25804.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD / Study,main:C2 main:C27 main:C28 main:C60 main:C61 main:C62 main:C17 daughterboard:C1 daughterboard:C5 daughterboard:C6 daughterboard:C19 daughterboard:C20 daughterboard:C22 daughterboard:C59,C14663,CC0603KRX7R9BB104,CC0603KRX7R9BB104,14,70,100,5800,in stock,100,0.0043,0.4300,https://www.lcsc.com/product-detail/C14663.html,2026-12-31T01:08:11.102923+00:00
+Study,main:U2,C527464,DRV2605LDGSR,DRV2605LDGSR,1,5,5,8149,in stock,1,1.2442,6.2210,https://www.lcsc.com/product-detail/C527464.html,2026-12-31T01:08:11.102923+00:00
+Study,main:C3 main:C4 main:C63 main:C65 daughterboard:C7 daughterboard:C8 daughterboard:C9 daughterboard:C10 daughterboard:C18 daughterboard:C21 daughterboard:C54 daughterboard:C57 daughterboard:C58,C15849,CL10A105KB8NNNC,CL10A105KB8NNNC,13,65,65,0,insufficient immediate stock,50,0.0088,0.5720,https://www.lcsc.com/product-detail/C15849.html,2026-12-31T01:08:11.102923+00:00
+Study,main:R11 main:R12,C23162,0603WAF4701T5E,0603WAF4701T5E,2,10,100,6184600,in stock,100,0.0014,0.1400,https://www.lcsc.com/product-detail/C23162.html,2026-12-31T01:08:11.102923+00:00
+Study,main:J5,C2897390,PM254-1-08-W-8.5,PM254-1-08-W-8.5,1,5,6,2340,in stock,6,0.21,1.26,https://www.lcsc.com/product-detail/C2897390.html,2026-12-31T01:08:11.102923+00:00
+Study,main:J6,C2897392,PM254-1-10-W-8.5,PM254-1-10-W-8.5,1,5,6,984,in stock,6,0.2374,1.4244,https://www.lcsc.com/product-detail/C2897392.html,2026-12-31T01:08:11.102923+00:00
+Study,main:U7,C967633,LSM6DS3TR-C,LSM6DS3TR-C,1,5,5,12432,in stock,1,1.3319,6.6595,https://www.lcsc.com/product-detail/C967633.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U8,C404328,MMC5603NJ,MMC5603NJ,1,5,5,47840,in stock,5,0.2755,1.3775,https://www.lcsc.com/product-detail/C404328.html,2026-12-31T01:08:11.102923+00:00
+Study,main:C29 main:C42 main:C90,C23630,CL10A225KO8NNNC,CL10A225KO8NNNC,3,15,50,342250,in stock,50,0.0063,0.3150,https://www.lcsc.com/product-detail/C23630.html,2026-12-31T01:08:11.102923+00:00
+Study,main:C30,C19666,CL10A475KO8NNNC,CL10A475KO8NNNC,1,5,10,278060,in stock,10,0.0115,0.1150,https://www.lcsc.com/product-detail/C19666.html,2026-12-31T01:08:11.102923+00:00
+Study,main:C43 main:C91,C57112,0603B103K500NT,0603B103K500NT,2,10,100,642500,in stock,100,0.0045,0.4500,https://www.lcsc.com/product-detail/C57112.html,2026-12-31T01:08:11.102923+00:00
+Study,main:D7 main:D8 main:D9 main:D10 main:D11 daughterboard:D4 daughterboard:D5 daughterboard:D6,C2836319,SRV05-4,SRV05-4,8,40,40,416920,in stock,20,0.0249,0.9960,https://www.lcsc.com/product-detail/C2836319.html,2026-12-31T01:08:11.102923+00:00
+Study,main:U14 main:U15,C7156,SN74CBTLV3245APWR,SN74CBTLV3245APWR,2,10,10,1748,in stock,10,0.3857,3.8570,https://www.lcsc.com/product-detail/C7156.html,2026-12-31T01:08:11.102923+00:00
+Study,main:U16,C7827,SN74LVC1G04DBVR,SN74LVC1G04DBVR,1,5,10,6510,in stock,10,0.065,0.650,https://www.lcsc.com/product-detail/C7827.html,2026-12-31T01:08:11.102923+00:00
+Study,main:R40 main:R41 main:R42 daughterboard:R34,C25803,0603WAF1003T5E,0603WAF1003T5E,4,20,100,5652600,in stock,100,0.0015,0.1500,https://www.lcsc.com/product-detail/C25803.html,2026-12-31T01:08:11.102923+00:00
+Study,main:U17 main:U18,C55266,TPS2553DBVR,TPS2553DBVR,2,10,10,18358,in stock,10,0.4429,4.4290,https://www.lcsc.com/product-detail/C55266.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD / Study,main:C64 main:C66 main:C14 daughterboard:C23 daughterboard:C55,C1713,CL21A106KOQNNNE,CL21A106KOQNNNE,5,25,25,275580,in stock,20,0.0152,0.3800,https://www.lcsc.com/product-detail/C1713.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U5,C2158003,AP63301WU-7,AP63301WU-7,1,5,5,0,insufficient immediate stock,1,0.9552,4.7760,https://www.lcsc.com/product-detail/C2158003.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C15 main:C16,C5672,CL31A226KPHNNNE,CL31A226KPHNNNE,2,10,10,115625,in stock,5,0.0579,0.5790,https://www.lcsc.com/product-detail/C5672.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R13,C2974029,FRC0603F1583TS,FRC0603F1583TS,1,5,100,25300,in stock,100,0.0015,0.1500,https://www.lcsc.com/product-detail/C2974029.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R14,C325686,RMC060330.1K1%N,RMC060330.1K1%N,1,5,100,4400,in stock,100,0.0037,0.3700,https://www.lcsc.com/product-detail/C325686.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:L2,C41384282,FSA0630-6R8MT,FSA0630-6R8MT,1,5,10,960,in stock,10,0.0639,0.6390,https://www.lcsc.com/product-detail/C41384282.html,2026-12-31T01:08:11.102923+00:00
+Study,main:J2,C165948,TYPE-C-31-M-12,TYPE-C-31-M-12,1,5,5,125415,in stock,5,0.1888,0.9440,https://www.lcsc.com/product-detail/C165948.html,2026-12-31T01:08:11.102923+00:00
+Study,main:D1,C7519,USBLC6-2SC6,USBLC6-2SC6,1,5,5,41745,in stock,5,0.168,0.840,https://www.lcsc.com/product-detail/C7519.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:BT1 main:BT3,C19184125,MY-18650-04-J,MY-18650-04-J,2,10,10,960,in stock,5,0.1559,1.5590,https://www.lcsc.com/product-detail/C19184125.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:BT2 main:BT4,C19184124,MY-18650-05-J,MY-18650-05-J,2,10,10,8685,in stock,5,0.1085,1.0850,https://www.lcsc.com/product-detail/C19184124.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:J8,C5155561,PJ-393-8P,PJ-393-8P,1,5,5,1655,in stock,1,0.7982,3.9910,https://www.lcsc.com/product-detail/C5155561.html,2026-12-31T01:08:11.102923+00:00
+Study,main:M1,C17392095,VZ43FC1B5640007L,,1,5,,,query unavailable,,,,https://www.lcsc.com/product-detail/C17392095.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:SW4,C3020419,SK12D07VG5,SK12D07VG5,1,5,20,12580,in stock,20,0.0306,0.6120,https://www.lcsc.com/product-detail/C3020419.html,2026-12-31T01:08:11.102923+00:00
+HOLD / Study,daughterboard:U1 main:U23,C7484,SN74AHCT1G125DBVR,SN74AHCT1G125DBVR,2,10,10,6670,in stock,5,0.1379,1.3790,https://www.lcsc.com/product-detail/C7484.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:U3,C962342,ES8311,ES8311,1,5,5,114746,in stock,1,0.5574,2.7870,https://www.lcsc.com/product-detail/C962342.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:U6,C189961,NS4150B,NS4150B,1,5,5,247460,in stock,5,0.1479,0.7395,https://www.lcsc.com/product-detail/C189961.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:U13,C131941,TPS22918DBVR,TPS22918DBVR,1,5,5,11110,in stock,5,0.3443,1.7215,https://www.lcsc.com/product-detail/C131941.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,daughterboard:U19,C7835,SN74LVC1G14DBVR,SN74LVC1G14DBVR,1,5,10,4540,in stock,10,0.0568,0.5680,https://www.lcsc.com/product-detail/C7835.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:C24,C29277,CL21A226MPQNNNE,CL21A226MPQNNNE,1,5,10,284180,in stock,10,0.026,0.260,https://www.lcsc.com/product-detail/C29277.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:C25 daughterboard:C26 daughterboard:C53,C1588,CL10B102KB8NNNC,CL10B102KB8NNNC,3,15,50,2050,in stock,50,0.0056,0.2800,https://www.lcsc.com/product-detail/C1588.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:R16 daughterboard:R17,C25819,0603WAF4702T5E,0603WAF4702T5E,2,10,100,1725100,in stock,100,0.0034,0.3400,https://www.lcsc.com/product-detail/C25819.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD / Study,daughterboard:FB1 daughterboard:FB2 daughterboard:FB3 daughterboard:FB4,C963878,ACMS201209A6012A,ACMS201209A6012A,4,20,20,9480,in stock,20,0.0244,0.4880,https://www.lcsc.com/product-detail/C963878.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:R35,C23138,0603WAF3300T5E,0603WAF3300T5E,1,5,100,1932500,in stock,100,0.0014,0.1400,https://www.lcsc.com/product-detail/C23138.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,daughterboard:C56,C15008,CL31A107MQHNNNE,CL31A107MQHNNNE,1,5,10,249560,in stock,10,0.0883,0.8830,https://www.lcsc.com/product-detail/C15008.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:R36 daughterboard:R37,C23182,0603WAF470JT5E,0603WAF470JT5E,2,10,100,0,insufficient immediate stock,100,0.0014,0.1400,https://www.lcsc.com/product-detail/C23182.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:R38,C4190,0603WAF2201T5E,0603WAF2201T5E,1,5,100,1139800,in stock,100,0.0015,0.1500,https://www.lcsc.com/product-detail/C4190.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:SW1,C470710,EC11E15204A3,EC11E15204A3,1,5,5,374,in stock,1,2.5372,12.6860,https://www.lcsc.com/product-detail/C470710.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:SW2 daughterboard:SW3,C2689502,PTS647SM38SMTR2LFS,PTS647SM38SMTR2LFS,2,10,10,0,insufficient immediate stock,10,0.5852,5.8520,https://www.lcsc.com/product-detail/C2689502.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,daughterboard:MK1,C7558046,CMC-4013-SMT-TR,,1,5,,,query unavailable,,,,https://www.lcsc.com/product-detail/C7558046.html,2026-12-31T01:08:11.102923+00:00
+Study,daughterboard:LED1 daughterboard:LED2 daughterboard:LED3 daughterboard:LED4 daughterboard:LED5 daughterboard:LED6 daughterboard:LED7 daughterboard:LED8 daughterboard:LED9 daughterboard:LED10 daughterboard:LED11 daughterboard:LED12 daughterboard:LED13 daughterboard:LED14 daughterboard:LED15 daughterboard:LED16 daughterboard:LED17 daughterboard:LED18 daughterboard:LED19 daughterboard:LED20 daughterboard:LED21 daughterboard:LED22 daughterboard:LED23 daughterboard:LED24 daughterboard:LED25 daughterboard:LED26 daughterboard:LED27 daughterboard:LED28 daughterboard:LED29 daughterboard:LED30 daughterboard:LED31 daughterboard:LED32 daughterboard:LED33 daughterboard:LED34 daughterboard:LED35 daughterboard:LED36 daughterboard:LED37 daughterboard:LED38 daughterboard:LED39 daughterboard:LED40 daughterboard:LED41 daughterboard:LED42 daughterboard:LED43 daughterboard:LED44 daughterboard:LED45 daughterboard:LED46,C52917434,WS2812B-2020-V6,WS2812B-2020-V6,46,230,230,827945,in stock,150,0.065,14.950,https://www.lcsc.com/product-detail/C52917434.html,2026-12-31T01:08:11.102923+00:00
+HOLD / Study,daughterboard:C100 daughterboard:C101 daughterboard:C102 daughterboard:C103 daughterboard:C104 daughterboard:C105 daughterboard:C106 daughterboard:C107 daughterboard:C108 daughterboard:C109 daughterboard:C110 daughterboard:C111 daughterboard:C112 daughterboard:C113 daughterboard:C114 daughterboard:C115 daughterboard:C116 daughterboard:C117 daughterboard:C118 daughterboard:C119 daughterboard:C120 daughterboard:C121 daughterboard:C122 daughterboard:C123 daughterboard:C124 daughterboard:C125 daughterboard:C126 daughterboard:C127 daughterboard:C128 daughterboard:C129 daughterboard:C130 daughterboard:C131 daughterboard:C132 daughterboard:C133 daughterboard:C134 daughterboard:C135 daughterboard:C136 daughterboard:C137 daughterboard:C138 daughterboard:C139 daughterboard:C140 daughterboard:C141 daughterboard:C142 daughterboard:C143 daughterboard:C144 daughterboard:C145 main:C254,C1525,CL05B104KO5NNNC,CL05B104KO5NNNC,47,235,235,6079300,in stock,100,0.0021,0.4935,https://www.lcsc.com/product-detail/C1525.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,daughterboard:LS1,C9900205221,CMS-131304-SMT-TR,,1,5,,,query unavailable,,,,https://www.lcsc.com/product-detail/C9900205221.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U20,C7471904,HUSB238_002DD,HUSB238_002DD,1,5,5,15638,in stock,1,0.5898,2.9490,https://www.lcsc.com/product-detail/C7471904.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U4,C2876593,BQ25798RQMR,BQ25798RQMR,1,5,5,10930,in stock,1,2.8509,14.2545,https://www.lcsc.com/product-detail/C2876593.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C101,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R101,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R102,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R103,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R104,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C102,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C103,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R105,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R106,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C104,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C105,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C106,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C107,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C108,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C109,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C110,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C111,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C112,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C113,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C114,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C115,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C116,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C117,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C118,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C119,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C120,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C121,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R107,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:L101,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:J21 daughterboard:J21,MPN:M50-3151542,M50-3151542,,2,10,,,exact MPN only; distributor quote required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,riser:JR1 riser:JR2,MPN:M50-3901542,M50-3901542,,2,10,,,exact MPN only; distributor quote required,,,,,2026-12-31T01:08:11.102923+00:00
+candidate only,candidate:J21,C22436135,MPN unverified,HC-PM127-4.3H-2x15PS,1,5,,4123,catalog identity requires review,,,,https://www.lcsc.com/product-detail/C22436135.html,2026-12-31T01:08:11.102923+00:00
+candidate only,candidate:JR1/JR2,C2689745,MPN unverified,X1321WR-2x15J-C40D18,1,5,,385,catalog identity requires review,,,,https://www.lcsc.com/product-detail/C2689745.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U21,C3662799,TPS259470ARPWR,TPS259470ARPWR,1,5,5,10302,in stock,1,1.3855,6.9275,https://www.lcsc.com/product-detail/C3662799.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R108,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R109,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R110,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R111,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R112,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C201,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R113,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R114,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:U9,C3303788,PN7160A1HN/C100E,PN7160A1HN/C100E,1,5,5,1234,in stock,1,3.7472,18.7360,https://www.lcsc.com/product-detail/C3303788.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C230,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C231,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C232,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C233,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C234,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C235,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C236,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:Y1,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C237,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C238,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R230,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R231,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TP230,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TP231,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:U22,C783615,TCA9534PWR,TCA9534PWR,1,5,5,9110,in stock,1,0.901,4.505,https://www.lcsc.com/product-detail/C783615.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C239,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R236,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R237,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R238,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TP232,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:L230,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:L231,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C240,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C241,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C242,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C243,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C244,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C245,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R232,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R233,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C246,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C247,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R234,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R235,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TP233,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TP234,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:D12,C5378737,SK6812SIDE-A-S,SK6812SIDE-A-S,1,5,10,13910,in stock,10,0.0723,0.7230,https://www.lcsc.com/product-detail/C5378737.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C250,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C251,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R239,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R240,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R241,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:D13,C51450,"PESD3V3L1BA,115","PESD3V3L1BA,115",1,5,5,1670,in stock,5,0.2175,1.0875,https://www.lcsc.com/product-detail/C51450.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:D14,C373621,KPA-3010SECK-J3,KPA-3010SECK-J3,1,5,5,100,in stock,1,0.2929,1.4645,https://www.lcsc.com/product-detail/C373621.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:U24,C2683368,TLV76033DBZR,TLV76033DBZR,1,5,5,0,insufficient immediate stock,5,0.1885,0.9425,https://www.lcsc.com/product-detail/C2683368.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:R242,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C252,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:C253,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+HOLD,main:U25,C2866750,TMUX1511PWR,TMUX1511PWR,1,5,5,21561,in stock,1,0.5343,2.6715,https://www.lcsc.com/product-detail/C2866750.html,2026-12-31T01:08:11.102923+00:00
+HOLD,main:TH1 main:TH2,C98098,NCP03XH103F05RL,NCP03XH103F05RL,2,10,50,108300,in stock,50,0.0127,0.6350,https://www.lcsc.com/product-detail/C98098.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U26,,TLV1704AIPWR,,1,5,,,exact MPN only; distributor quote required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:U27,,TLV809EA43DBZR,,1,5,,,exact MPN only; distributor quote required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:Q1,C20917,AO3400A,AO3400A,1,5,5,507455,in stock,5,0.0788,0.3940,https://www.lcsc.com/product-detail/C20917.html,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R255,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R256,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R257,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R258,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R259,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R260,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R261,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:R262,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C255,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C256,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C257,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+DNP HOLD,main:C258,,,,1,5,,,MPN selection required,,,,,2026-12-31T01:08:11.102923+00:00
+candidate only,candidate:M1-next,C2839832,LCM1030A3097F,,1,5,,,query unavailable,,,,https://www.lcsc.com/product-detail/C2839832.html,2026-12-31T01:08:11.102923+00:00
+candidate only,candidate:J-ERM-next,C3309547,2059-322/998-403,,1,5,,,query unavailable,,,,https://www.lcsc.com/product-detail/C3309547.html,2026-12-31T01:08:11.102923+00:00

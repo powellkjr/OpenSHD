@@ -15,36 +15,36 @@ assert all(p['Main']==p['RequiredFace'] for p in pins)
 
 def footprint(ref,x,y,side,nets,upper=None):
     socket = upper is None
-    part = 'M50-3151542' if socket else 'M50-3901542'
+    if socket:
+        part = 'X1321FVS-2x15-C43D48'
+        template = (root / 'A16.pretty' / (part + '.kicad_mod')).read_text(encoding='utf8')
+        body = template[template.index('(attr smd)'):].replace('"REF**"', f'"{ref}"')
+        body = body.replace(f'"{ref}" (at 0 -4) (layer "F.SilkS")',
+                            f'"{ref}" (at 0 -4) (layer "F.Fab")')
+        body = body.replace('"F.', f'"{side}.')
+        body = re.sub(r'^(\(pad "(\d+)".*)\)$',
+                      lambda match: f'{match[1]} {nets[pins[int(match[2]) - 1]["Net"]]})',
+                      body, flags=re.M)
+        return f'(footprint "A16:{part}" (layer "{side}.Cu") (at {x} {y})\n{body}'
+    part = 'M50-3901542'
     layer = side+'.Fab'
     mirror = "(justify mirror)" if side=="B" else ""
     out = [f'''(footprint "A16:{part}_{ref}" (layer "{side}.Cu") (at {x} {y})
 (property "Reference" "{ref}" (at 0 -3.6) (layer "{layer}") (effects (font (size .75 .75)) {mirror}))
 (property "Value" "{part}" (at 0 0) (layer "{layer}") (effects (font (size .65 .65)) {mirror}))''']
-    def hole(x,y,d):
-        out.append(f'(pad "" np_thru_hole circle (at {x} {y}) (size {d} {d}) (drill {d}) (layers "*.Cu" "*.Mask"))')
-    if socket:
-        lo,hi,w = -1.7,1.7,9.715
-        for sign in (-1,1):
-            hole(sign*8.255,0,.75)
-    else:
-        direction = -1 if upper else 1
-        lo,hi = sorted([direction*EDGE,direction*(EDGE-1)])
-        w = 9.525
+    direction = -1 if upper else 1
+    lo,hi = sorted([direction*EDGE,direction*(EDGE-1)])
+    w = 9.525
     out.append(f'(fp_rect (start {-w} {lo}) (end {w} {hi}) (stroke (width .1) (type default)) (fill none) (layer "{layer}"))')
     for i,p in enumerate(pins):
         # Panel top becomes +Z, component face looks toward -Y.
         # Odd pins at lower assembly Y bend to the inner tail rows.
         x = round((i//2-7)*PITCH,4)
         sign = 1 if i%2==0 else -1
-        if socket:
-            hole(x,sign*.635,.71)
-            pad = f'smd rect (at {x} {sign*1.925}) (size .8 1.65) (layers "{side}.Cu" "{side}.Paste" "{side}.Mask")'
-        else:
-            row = FIRST + (PITCH if sign==1 else 0)
-            pad = f'thru_hole circle (at {x} {-direction*row}) (size 1 1) (drill .65) (layers "*.Cu" "*.Mask")'
+        row = FIRST + (PITCH if sign==1 else 0)
+        pad = f'thru_hole circle (at {x} {-direction*row}) (size 1 1) (drill .65) (layers "*.Cu" "*.Mask")'
         out.append(f'(pad "{i+1}" {pad} {nets[p["Net"]]})')
-    rotation = 180 if not socket and not upper else 0
+    rotation = 180 if not upper else 0
     out.append(f'(model "${{KIPRJMOD}}/models/{part}.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 {rotation})))')
     return '\n'.join(out)+')'
 

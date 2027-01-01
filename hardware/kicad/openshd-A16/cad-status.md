@@ -1,5 +1,11 @@
 # A16 CAD status
 
+The current KiCad placement exports are [A16-main.step](build/A16-main.step) and [A16-panel.step](build/A16-panel.step). Both retain the existing board datum. D12 includes the OPSCO SK6812SIDE-A-S model and has 0.40 mm nominal I/O cover clearance. D14 uses the C284950 EasyEDA STEP for LTST-S310F2KT with the lens oriented toward the existing aperture. The registered LED has zero nominal overlap with the cover and 0.30 mm minimum clearance. TH1 and TH2 use 0402 Murata envelopes and have 0.282 mm nominal clearance to the cells after a 3 mm inward shift. Validate the thermal interface and available gap with the real cells and assembly tolerances.
+
+The cell-overlapping power and charge-indicator placements moved to B.Cu. The INA300/shunt cluster moved into the center corridor with its Kelvin tracks. This placement check covers the cell-facing side. Recheck the relocated B.Cu parts against the chassis before release. J29 uses a WAGO 2059-322/998-403 drawing-based envelope. The [haptic fit STEP](build/A16-haptic-fit.step) includes the motor, all three bosses, screws and inserts, and the new H8/H9 PCB drills. The actual chassis cuts and wire slot are still on HOLD.
+
+The six remaining main-board courtyard flags involve fixed contacts, holes and connectors. The current J2/BT2 and J8/BT4 solids clear by 0.93 mm and 0.63 mm respectively. The existing rear hardware checks record nominal shank, insert and connector clearance for H5 and H6. Retain these flags until assembly tolerances and cell insertion travel are checked.
+
 **HOLD for fabrication, routing, cell installation and power-up.** These models support the fit study. The main now includes the selected A16 power footprints and provisional supporting packages. The STEP results below predate the U21 input gate and its eight support parts.
 
 ## Imported geometry
@@ -96,3 +102,38 @@ D12 is centered at PCB X140.20, Y11.00 mm. Its lens faces the Y9.50 mm board edg
 D14, the Kingbright KPA-3010SECK-J3 side-emitting amber charge LED (C373621), is on B.Cu at X134.80, Y11.40 mm. Its 3.0 mm body sits 5.4 mm from the 4.0 mm RGB LED center along the edge, toward USB-C. Both face the Y9.50 mm edge. The fit render uses the downloaded OPSCO STEP for D12 and a drawing-sized 3.0 × 2.0 × 1.0 mm envelope for D14. KiCad reported the same DRC findings as the previous layout. The mockup shows adjacent, equal-width windows. Verify the shell light paths and visibility with the USB plug installed.
 
 The fit review includes the downloaded PN7160 (U9) and TPS259470A (U21) candidates with pin 1 oriented to their PCB pads. Their nominal floor allowances are 1.94 and 1.92 mm, respectively. D12 leaves 0.90 mm with the downloaded catalog geometry. The exact Samtec SLW-122-01-L-S model remains open for J1 and J3. The older SJ2 jack and Hong Cheng IDC connector can be omitted from A16 CAD searches because the A16 board uses the modeled PJ-393-8P jack and Harwin riser connectors.
+
+### PJ-393-8P enclosure fit reference
+
+The rear-axis fit update retains J8 at KiCad X149.82, Y16.776. The separate [fit STEP](models/PJ-393-8P-fit.step) removes one elevated outboard solid in the EasyEDA export that does not match the [LCSC product photo](https://www.lcsc.com/product-image/C5155561.html?whichImg=0). The [supplier STEP](models/PJ-393-8P.step) remains archived. The KiCad pads, pin mapping and HOLD designation are unchanged. [prepare_jack_fit.py](prepare_jack_fit.py) selects the excluded solid by its source-frame bounds and verifies the retained 18 solids. Confirm the purchased jack profile and terminal clearance on a sample.
+
+## Current placement export status
+
+The main placement now uses U9 X127/Y100, with the two Flipper power groups and 1-Wire parts at the expansion end and the thermal support components between the cells. Previous STEP files predate this pass. The registered exporter now takes the U9, U21, D12 and D14 coordinates from the current board. Check the refreshed main STEP against the current chassis, both battery envelopes and the microSD card travel. The shared H1 motor and wider H7 support remain review concepts.
+
+## Manufacturer J4 geometry
+
+J4 now uses [Hirose's normalized product STEP](models/DM3AT-SF-PEJM5-Hirose.step) at the existing KiCad placement. The official download is listed on the [Hirose product page](https://www.hirose.com/en/product/p/CL0609-0031-0-00). Validation matched all eight signal contact locations and the 13.85 × 16.15 × 1.68 mm package envelope. The solid and board stance are valid. Physical card travel remains open.
+
+Raw manufacturer STEP SHA-256 `1bd602d56d8eb7e1f1042a4df5e76f837868763ffda0f5af01fa159316472727`. Normalized STEP SHA-256 `1d340d3e9c42447ae4951fa2044426e69564c163dbb62e004d57a59d58452a55`. The [sourcing review](quote-only/SOURCING.md) distinguishes official CAD from cached third-party geometry.
+
+## DigiKey CAD refresh
+
+The seven user-supplied archives are cached in CAD multisource under their
+LCSC keys. Source STEP files are retained as supplied. STEP conversions
+from IGES preserve the vendor surfaces. The local fit copies were oriented
+to the footprint seating planes and checked against every pad of each
+representative footprint. Placements and the 0402 thermistors were retained.
+
+| Cache key | Part | A16 references |
+| --- | --- | --- |
+| C20917 | AO3400A | Main Q1/Q5/Q6 |
+| C3279852 | AO4406A | Main Q3/Q4 |
+| C7978 | LMV339IDR | Main U6 |
+| C51450 | PESD3V3L1BA,115 | Main D13 |
+| C783615 | TCA9534PWR | Main U22 |
+| C2866750 | TMUX1511PWR | Main U25 |
+| C7835 | SN74LVC1G14DBVR | Daughter U19 |
+
+The latest grouped export is [A16-assembly-haptic-lead-fit.step](build/A16-assembly-haptic-lead-fit.step).
+The Samtec, G17 and 0201 thermistor files are references only.
